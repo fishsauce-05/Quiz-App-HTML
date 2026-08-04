@@ -1,7 +1,7 @@
 const questionBank = {};
 const webTeacherName = 'Hưng';
 const cnxhTeacherName = 'Khánh';
-const vludTeacherName = 'VLUD';
+const physicTeacherName = 'Einstein';
 
 function addQuestionBank(subjectId, bank) {
   if (Array.isArray(bank)) {
@@ -25,7 +25,15 @@ addQuestionBank('cnxhChapter4', typeof cnxhChapter4 === 'undefined' ? null : cnx
 addQuestionBank('cnxhChapter5', typeof cnxhChapter5 === 'undefined' ? null : cnxhChapter5);
 addQuestionBank('cnxhChapter6', typeof cnxhChapter6 === 'undefined' ? null : cnxhChapter6);
 addQuestionBank('cnxhChapter7', typeof cnxhChapter7 === 'undefined' ? null : cnxhChapter7);
-addQuestionBank('vludChapter1', typeof vludChapter1 === 'undefined' ? null : vludChapter1);
+addQuestionBank('vludChapter1', typeof vlud1 === 'undefined' ? null : vlud1);
+addQuestionBank('vludChapter2', typeof vlud2 === 'undefined' ? null : vlud2);
+addQuestionBank('vludChapter3', typeof vlud3 === 'undefined' ? null : vlud3);
+addQuestionBank('vludChapter4', typeof vlud4 === 'undefined' ? null : vlud4);
+addQuestionBank('vludChapter5', typeof vlud5 === 'undefined' ? null : vlud5);
+addQuestionBank('vludChapter6', typeof vlud6 === 'undefined' ? null : vlud6);
+addQuestionBank('vludChapter7', typeof vlud7 === 'undefined' ? null : vlud7);
+addQuestionBank('vludChapter8', typeof vlud8 === 'undefined' ? null : vlud8);
+addQuestionBank('vludChapter9', typeof vlud9 === 'undefined' ? null : vlud9);
 
 const webPracticeQuestionBankIds = [
   'htmlPractice',
@@ -64,7 +72,15 @@ if (cnxhChapterQuestionBankIds.every(function(subjectId) {
 }
 
 const vludChapterQuestionBankIds = [
-  'vludChapter1'
+  'vludChapter1',
+  'vludChapter2',
+  'vludChapter3',
+  'vludChapter4',
+  'vludChapter5',
+  'vludChapter6',
+  'vludChapter7',
+  'vludChapter8',
+  'vludChapter9'
 ];
 
 if (vludChapterQuestionBankIds.every(function(subjectId) {
@@ -224,9 +240,9 @@ const subjectConfigs = [
     id: 'vludTotalReview',
     name: 'Tổng ôn Vật lý ứng dụng',
     shortName: 'TOTAL',
-    description: 'Trộn toàn bộ câu hỏi từ các chương',
+    description: 'Trộn toàn bộ câu hỏi từ chương 1-9',
     categoryPath: 'index/vlud.html',
-    teacherName: vludTeacherName
+    teacherName: physicTeacherName
   },
   {
     id: 'vludChapter1',
@@ -234,7 +250,71 @@ const subjectConfigs = [
     shortName: 'CH1',
     description: 'Chương 1 - Vật lý ứng dụng',
     categoryPath: 'index/vlud.html',
-    teacherName: vludTeacherName
+    teacherName: physicTeacherName
+  },
+  {
+    id: 'vludChapter2',
+    name: 'VLUD Chương 2',
+    shortName: 'CH2',
+    description: 'Chương 2 - Từ trường, cảm ứng điện từ, sóng điện từ',
+    categoryPath: 'index/vlud.html',
+    teacherName: physicTeacherName
+  },
+  {
+    id: 'vludChapter3',
+    name: 'VLUD Chương 3',
+    shortName: 'CH3',
+    description: 'Chương 3 - Sóng cơ học, giao thoa ánh sáng',
+    categoryPath: 'index/vlud.html',
+    teacherName: physicTeacherName
+  },
+  {
+    id: 'vludChapter4',
+    name: 'VLUD Chương 4',
+    shortName: 'CH4',
+    description: 'Chương 4 - Nhiễu xạ ánh sáng',
+    categoryPath: 'index/vlud.html',
+    teacherName: physicTeacherName
+  },
+  {
+    id: 'vludChapter5',
+    name: 'VLUD Chương 5',
+    shortName: 'CH5',
+    description: 'Chương 5 - Phân cực ánh sáng',
+    categoryPath: 'index/vlud.html',
+    teacherName: physicTeacherName
+  },
+  {
+    id: 'vludChapter6',
+    name: 'VLUD Chương 6',
+    shortName: 'CH6',
+    description: 'Chương 6 - Bức xạ nhiệt, quang điện, hiệu ứng Compton',
+    categoryPath: 'index/vlud.html',
+    teacherName: physicTeacherName
+  },
+  {
+    id: 'vludChapter7',
+    name: 'VLUD Chương 7',
+    shortName: 'CH7',
+    description: 'Chương 7 - Cơ học tương đối tính',
+    categoryPath: 'index/vlud.html',
+    teacherName: physicTeacherName
+  },
+  {
+    id: 'vludChapter8',
+    name: 'VLUD Chương 8',
+    shortName: 'CH8',
+    description: 'Chương 8 - Cơ học lượng tử',
+    categoryPath: 'index/vlud.html',
+    teacherName: physicTeacherName
+  },
+  {
+    id: 'vludChapter9',
+    name: 'VLUD Chương 9',
+    shortName: 'CH9',
+    description: 'Chương 9 - Nguyên tử hiđrô',
+    categoryPath: 'index/vlud.html',
+    teacherName: physicTeacherName
   }
 ];
 

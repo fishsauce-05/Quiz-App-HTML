@@ -5,34 +5,17 @@ let activeQuestions = [];
 let answerRecords = [];
 let currentRoundLabel = '';
 
-function renderTextWithKatex(container, text) {
-  const katexPattern = /\$([^$]+)\$/g;
-  let lastIndex = 0;
-  let match;
-
-  while ((match = katexPattern.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
-    }
-
-    const span = document.createElement('span');
-
-    if (typeof katex !== 'undefined') {
-      try {
-        katex.render(match[1], span, { throwOnError: false });
-      } catch (e) {
-        span.textContent = match[0];
-      }
-    } else {
-      span.textContent = match[0];
-    }
-
-    container.appendChild(span);
-    lastIndex = katexPattern.lastIndex;
-  }
-
-  if (lastIndex < text.length) {
-    container.appendChild(document.createTextNode(text.slice(lastIndex)));
+function renderMath(element) {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(element || document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '\\[', right: '\\]', display: true}
+      ],
+      throwOnError: false
+    });
   }
 }
 
@@ -205,18 +188,18 @@ function appendHighlightedExplanation(parent, explanation) {
 
   ranges.forEach(function(range) {
     if (range.start > currentIndex) {
-      renderTextWithKatex(parent, explanation.slice(currentIndex, range.start));
+      parent.appendChild(document.createTextNode(explanation.slice(currentIndex, range.start)));
     }
 
     const highlight = document.createElement('span');
     highlight.className = 'feedback-highlight';
-    renderTextWithKatex(highlight, explanation.slice(range.start, range.end));
+    highlight.textContent = explanation.slice(range.start, range.end);
     parent.appendChild(highlight);
     currentIndex = range.end;
   });
 
   if (currentIndex < explanation.length) {
-    renderTextWithKatex(parent, explanation.slice(currentIndex));
+    parent.appendChild(document.createTextNode(explanation.slice(currentIndex)));
   }
 }
 
@@ -381,13 +364,12 @@ function showQuestion() {
   const currentQuestion = activeQuestions[currentIndex];
 
   progressEl.textContent = `${currentIndex + 1}/${activeQuestions.length}`;
-  questionEl.textContent = '';
-  renderTextWithKatex(questionEl, `${currentRoundLabel ? `${currentRoundLabel} - ` : ''}Câu ${currentIndex + 1}. ${currentQuestion.question}`);
+  questionEl.textContent = `${currentRoundLabel ? `${currentRoundLabel} - ` : ''}Câu ${currentIndex + 1}. ${currentQuestion.question}`;
 
   currentQuestion.answers.forEach(function(answer, index) {
     const button = document.createElement('button');
     button.className = 'answer-btn';
-    renderTextWithKatex(button, `${String.fromCharCode(65 + index)}. ${answer}`);
+    button.textContent = `${String.fromCharCode(65 + index)}. ${answer}`;
 
     button.addEventListener('click', function() {
       checkAnswer(index, button);
@@ -395,6 +377,8 @@ function showQuestion() {
 
     answersEl.appendChild(button);
   });
+
+  renderMath(quizBox);
 }
 
 function checkAnswer(selectedIndex, selectedButton) {
@@ -423,6 +407,7 @@ function checkAnswer(selectedIndex, selectedButton) {
   }
 
   nextBtn.style.display = 'inline-block';
+  renderMath(feedbackEl);
 
   if (currentIndex === activeQuestions.length - 1) {
     nextBtn.textContent = 'Xem kết quả';
@@ -516,7 +501,7 @@ function renderReviewItem(record, index) {
 
   const question = document.createElement('p');
   question.className = 'review-question';
-  renderTextWithKatex(question, record.question);
+  question.textContent = record.question;
 
   const selectedAnswer = document.createElement('p');
   selectedAnswer.className = 'review-answer';
@@ -524,7 +509,7 @@ function renderReviewItem(record, index) {
 
   const selectedValue = document.createElement('span');
   selectedValue.className = record.isCorrect ? 'review-correct-text' : 'review-wrong-text';
-  renderTextWithKatex(selectedValue, formatAnswerLabel(record.selected, record.answers[record.selected]));
+  selectedValue.textContent = formatAnswerLabel(record.selected, record.answers[record.selected]);
   selectedAnswer.appendChild(selectedValue);
 
   const correctAnswer = document.createElement('p');
@@ -533,7 +518,7 @@ function renderReviewItem(record, index) {
 
   const correctValue = document.createElement('span');
   correctValue.className = 'review-correct-text';
-  renderTextWithKatex(correctValue, formatAnswerLabel(record.correct, record.answers[record.correct]));
+  correctValue.textContent = formatAnswerLabel(record.correct, record.answers[record.correct]);
   correctAnswer.appendChild(correctValue);
 
   item.appendChild(header);
@@ -573,6 +558,7 @@ function showResult(teacherName) {
   resultBox.style.display = 'block';
   restartBtn.style.display = 'inline-block';
   renderReview();
+  renderMath(resultBox);
 
   finalScoreEl.textContent = `${score}/${activeQuestions.length}`;
 
