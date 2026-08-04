@@ -5,6 +5,37 @@ let activeQuestions = [];
 let answerRecords = [];
 let currentRoundLabel = '';
 
+function renderTextWithKatex(container, text) {
+  const katexPattern = /\$([^$]+)\$/g;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = katexPattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+    }
+
+    const span = document.createElement('span');
+
+    if (typeof katex !== 'undefined') {
+      try {
+        katex.render(match[1], span, { throwOnError: false });
+      } catch (e) {
+        span.textContent = match[0];
+      }
+    } else {
+      span.textContent = match[0];
+    }
+
+    container.appendChild(span);
+    lastIndex = katexPattern.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    container.appendChild(document.createTextNode(text.slice(lastIndex)));
+  }
+}
+
 const queryParams = new URLSearchParams(window.location.search);
 const subjectTitleEl = document.getElementById('subjectTitle');
 const quizMetaEl = document.getElementById('quizMeta');
@@ -174,18 +205,18 @@ function appendHighlightedExplanation(parent, explanation) {
 
   ranges.forEach(function(range) {
     if (range.start > currentIndex) {
-      parent.appendChild(document.createTextNode(explanation.slice(currentIndex, range.start)));
+      renderTextWithKatex(parent, explanation.slice(currentIndex, range.start));
     }
 
     const highlight = document.createElement('span');
     highlight.className = 'feedback-highlight';
-    highlight.textContent = explanation.slice(range.start, range.end);
+    renderTextWithKatex(highlight, explanation.slice(range.start, range.end));
     parent.appendChild(highlight);
     currentIndex = range.end;
   });
 
   if (currentIndex < explanation.length) {
-    parent.appendChild(document.createTextNode(explanation.slice(currentIndex)));
+    renderTextWithKatex(parent, explanation.slice(currentIndex));
   }
 }
 
@@ -350,12 +381,13 @@ function showQuestion() {
   const currentQuestion = activeQuestions[currentIndex];
 
   progressEl.textContent = `${currentIndex + 1}/${activeQuestions.length}`;
-  questionEl.textContent = `${currentRoundLabel ? `${currentRoundLabel} - ` : ''}Câu ${currentIndex + 1}. ${currentQuestion.question}`;
+  questionEl.textContent = '';
+  renderTextWithKatex(questionEl, `${currentRoundLabel ? `${currentRoundLabel} - ` : ''}Câu ${currentIndex + 1}. ${currentQuestion.question}`);
 
   currentQuestion.answers.forEach(function(answer, index) {
     const button = document.createElement('button');
     button.className = 'answer-btn';
-    button.textContent = `${String.fromCharCode(65 + index)}. ${answer}`;
+    renderTextWithKatex(button, `${String.fromCharCode(65 + index)}. ${answer}`);
 
     button.addEventListener('click', function() {
       checkAnswer(index, button);
@@ -484,7 +516,7 @@ function renderReviewItem(record, index) {
 
   const question = document.createElement('p');
   question.className = 'review-question';
-  question.textContent = record.question;
+  renderTextWithKatex(question, record.question);
 
   const selectedAnswer = document.createElement('p');
   selectedAnswer.className = 'review-answer';
@@ -492,7 +524,7 @@ function renderReviewItem(record, index) {
 
   const selectedValue = document.createElement('span');
   selectedValue.className = record.isCorrect ? 'review-correct-text' : 'review-wrong-text';
-  selectedValue.textContent = formatAnswerLabel(record.selected, record.answers[record.selected]);
+  renderTextWithKatex(selectedValue, formatAnswerLabel(record.selected, record.answers[record.selected]));
   selectedAnswer.appendChild(selectedValue);
 
   const correctAnswer = document.createElement('p');
@@ -501,7 +533,7 @@ function renderReviewItem(record, index) {
 
   const correctValue = document.createElement('span');
   correctValue.className = 'review-correct-text';
-  correctValue.textContent = formatAnswerLabel(record.correct, record.answers[record.correct]);
+  renderTextWithKatex(correctValue, formatAnswerLabel(record.correct, record.answers[record.correct]));
   correctAnswer.appendChild(correctValue);
 
   item.appendChild(header);

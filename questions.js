@@ -1,6 +1,7 @@
 const questionBank = {};
 const webTeacherName = 'Hưng';
 const cnxhTeacherName = 'Khánh';
+const vludTeacherName = 'VLUD';
 
 function addQuestionBank(subjectId, bank) {
   if (Array.isArray(bank)) {
@@ -24,6 +25,7 @@ addQuestionBank('cnxhChapter4', typeof cnxhChapter4 === 'undefined' ? null : cnx
 addQuestionBank('cnxhChapter5', typeof cnxhChapter5 === 'undefined' ? null : cnxhChapter5);
 addQuestionBank('cnxhChapter6', typeof cnxhChapter6 === 'undefined' ? null : cnxhChapter6);
 addQuestionBank('cnxhChapter7', typeof cnxhChapter7 === 'undefined' ? null : cnxhChapter7);
+addQuestionBank('vludChapter1', typeof vludChapter1 === 'undefined' ? null : vludChapter1);
 
 const webPracticeQuestionBankIds = [
   'htmlPractice',
@@ -57,6 +59,18 @@ if (cnxhChapterQuestionBankIds.every(function(subjectId) {
   return Array.isArray(questionBank[subjectId]);
 })) {
   questionBank.cnxhTotalReview = cnxhChapterQuestionBankIds.flatMap(function(subjectId) {
+    return questionBank[subjectId];
+  });
+}
+
+const vludChapterQuestionBankIds = [
+  'vludChapter1'
+];
+
+if (vludChapterQuestionBankIds.every(function(subjectId) {
+  return Array.isArray(questionBank[subjectId]);
+})) {
+  questionBank.vludTotalReview = vludChapterQuestionBankIds.flatMap(function(subjectId) {
     return questionBank[subjectId];
   });
 }
@@ -205,6 +219,22 @@ const subjectConfigs = [
     description: 'Chương 7 - Vấn đề gia đình trong thời kỳ quá độ',
     categoryPath: 'index/cnxh.html',
     teacherName: cnxhTeacherName
+  },
+  {
+    id: 'vludTotalReview',
+    name: 'Tổng ôn Vật lý ứng dụng',
+    shortName: 'TOTAL',
+    description: 'Trộn toàn bộ câu hỏi từ các chương',
+    categoryPath: 'index/vlud.html',
+    teacherName: vludTeacherName
+  },
+  {
+    id: 'vludChapter1',
+    name: 'VLUD Chương 1',
+    shortName: 'CH1',
+    description: 'Chương 1 - Vật lý ứng dụng',
+    categoryPath: 'index/vlud.html',
+    teacherName: vludTeacherName
   }
 ];
 
