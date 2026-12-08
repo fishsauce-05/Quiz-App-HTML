@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Quiz - Video ôn tập</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+  <main class="home-shell">
+    <header class="home-header">
+      <a class="back-link" href="index.html">Trang chủ</a>
+      <p class="kicker">Video ôn tập</p>
+      <h1 id="videoPageTitle">Danh sách video bài giảng</h1>
+    </header>
+
+    <nav class="video-tabs" aria-label="Chọn môn học">
+      <a class="video-tab" data-tab="all" href="video.html">Tất cả</a>
+      <a class="video-tab" data-tab="tthcm" href="video.html?subject=tthcm">Tư tưởng Hồ Chí Minh</a>
+      <a class="video-tab" data-tab="os" href="video.html?subject=os">Hệ điều hành</a>
+    </nav>
+
+    <section class="home-section" id="section-tthcm" data-subject="tthcm" aria-labelledby="tthcmHeading">
+      <h2 id="tthcmHeading">Tư tưởng Hồ Chí Minh</h2>
+      <div class="video-list">
+        <a class="category-card" href="video/tthcm/chapter1.html" target="_blank" rel="noopener">
+          <span class="subject-badge video-badge">C1</span>
+          <span class="subject-content">
+            <strong>Chương I</strong>
+            <small>Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập môn Tư tưởng Hồ Chí Minh</small>
+          </span>
+          <span class="subject-total">Xem video</span>
+        </a>
+        <a class="category-card" href="video/tthcm/chapter2.html" target="_blank" rel="noopener">
+          <span class="subject-badge video-badge">C2</span>
+          <span class="subject-content">
+            <strong>Chương II</strong>
+            <small>Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh</small>
+          </span>
+          <span class="subject-total">Xem video</span>
+        </a>
+        <a class="category-card" href="video/tthcm/chapter3.html" target="_blank" rel="noopener">
+          <span class="subject-badge video-badge">C3</span>
+          <span class="subject-content">
+            <strong>Chương III</strong>
+            <small>Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội</small>
+          </span>
+          <span class="subject-total">Xem video</span>
+        </a>
+        <a class="category-card" href="video/tthcm/chapter4.html" target="_blank" rel="noopener">
+          <span class="subject-badge video-badge">C4</span>
+          <span class="subject-content">
+            <strong>Chương IV</strong>
+            <small>Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân</small>
+          </span>
+          <span class="subject-total">Xem video</span>
+        </a>
+        <a class="category-card" href="video/tthcm/chapter5.html" target="_blank" rel="noopener">
+          <span class="subject-badge video-badge">C5</span>
+          <span class="subject-content">
+            <strong>Chương V</strong>
+            <small>Tư tưởng Hồ Chí Minh về đại đoàn kết toàn dân tộc và đoàn kết quốc tế</small>
+          </span>
+          <span class="subject-total">Xem video</span>
+        </a>
+        <a class="category-card" href="video/tthcm/chapter6.html" target="_blank" rel="noopener">
+          <span class="subject-badge video-badge">C6</span>
+          <span class="subject-content">
+            <strong>Chương VI</strong>
+            <small>Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người</small>
+          </span>
+          <span class="subject-total">Xem video</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-section" id="section-os" data-subject="os" aria-labelledby="osHeading">
+      <h2 id="osHeading">Hệ điều hành</h2>
+      <div class="video-empty">
+        Hiện chưa có video cho môn Hệ điều hành. Nội dung sẽ được bổ sung sau.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const subject = params.get("subject");
+      const validSubjects = ["tthcm", "os"];
+      const activeKey = validSubjects.includes(subject) ? subject : "all";
+
+      const titleMap = {
+        all: "Danh sách video bài giảng",
+        tthcm: "Video - Tư tưởng Hồ Chí Minh",
+        os: "Video - Hệ điều hành"
+      };
+
+      const headingEl = document.getElementById("videoPageTitle");
+      if (headingEl) {
+        headingEl.textContent = titleMap[activeKey];
+      }
+      document.title = "Practice Quiz - " + titleMap[activeKey];
+
+      document.querySelectorAll(".video-tab").forEach(function (tab) {
+        tab.classList.toggle("active", tab.dataset.tab === activeKey);
+      });
+
+      document.querySelectorAll("section[data-subject]").forEach(function (section) {
+        const shouldShow = activeKey === "all" || section.dataset.subject === activeKey;
+        section.hidden = !shouldShow;
+      });
+    })();
+  </script>
+</body>
+</html>
