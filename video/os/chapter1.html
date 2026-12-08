@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chương 1: Tổng quan về Hệ điều hành</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F7FA;
+  --panel:#FFFFFF;
+  --panel-alt:#E9EFF6;
+  --ink:#0F172A;
+  --muted:#475569;
+  --accent:#0369A1;
+  --accent-soft:rgba(3,105,161,.11);
+  --teal:#0D9488;
+  --teal-soft:rgba(13,148,136,.12);
+  --amber:#D97706;
+  --amber-soft:rgba(217,119,6,.13);
+  --rose:#BE123C;
+  --rose-soft:rgba(190,18,60,.11);
+  --line:#CBD5E1;
+  --code-bg:#0F172A;
+  --code-ink:#E2E8F0;
+  --shadow:0 8px 28px rgba(15,23,42,.06);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1120;
+    --panel:#111827;
+    --panel-alt:#1E293B;
+    --ink:#F1F5F9;
+    --muted:#94A3B8;
+    --accent:#38BDF8;
+    --accent-soft:rgba(56,189,248,.16);
+    --teal:#2DD4BF;
+    --teal-soft:rgba(45,212,191,.16);
+    --amber:#FBBF24;
+    --amber-soft:rgba(251,191,36,.16);
+    --rose:#FB7185;
+    --rose-soft:rgba(251,113,133,.16);
+    --line:#334155;
+    --code-bg:#020617;
+    --code-ink:#E2E8F0;
+    --shadow:0 10px 32px rgba(0,0,0,.40);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1120;
+  --panel:#111827;
+  --panel-alt:#1E293B;
+  --ink:#F1F5F9;
+  --muted:#94A3B8;
+  --accent:#38BDF8;
+  --accent-soft:rgba(56,189,248,.16);
+  --teal:#2DD4BF;
+  --teal-soft:rgba(45,212,191,.16);
+  --amber:#FBBF24;
+  --amber-soft:rgba(251,191,36,.16);
+  --rose:#FB7185;
+  --rose-soft:rgba(251,113,133,.16);
+  --line:#334155;
+  --code-bg:#020617;
+  --code-ink:#E2E8F0;
+  --shadow:0 10px 32px rgba(0,0,0,.40);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 5vw;
+  border-bottom:1px solid var(--line);
+  background:var(--panel);
+  font-size:13px;
+  color:var(--muted);
+  flex-shrink:0;
+}
+#topbar .ch-tag{
+  font-family:"Space Grotesk","Be Vietnam Pro",sans-serif;
+  font-weight:700;
+  color:var(--accent);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+#topbar .sec-crumb{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-weight:500;
+}
+#stage{
+  flex:1;
+  position:relative;
+  min-height:0;
+  overflow:hidden;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  padding:3.6vh 6vw;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  gap:2vh;
+  max-width:1160px;
+  margin:0 auto;
+  width:100%;
+  overflow-y:auto;
+}
+.slide.on{
+  display:flex;
+  animation:fadeSlide .36s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:clamp(12px,1.25vw,14px);
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.kicker::before{
+  content:"";
+  width:22px;
+  height:2px;
+  background:var(--teal);
+  display:inline-block;
+}
+h1,h2{
+  font-family:"Space Grotesk","Be Vietnam Pro",sans-serif;
+  margin:0;
+  color:var(--ink);
+}
+h1{
+  font-size:clamp(28px,4.8vw,56px);
+  line-height:1.14;
+  font-weight:700;
+  letter-spacing:-.02em;
+}
+h2{
+  font-size:clamp(22px,3.3vw,38px);
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+h3{
+  font-size:clamp(15px,1.85vw,20px);
+  line-height:1.3;
+  margin:0 0 6px;
+  font-weight:700;
+  color:var(--ink);
+}
+p,li{
+  font-size:clamp(14.5px,1.75vw,19.5px);
+  line-height:1.56;
+  margin:0;
+  color:var(--muted);
+}
+p b,li b,strong{color:var(--ink);font-weight:700}
+.lead{
+  font-size:clamp(16px,2vw,22px);
+  line-height:1.5;
+  color:var(--ink);
+  max-width:46em;
+}
+.divider{
+  width:72px;
+  height:4px;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),var(--teal));
+}
+.slide-hero{align-items:flex-start;gap:2.4vh}
+.hero-badge{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:700;
+  font-size:clamp(12px,1.35vw,14px);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.pill{
+  padding:6px 12px;
+  border-radius:8px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  font-size:clamp(12px,1.35vw,14px);
+  color:var(--muted);
+  font-weight:600;
+}
+.slide-section{align-items:flex-start}
+.sec-num{
+  font-family:"Space Grotesk","Be Vietnam Pro",sans-serif;
+  font-size:clamp(54px,9.5vw,116px);
+  font-weight:700;
+  line-height:.9;
+  color:var(--teal-soft);
+  -webkit-text-stroke:1.5px var(--teal);
+  user-select:none;
+}
+.blist{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:1.3vh;
+}
+.blist.compact{gap:.9vh}
+.blist li{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:10px;
+  padding:1.4vh 1.6vw;
+  box-shadow:var(--shadow);
+}
+.blist.compact li{padding:1vh 1.4vw;font-size:clamp(14px,1.55vw,17.5px)}
+.blist li .idx{
+  flex-shrink:0;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:13px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:2px;
+}
+.blist li .txt{flex:1;color:var(--ink)}
+.blist li .sub{display:block;font-size:.88em;color:var(--muted);margin-top:3px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:1.8vh 1.6vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.card.lit{
+  border-color:var(--accent);
+  transform:translateY(-3px);
+  box-shadow:0 12px 26px rgba(3,105,161,.16);
+}
+.card-tag{
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--teal);
+}
+.card p{font-size:clamp(13.5px,1.5vw,17px);line-height:1.5}
+.compare{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+}
+.cmp-col{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-top:4px solid var(--accent);
+  border-radius:12px;
+  padding:2vh 1.8vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.cmp-col.alt{border-top-color:var(--teal)}
+.cmp-col ul{margin:0;padding-left:1.2em;display:grid;gap:7px}
+.cmp-col li{font-size:clamp(13.5px,1.55vw,17.5px);color:var(--ink)}
+.takeaway{
+  background:var(--amber-soft);
+  border:1px solid var(--amber);
+  border-radius:10px;
+  padding:1.2vh 1.6vw;
+  font-size:clamp(13.5px,1.55vw,17px);
+  color:var(--ink);
+}
+.timeline{display:grid;gap:10px}
+.t-item{
+  display:grid;
+  grid-template-columns:minmax(95px,155px) 1fr;
+  gap:14px;
+  align-items:start;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:1.2vh 1.5vw;
+  transition:border-color .35s ease,background .35s ease,transform .35s ease;
+}
+.t-item.lit{
+  border-color:var(--accent);
+  background:var(--panel-alt);
+  transform:translateX(4px);
+}
+.t-date{
+  font-family:"JetBrains Mono",monospace;
+  font-weight:700;
+  font-size:clamp(13px,1.45vw,16.5px);
+  color:var(--accent);
+}
+.t-desc{font-size:clamp(13.5px,1.55vw,17.5px);color:var(--ink)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+.f-step{
+  flex:1 1 170px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:1.6vh 1.4vw;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  transition:border-color .35s ease,transform .35s ease,box-shadow .35s ease;
+}
+.f-step.lit{
+  border-color:var(--teal);
+  transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(13,148,136,.16);
+}
+.f-num{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;
+  font-weight:700;
+  color:var(--teal);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.f-step p{font-size:clamp(13px,1.45vw,16.5px)}
+.callout-box{
+  background:linear-gradient(135deg,var(--panel) 0%,var(--panel-alt) 100%);
+  border:1.5px solid var(--accent);
+  border-radius:14px;
+  padding:2.4vh 2.4vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.callout-box .main-point{
+  font-size:clamp(17px,2.15vw,24px);
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.42;
+}
+.formula-box,.code-box{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  background:var(--code-bg);
+  color:var(--code-ink);
+  border-radius:10px;
+  padding:1.5vh 1.8vw;
+  font-size:clamp(12.5px,1.4vw,16px);
+  line-height:1.55;
+  overflow-x:auto;
+  margin:0;
+  border:1px solid var(--line);
+}
+.note-foot{
+  font-size:clamp(13px,1.45vw,15.5px);
+  color:var(--muted);
+  border-top:1px dashed var(--line);
+  padding-top:10px;
+}
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow)}
+.os-tbl{width:100%;border-collapse:collapse;font-size:clamp(12.5px,1.4vw,16px)}
+.os-tbl th,.os-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.os-tbl th{background:var(--panel-alt);color:var(--ink);font-weight:700;white-space:nowrap}
+.os-tbl td{color:var(--ink)}
+.os-tbl tr:last-child td{border-bottom:none}
+.bar-strip{
+  display:flex;
+  width:100%;
+  border-radius:12px;
+  overflow:hidden;
+  border:1.5px solid var(--line);
+  min-height:66px;
+  box-shadow:var(--shadow);
+}
+.bar-seg{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:8px 6px;
+  border-right:1px solid rgba(255,255,255,.28);
+  text-align:center;
+  transition:transform .3s ease,filter .3s ease;
+}
+.bar-seg:last-child{border-right:none}
+.bar-seg.lit{filter:brightness(1.12);transform:scaleY(1.04)}
+.bar-lbl{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(12px,1.4vw,16px)}
+.bar-sub{font-size:clamp(11px,1.15vw,13px);opacity:.9}
+.tone-a{background:var(--accent);color:#fff}
+.tone-b{background:var(--teal);color:#fff}
+.tone-c{background:var(--amber);color:#0F172A}
+.tone-d{background:var(--rose);color:#fff}
+.tone-free{background:var(--panel-alt);color:var(--muted);border:1px dashed var(--line)}
+.bar-ticks{
+  display:flex;
+  justify-content:space-between;
+  font-family:"JetBrains Mono",monospace;
+  font-size:clamp(11.5px,1.25vw,14px);
+  color:var(--muted);
+  padding:0 2px;
+}
+#ctrl{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 4vw calc(10px + env(safe-area-inset-bottom,0px));
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  flex-shrink:0;
+}
+#ctrl button{
+  background:none;
+  border:1px solid var(--line);
+  color:var(--ink);
+  border-radius:8px;
+  min-width:40px;
+  height:36px;
+  font-size:15px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 8px;
+  transition:background .15s ease,border-color .15s ease;
+}
+#ctrl button:hover{background:var(--panel-alt);border-color:var(--accent)}
+#ctrl button:focus-visible,#start button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#prog-wrap{flex:1;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+#prog-total{height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+#fill-total{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+#prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--teal)}
+#num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);min-width:62px;text-align:right;font-weight:600}
+#drawer{
+  position:fixed;
+  top:0;right:0;bottom:0;
+  width:min(380px,88vw);
+  background:var(--panel);
+  border-left:1px solid var(--line);
+  box-shadow:-12px 0 36px rgba(0,0,0,.18);
+  transform:translateX(100%);
+  transition:transform .28s cubic-bezier(.22,1,.36,1);
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+}
+#drawer.open{transform:translateX(0)}
+#drawer-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  font-weight:700;font-size:15px;color:var(--ink);
+}
+#drawer-close{
+  background:none;border:1px solid var(--line);color:var(--ink);
+  border-radius:6px;width:32px;height:32px;cursor:pointer;font-size:16px;
+}
+#drawer-list{flex:1;overflow-y:auto;padding:8px}
+.d-item{
+  width:100%;text-align:left;background:none;border:none;color:var(--ink);
+  padding:9px 10px;border-radius:8px;cursor:pointer;
+  display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.35;
+}
+.d-item:hover{background:var(--panel-alt)}
+.d-item.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.d-n{
+  flex-shrink:0;min-width:24px;height:22px;border-radius:6px;
+  background:var(--panel-alt);color:var(--muted);
+  font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.d-item.active .d-n{background:var(--accent);color:#fff}
+#start{
+  position:fixed;inset:0;z-index:30;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:6vw;gap:20px;
+}
+#start h1{max-width:22ch;font-size:clamp(26px,4.5vw,50px)}
+#start p{max-width:46ch;font-size:clamp(15px,1.8vw,19px);color:var(--muted)}
+#go{
+  background:var(--accent);color:#fff;border:none;border-radius:12px;
+  padding:14px 32px;font-size:17px;font-weight:700;cursor:pointer;
+  box-shadow:0 8px 24px rgba(3,105,161,.28);
+  transition:transform .15s ease,filter .15s ease;
+}
+#go:hover{transform:translateY(-1px);filter:brightness(1.08)}
+#start .cap{font-size:13px;color:var(--muted);max-width:44ch}
+@media (prefers-reduced-motion:reduce){
+  .slide.on{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <span class="ch-tag">Chương 1</span>
+  <span class="sec-crumb" id="crumb">Chương 1: Tổng quan về Hệ điều hành</span>
+</div>
+<div id="stage">
+<section class="slide slide-hero" data-dur="6500" data-sec="Chương 1 • Tổng quan về hệ điều hành" data-title="Mở đầu Chương 1: Tổng quan về hệ điều hành" data-narr="Chào mừng bạn đến với bài giảng Chương một, Tổng quan về hệ điều hành. Video này tổng hợp đầy đủ năm nhóm kiến thức trọng tâm theo đề cương ôn tập và bài giảng Hệ điều hành, giúp bạn nắm vững bản chất hệ thống trước khi bước vào các chương chuyên sâu.">
+<span class="hero-badge">CHƯƠNG 1 • HỆ ĐIỀU HÀNH • 62 SLIDE</span>
+<h1>Tổng quan về Hệ điều hành</h1>
+<div class="divider"></div>
+<p class="lead">Tổng hợp trọn vẹn kiến thức cốt lõi theo Đề cương ôn tập và Bài giảng Hệ điều hành: từ khái niệm, dịch vụ, lời gọi hệ thống, đa chương trình đến nhân và kiến trúc hệ điều hành.</p>
+<div class="hero-meta"><span class="pill">62 slide trọng tâm</span><span class="pill">Bám sát Đề cương &amp; Bài giảng 2022</span><span class="pill">5 phần hệ thống</span></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, vai trò &amp; hệ thống máy tính" data-title="Lộ trình 5 phần của Chương 1" data-narr="Chương một được chia thành năm phần mạch lạc. Bạn sẽ đi từ khái niệm và chức năng, sang dịch vụ và khởi động, tiếp đến là đa chương trình và chia sẻ thời gian, rồi cấu tạo nhân cùng hai chế độ hoạt động, và cuối cùng là so sánh các kiến trúc hệ điều hành.">
+<span class="kicker">Lộ trình ôn tập</span>
+<h2>Năm nội dung trọng tâm của Chương 1</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Khái niệm, vai trò &amp; hai chức năng cơ bản</b><span class="sub">Vị trí của hệ điều hành giữa phần cứng, ứng dụng và người dùng.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Dịch vụ, API, lời gọi hệ thống &amp; khởi động</b><span class="sub">Cách chương trình giao tiếp với nhân và quy trình tải OS khi bật máy.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Xử lý theo mẻ, đa chương &amp; chia sẻ thời gian</b><span class="sub">Sự tiến hóa qua 5 thế hệ và yêu cầu phần cứng cho đa chương trình.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Thành phần của OS, nhân &amp; hai chế độ CPU</b><span class="sub">Chế độ nhân đặc quyền và chế độ người dùng bị giới hạn.</span></span></li><li><span class="idx">5</span><span class="txt"><b>Cấu trúc nguyên khối, phân lớp &amp; vi nhân</b><span class="sub">Kiến trúc tổ chức nhân và so sánh ưu nhược điểm từng mô hình.</span></span></li></ul>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 1 • Khái niệm, vai trò &amp; hệ thống máy tính" data-title="Phần 1: Khái niệm, vai trò và hệ thống máy tính" data-narr="Chúng ta bắt đầu Phần một: khái niệm, vai trò và các thành phần cơ bản của một hệ thống máy tính hiện đại.">
+<div class="sec-num">01</div>
+<span class="kicker">Phần 1</span>
+<h1>Khái niệm, vai trò và thành phần hệ thống máy tính</h1>
+<div class="divider"></div>
+<p class="lead">Hiểu rõ hệ điều hành là gì, nằm ở đâu trong kiến trúc máy tính và thực hiện hai chức năng trụ cột nào.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, vai trò &amp; hệ thống máy tính" data-title="Định nghĩa hệ điều hành" data-narr="Hệ điều hành là một chương trình hệ thống quản lý phần cứng máy tính, cấp phát tài nguyên cho các ứng dụng và đóng vai trò cầu nối trung gian giữa người dùng với phần cứng. Tùy thiết bị mà hệ điều hành ưu tiên sự thuận tiện hay tối ưu hiệu suất.">
+<span class="kicker">Khái niệm cốt lõi</span>
+<h2>Hệ điều hành là gì?</h2>
+<div class="callout-box"><div class="main-point">Hệ điều hành (OS) là chương trình hệ thống quản lý phần cứng máy tính, cấp phát tài nguyên cho chương trình ứng dụng và đóng vai trò trung gian giữa người dùng với phần cứng.</div><p>Tùy mục đích thiết kế: hệ điều hành máy tính lớn tối ưu hiệu suất phần cứng; hệ điều hành PC cân bằng giữa hiệu năng và đa nhiệm; hệ điều hành di động ưu tiên giao tiếp thuận tiện và tiết kiệm năng lượng.</p></div>
+<div class="takeaway"><b>Mẹo ôn thi:</b> Ghi nhớ 3 vế khi trả lời tự luận: quản lý phần cứng, cấp phát tài nguyên cho ứng dụng, làm trung gian cho người dùng.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, vai trò &amp; hệ thống máy tính" data-title="Bốn thành phần của hệ thống máy tính" data-narr="Một hệ thống máy tính gồm bốn tầng từ dưới lên trên: phần cứng cung cấp tài nguyên tính toán cơ bản, hệ điều hành đứng giữa điều phối mọi tài nguyên, phía trên là các chương trình ứng dụng, và tầng cao nhất là người dùng hoặc các hệ thống khác." data-anim="pillars">
+<span class="kicker">Kiến trúc tổng thể</span>
+<h2>Bốn thành phần của một hệ thống máy tính</h2>
+<div class="grid"><div class="card"><span class="card-tag">Tầng 1 • Dưới cùng</span><h3>Phần cứng (Hardware)</h3><p>CPU, bộ nhớ chính (RAM), thiết bị vào/ra (I/O) và lưu trữ — cung cấp năng lực tính toán thô.</p></div><div class="card"><span class="card-tag">Tầng 2 • Trung gian</span><h3>Hệ điều hành (OS)</h3><p>Điều phối và kiểm soát việc sử dụng phần cứng giữa các chương trình ứng dụng và người dùng.</p></div><div class="card"><span class="card-tag">Tầng 3 • Nghiệp vụ</span><h3>Chương trình ứng dụng</h3><p>Trình biên dịch, trình duyệt web, hệ quản trị CSDL, soạn thảo văn bản — giải quyết bài toán người dùng.</p></div><div class="card"><span class="card-tag">Tầng 4 • Trên cùng</span><h3>Người dùng (Users)</h3><p>Con người, các máy tính khác hoặc thiết bị tự động tương tác với hệ thống.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, vai trò &amp; hệ thống máy tính" data-title="Hai góc nhìn về vai trò của hệ điều hành" data-narr="Vai trò của hệ điều hành được nhìn từ hai phía. Với người dùng, nó mang lại sự thuận tiện và che giấu sự phức tạp của phần cứng. Với hệ thống, nó vừa là bộ cấp phát tài nguyên công bằng, vừa là chương trình điều khiển để ngăn ngừa lỗi và xung đột.">
+<span class="kicker">Vai trò kép</span>
+<h2>Hệ điều hành dưới hai góc nhìn</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Góc nhìn từ trên xuống</span><h3>Góc nhìn Người dùng</h3><ul><li>Quan tâm đến sự thuận tiện, dễ sử dụng và phản hồi nhanh.</li><li>Không cần biết chi tiết thanh ghi, ngắt hay địa chỉ vật lý.</li><li>Coi máy tính như một máy mở rộng thân thiện qua GUI hoặc CLI.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Góc nhìn từ dưới lên</span><h3>Góc nhìn Hệ thống</h3><ul><li>OS là Bộ cấp phát tài nguyên (Resource Allocator) cho nhiều tiến trình.</li><li>OS là Chương trình điều khiển (Control Program) ngăn ngừa lỗi và lạm dụng.</li><li>Tối ưu hiệu suất CPU, bộ nhớ và thiết bị I/O công bằng, an toàn.</li></ul></div></div>
+<div class="takeaway"><b>So sánh nhanh:</b> Hai góc nhìn này dẫn trực tiếp đến hai chức năng cơ bản của hệ điều hành.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, vai trò &amp; hệ thống máy tính" data-title="Hai chức năng cơ bản của hệ điều hành" data-narr="Hệ điều hành có hai chức năng cơ bản. Thứ nhất là tạo ra máy mở rộng bằng cách trừu tượng hóa phần cứng thành file, tiến trình và bộ nhớ ảo. Thứ hai là quản lý tài nguyên, phân bổ CPU, bộ nhớ và thiết bị vào ra theo thời gian và không gian một cách công bằng.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Hai chức năng cơ bản của hệ điều hành</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Chức năng 1</span><h3>Cung cấp máy mở rộng (Trừu tượng hóa)</h3><ul><li>Che giấu chi tiết phần cứng phức tạp, khó lập trình.</li><li>Biến đĩa vật lý thành khái niệm File và Thư mục.</li><li>Biến CPU và RAM thành khái niệm Tiến trình và Không gian địa chỉ.</li><li>Giúp lập trình viên làm việc qua giao diện thống nhất, dễ hiểu.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Chức năng 2</span><h3>Quản lý tài nguyên (Resource Manager)</h3><ul><li>Phân bổ CPU, bộ nhớ, ổ đĩa, máy in cho nhiều chương trình.</li><li>Ghép kênh theo thời gian: các tiến trình luân phiên dùng CPU.</li><li>Ghép kênh theo không gian: chia RAM và đĩa cho nhiều tiến trình.</li><li>Đảm bảo công bằng, hiệu quả và cô lập bảo vệ lẫn nhau.</li></ul></div></div>
+<div class="takeaway"><b>So sánh nhanh:</b> Đề thi tự luận rất hay hỏi: &#x27;Nêu hai chức năng cơ bản của hệ điều hành&#x27; — luôn trình bày đủ Máy mở rộng và Quản lý tài nguyên.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, vai trò &amp; hệ thống máy tính" data-title="Cơ chế quản lý tài nguyên: Thời gian và Không gian" data-narr="Để nhiều chương trình cùng chạy trên một máy, hệ điều hành dùng hai kỹ thuật ghép kênh. Ghép kênh theo thời gian cho các tiến trình thay phiên dùng CPU, còn ghép kênh theo không gian chia bộ nhớ và đĩa thành các vùng độc lập cho từng tiến trình.">
+<span class="kicker">Quản lý tài nguyên</span>
+<h2>Hai hình thức chia sẻ tài nguyên cốt lõi</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Ghép kênh theo thời gian (Time Multiplexing)</b><span class="sub">Nhiều tiến trình luân phiên sử dụng chung một tài nguyên không thể chia nhỏ tức thời, điển hình là CPU và máy in.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Ghép kênh theo không gian (Space Multiplexing)</b><span class="sub">Tài nguyên được chia thành nhiều vùng để nhiều tiến trình cùng sở hữu đồng thời, điển hình là bộ nhớ chính RAM và ổ đĩa.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Nguyên tắc bảo vệ &amp; kế toán</b><span class="sub">Hệ điều hành ghi nhận tiến trình nào đang giữ tài nguyên nào, ngăn tiến trình này ghi đè lên vùng nhớ của tiến trình khác.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, vai trò &amp; hệ thống máy tính" data-title="Tổ chức phần cứng máy tính hiện đại" data-narr="Ở tầng phần cứng, CPU, bộ nhớ chính và các bộ điều khiển thiết bị kết nối qua bus chung. Thiết bị vào ra thông báo hoàn tất công việc cho CPU thông qua cơ chế ngắt, còn DMA giúp truyền dữ liệu tốc độ cao trực tiếp giữa thiết bị và bộ nhớ chính." data-anim="flow">
+<span class="kicker">Nền tảng phần cứng</span>
+<h2>Tổ chức phần cứng cơ bản của máy tính</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>CPU</h3><p>Thực thi lệnh theo chu kỳ tìm nạp, giải mã, thực thi; chứa các thanh ghi và bộ đếm chương trình.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>Bộ nhớ chính (RAM)</h3><p>Mảng byte truy cập nhanh mà CPU có thể đọc ghi trực tiếp; chứa mã lệnh và dữ liệu đang chạy.</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>Bộ điều khiển thiết bị</h3><p>Mỗi loại thiết bị I/O có controller riêng cùng bộ đệm cục bộ, kết nối qua bus hệ thống.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>Ngắt (Interrupt) &amp; DMA</h3><p>Thiết bị báo hiệu hoàn thành bằng ngắt; DMA truyền khối dữ liệu lớn trực tiếp vào RAM không làm bận CPU.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, vai trò &amp; hệ thống máy tính" data-title="Cơ chế ngắt — Động lực vận hành hệ điều hành" data-narr="Hệ điều hành hiện đại vận hành theo cơ chế hướng ngắt. Mỗi khi thiết bị báo xong hoặc chương trình gọi dịch vụ, CPU lập tức lưu trạng thái hiện tại, tra bảng véc tơ ngắt để chạy trình phục vụ tương ứng rồi mới quay lại công việc cũ.">
+<span class="kicker">Hệ điều hành hướng ngắt</span>
+<h2>Hệ điều hành hiện đại hoạt động theo cơ chế hướng ngắt</h2>
+<div class="callout-box"><div class="main-point">Khi xảy ra ngắt phần cứng (I/O xong, hết giờ timer) hoặc bẫy phần mềm (lời gọi hệ thống, chia cho 0), CPU tạm dừng tiến trình hiện tại, lưu ngữ cảnh và nhảy tới trình xử lý ngắt qua bảng vector ngắt.</div><div class="note-foot">Phân biệt: Ngắt phần cứng (Interrupt) là bất đồng bộ từ bên ngoài CPU; Bẫy (Trap/Exception) là đồng bộ do chính lệnh đang chạy gây ra.</div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, vai trò &amp; hệ thống máy tính" data-title="Hệ thống phân cấp lưu trữ" data-narr="Bộ nhớ máy tính được tổ chức theo hình tháp phân cấp. Trên đỉnh là thanh ghi và bộ nhớ đệm cực nhanh nhưng đắt đỏ. Ở giữa là bộ nhớ chính RAM, còn dưới đáy là ổ đĩa và thiết bị lưu trữ thứ cấp dung lượng lớn, giữ dữ liệu bền vững khi mất điện." data-anim="bars">
+<span class="kicker">Lưu trữ dữ liệu</span>
+<h2>Phân cấp bộ nhớ: Nhanh – Nhỏ – Đắt đến Chậm – Lớn – Rẻ</h2>
+<div class="bar-strip"><div class="bar-seg tone-d" style="flex:1"><span class="bar-lbl">Thanh ghi</span><span class="bar-sub">&lt; 1 ns</span></div><div class="bar-seg tone-c" style="flex:1.3"><span class="bar-lbl">Cache L1/L2/L3</span><span class="bar-sub">1–15 ns</span></div><div class="bar-seg tone-a" style="flex:1.7"><span class="bar-lbl">RAM (Chính)</span><span class="bar-sub">50–100 ns</span></div><div class="bar-seg tone-b" style="flex:2.2"><span class="bar-lbl">SSD / Đĩa từ</span><span class="bar-sub">µs – ms</span></div><div class="bar-seg tone-free" style="flex:1.8"><span class="bar-lbl">Băng từ / Lưu trữ nguội</span><span class="bar-sub">Giây</span></div></div>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Thanh ghi, Cache và RAM là bộ nhớ khả biến (mất dữ liệu khi tắt nguồn).</span></li><li><span class="idx">•</span><span class="txt">SSD, đĩa từ là bộ nhớ thứ cấp không khả biến, dung lượng lớn để lưu file lâu dài.</span></li></ul>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 2 • Dịch vụ, lời gọi hệ thống &amp; khởi động" data-title="Phần 2: Dịch vụ, API, lời gọi hệ thống &amp; khởi động" data-narr="Chuyển sang Phần hai, chúng ta tìm hiểu các dịch vụ của hệ điều hành, giao diện lập trình, cơ chế lời gọi hệ thống và quá trình khởi động máy tính.">
+<div class="sec-num">02</div>
+<span class="kicker">Phần 2</span>
+<h1>Dịch vụ, Giao diện lập trình, Lời gọi hệ thống và Khởi động OS</h1>
+<div class="divider"></div>
+<p class="lead">Hệ điều hành cung cấp dịch vụ gì, chương trình gọi chúng ra sao và máy tính tải hệ điều hành như thế nào khi bật nguồn.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dịch vụ, lời gọi hệ thống &amp; khởi động" data-title="Nhóm dịch vụ hỗ trợ người dùng" data-narr="Hệ điều hành cung cấp sáu nhóm dịch vụ chính cho người dùng và chương trình: giao diện tương tác, nạp và thực thi chương trình, thao tác vào ra, quản lý hệ thống file, giao tiếp giữa các tiến trình và phát hiện xử lý lỗi." data-anim="pillars">
+<span class="kicker">Dịch vụ hệ điều hành</span>
+<h2>Sáu dịch vụ trực tiếp hỗ trợ người dùng và chương trình</h2>
+<div class="grid"><div class="card"><span class="card-tag">Dịch vụ 1</span><h3>Giao diện người dùng</h3><p>Cung cấp dòng lệnh (CLI), giao diện đồ họa (GUI) hoặc giao diện theo mẻ.</p></div><div class="card"><span class="card-tag">Dịch vụ 2</span><h3>Thực thi chương trình</h3><p>Nạp chương trình vào bộ nhớ, chạy và kết thúc bình thường hoặc khi có lỗi.</p></div><div class="card"><span class="card-tag">Dịch vụ 3</span><h3>Thao tác I/O</h3><p>Cung cấp cơ chế đọc ghi tệp và thiết bị vào ra an toàn, hiệu quả.</p></div><div class="card"><span class="card-tag">Dịch vụ 4</span><h3>Thao tác hệ thống file</h3><p>Tạo, xóa, đọc, ghi, tìm kiếm và phân quyền file, thư mục.</p></div><div class="card"><span class="card-tag">Dịch vụ 5</span><h3>Giao tiếp (IPC)</h3><p>Cho phép các tiến trình trao đổi dữ liệu qua bộ nhớ dùng chung hoặc thông điệp.</p></div><div class="card"><span class="card-tag">Dịch vụ 6</span><h3>Phát hiện lỗi</h3><p>Giám sát lỗi CPU, bộ nhớ, thiết bị I/O và lỗi chương trình để xử lý kịp thời.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dịch vụ, lời gọi hệ thống &amp; khởi động" data-title="Nhóm dịch vụ đảm bảo vận hành hệ thống" data-narr="Ngoài dịch vụ cho người dùng, hệ điều hành còn có ba nhóm dịch vụ cốt lõi để tự vận hành ổn định: cấp phát tài nguyên khi có nhiều tác vụ, ghi nhận mức sử dụng tài nguyên, và đảm bảo bảo vệ nội bộ cùng an ninh hệ thống.">
+<span class="kicker">Dịch vụ nội bộ</span>
+<h2>Ba nhóm dịch vụ giúp hệ thống vận hành hiệu quả và an toàn</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Cấp phát tài nguyên (Resource Allocation)</b><span class="sub">Khi nhiều tiến trình chạy đồng thời, OS phân bổ chu kỳ CPU, vùng nhớ RAM, không gian lưu trữ và thiết bị I/O.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Ghi nhận &amp; kế toán (Accounting / Logging)</b><span class="sub">Theo dõi từng người dùng và tiến trình đã tiêu thụ bao nhiêu tài nguyên để thống kê hoặc tối ưu hiệu năng.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Bảo vệ và An ninh (Protection &amp; Security)</b><span class="sub">Bảo vệ kiểm soát truy cập nội bộ giữa các tiến trình; An ninh xác thực người dùng và chống truy cập trái phép từ bên ngoài.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dịch vụ, lời gọi hệ thống &amp; khởi động" data-title="So sánh giao diện CLI và GUI" data-narr="Người dùng tương tác với hệ điều hành qua hai loại giao diện chính. Bộ dịch lệnh như bash nhận câu lệnh văn bản, rất mạnh cho tự động hóa. Giao diện đồ họa dùng cửa sổ và biểu tượng trực quan, thân thiện hơn nhưng tốn nhiều tài nguyên hơn.">
+<span class="kicker">Giao diện người dùng</span>
+<h2>Bộ dịch lệnh (CLI / Shell) và Giao diện đồ họa (GUI)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">CLI / Shell</span><h3>Giao diện dòng lệnh</h3><ul><li>Nhận lệnh văn bản từ người dùng và thực thi (command.com của DOS, bash của Linux).</li><li>Nhẹ, tiêu tốn ít tài nguyên, dễ tự động hóa bằng kịch bản (script).</li><li>Đòi hỏi người dùng nhớ cú pháp lệnh.</li></ul></div><div class="cmp-col alt"><span class="card-tag">GUI • Mô hình WIMP</span><h3>Giao diện đồ họa</h3><ul><li>Thao tác trực quan với cửa sổ, biểu tượng, menu, con trỏ (Windows Explorer, X Window).</li><li>Thân thiện, dễ tiếp cận với người dùng phổ thông.</li><li>Tiêu tốn nhiều CPU và RAM hơn so với dòng lệnh.</li></ul></div></div>
+<div class="takeaway"><b>So sánh nhanh:</b> Cần phân biệt rõ: Shell/GUI là giao diện giữa người dùng và OS; còn Lời gọi hệ thống là giao diện giữa chương trình và OS.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dịch vụ, lời gọi hệ thống &amp; khởi động" data-title="Giao diện lập trình ứng dụng (API)" data-narr="Thay vì gọi trực tiếp lời gọi hệ thống bằng hợp ngữ phức tạp, lập trình viên thường dùng giao diện lập trình API như POSIX trên Linux hay Win32 trên Windows. Thư viện API giúp mã nguồn gọn gàng, dễ đọc và dễ chuyển đổi giữa các hệ máy.">
+<span class="kicker">Giao diện lập trình</span>
+<h2>Vì sao lập trình viên dùng API thay vì gọi trực tiếp lời gọi hệ thống?</h2>
+<div class="callout-box"><div class="main-point">API (Application Programming Interface) là tập các hàm thư viện chuẩn (như POSIX API cho UNIX/Linux, Win32 API cho Windows, Java API cho JVM) bao bọc lấy lời gọi hệ thống cấp thấp.</div><p>Nhờ API, mã nguồn dễ viết bằng ngôn ngữ bậc cao như C/C++, dễ mang sang hệ máy khác (tính khả chuyển) và không phải xử lý trực tiếp mã hợp ngữ hay quy ước thanh ghi phức tạp.</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dịch vụ, lời gọi hệ thống &amp; khởi động" data-title="Khái niệm lời gọi hệ thống (System Call)" data-narr="Lời gọi hệ thống là cơ chế duy nhất để một chương trình đang chạy ở chế độ người dùng nhờ nhân thực hiện các thao tác đặc quyền như đọc đĩa hay tạo tiến trình. Khác với gọi hàm thông thường, lời gọi hệ thống kích hoạt lệnh bẫy để chuyển vào nhân.">
+<span class="kicker">Lời gọi hệ thống</span>
+<h2>Bản chất của Lời gọi hệ thống (System Call)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Định nghĩa</b><span class="sub">Là giao diện lập trình ở mức thấp nhất mà chương trình ứng dụng dùng để yêu cầu dịch vụ đặc quyền từ nhân hệ điều hành.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Lệnh máy mở rộng</b><span class="sub">Trước đây được gọi bằng lệnh hợp ngữ đặc biệt như ngắt 21h của DOS; nay được gói trong thư viện C như read, write, open, fork.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Điểm khác biệt với lời gọi hàm thường</b><span class="sub">Lời gọi hàm thông thường chạy hoàn toàn trong chế độ người dùng; chỉ lời gọi hệ thống mới thực hiện lệnh bẫy (trap) để chuyển sang chế độ nhân.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dịch vụ, lời gọi hệ thống &amp; khởi động" data-title="Ví dụ lời gọi hệ thống read trong POSIX" data-narr="Hãy xem ví dụ lời gọi read trong bài giảng. Chương trình truyền vào ba tham số là định danh tệp, vùng đệm và số byte cần đọc. Nhân thực hiện thao tác đọc rồi trả về số byte thực đọc được, hoặc trả về âm một và ghi mã lỗi vào biến errno nếu thất bại.">
+<span class="kicker">Minh họa từ Bài giảng</span>
+<h2>Ví dụ thực tế: Lời gọi hệ thống read trong C / POSIX</h2>
+<pre class="code-box">count = read(fd, buffer, nbytes);
+
+// fd     : mô tả tệp cần đọc
+// buffer : con trỏ vùng đệm nhận dữ liệu
+// nbytes : số byte muốn đọc
+// Trả về : số byte thực sự đọc được, hoặc -1 nếu lỗi (mã lỗi ở errno)</pre>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Thư viện C đẩy tham số vào ngăn xếp hoặc thanh ghi rồi thực hiện lệnh TRAP.</span></li><li><span class="idx">•</span><span class="txt">Nhân kiểm tra tính hợp lệ của tham số, đọc dữ liệu từ đĩa vào buffer, rồi trả quyền về tiến trình.</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dịch vụ, lời gọi hệ thống &amp; khởi động" data-title="Quy trình thực hiện một lời gọi hệ thống" data-narr="Khi ứng dụng thực hiện một lời gọi hệ thống, quy trình đi qua sáu bước: gọi hàm thư viện và đẩy tham số, phát lệnh bẫy, CPU chuyển sang chế độ nhân, nhân tra bảng chạy thủ tục dịch vụ, trả kết quả, và cuối cùng đưa CPU trở lại chế độ người dùng." data-anim="flow">
+<span class="kicker">Cơ chế hoạt động</span>
+<h2>Sáu bước diễn ra khi chương trình thực hiện System Call</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>1. Gọi hàm thư viện</h3><p>Chương trình gọi hàm API, đẩy tham số vào ngăn xếp hoặc thanh ghi.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>2. Nạp mã lệnh &amp; TRAP</h3><p>Thư viện đặt số hiệu lời gọi hệ thống vào thanh ghi và phát lệnh bẫy TRAP.</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>3. Chuyển chế độ nhân</h3><p>CPU bật bit chế độ nhân, lưu ngữ cảnh và nhảy tới bộ điều phối lời gọi hệ thống.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>4. Tra bảng &amp; thực thi</h3><p>Nhân tra bảng định tuyến theo số hiệu để chạy thủ tục dịch vụ tương ứng.</p></div><div class="f-step"><span class="f-num">Bước 5</span><h3>5. Trả kết quả</h3><p>Nhân ghi kết quả vào thanh ghi hoặc vùng nhớ trả về, tắt bit chế độ nhân.</p></div><div class="f-step"><span class="f-num">Bước 6</span><h3>6. Tiếp tục ứng dụng</h3><p>CPU quay lại chế độ người dùng tại lệnh ngay sau lời gọi hệ thống.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dịch vụ, lời gọi hệ thống &amp; khởi động" data-title="Các nhóm lời gọi hệ thống phổ biến" data-narr="Các lời gọi hệ thống thường được chia thành sáu nhóm chính: điều khiển tiến trình, quản lý file, quản lý thiết bị, truy vấn thông tin hệ thống, giao tiếp giữa các tiến trình và thiết lập bảo vệ phân quyền." data-anim="pillars">
+<span class="kicker">Phân loại System Call</span>
+<h2>Sáu nhóm lời gọi hệ thống chính</h2>
+<div class="grid"><div class="card"><span class="card-tag">Nhóm 1</span><h3>Điều khiển tiến trình</h3><p>Tạo, kết thúc, nạp, thực thi, chờ tiến trình (fork, exec, wait, exit).</p></div><div class="card"><span class="card-tag">Nhóm 2</span><h3>Quản lý file</h3><p>Tạo, xóa, mở, đóng, đọc, ghi, định vị con trỏ (open, read, write, lseek).</p></div><div class="card"><span class="card-tag">Nhóm 3</span><h3>Quản lý thiết bị</h3><p>Yêu cầu, giải phóng, đọc ghi và thiết lập thuộc tính thiết bị I/O.</p></div><div class="card"><span class="card-tag">Nhóm 4</span><h3>Thông tin hệ thống</h3><p>Lấy ngày giờ, dữ liệu hệ thống, thuộc tính tiến trình và bộ nhớ.</p></div><div class="card"><span class="card-tag">Nhóm 5</span><h3>Giao tiếp (IPC)</h3><p>Tạo kết nối, gửi nhận thông điệp, ánh xạ vùng nhớ dùng chung.</p></div><div class="card"><span class="card-tag">Nhóm 6</span><h3>Bảo vệ (Protection)</h3><p>Thiết lập và kiểm tra quyền truy cập tài nguyên (chmod, chown).</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dịch vụ, lời gọi hệ thống &amp; khởi động" data-title="Ba cách truyền tham số cho System Call" data-narr="Để truyền tham số từ chương trình vào nhân, hệ điều hành dùng một trong ba cách: đặt trực tiếp vào thanh ghi cho tốc độ nhanh, gom vào một khối nhớ rồi truyền địa chỉ khối đó, hoặc đẩy lần lượt lên ngăn xếp để không bị giới hạn số lượng tham số.">
+<span class="kicker">Kỹ thuật cài đặt</span>
+<h2>Ba phương pháp truyền tham số vào nhân</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Truyền qua thanh ghi (Registers)</b><span class="sub">Nhanh nhất, nhưng bị giới hạn bởi số lượng thanh ghi trống của CPU.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Truyền qua khối/bảng trong bộ nhớ</b><span class="sub">Đặt các tham số vào một khối bộ nhớ rồi chỉ truyền địa chỉ khối đó qua một thanh ghi (Linux, Solaris thường dùng).</span></span></li><li><span class="idx">3</span><span class="txt"><b>Đẩy vào ngăn xếp (Stack)</b><span class="sub">Chương trình đẩy tham số lên ngăn xếp và nhân lấy ra; không giới hạn số lượng tham số.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dịch vụ, lời gọi hệ thống &amp; khởi động" data-title="Quá trình tải và chạy hệ điều hành khi khởi động" data-narr="Khi bật nguồn, RAM đang trống rỗng nên máy tính không thể tự chạy ngay hệ điều hành. Quá trình khởi động diễn ra theo năm bước: CPU chạy BIOS hoặc UEFI trong ROM, kiểm tra phần cứng POST, nạp trình mồi Bootloader từ đĩa, Bootloader nạp nhân vào RAM, và nhân khởi tạo thiết bị cùng tiến trình đầu tiên." data-anim="flow">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Quá trình tải và chạy hệ điều hành khi khởi động (Boot)</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>1. Bật nguồn &amp; ROM</h3><p>CPU đặt bộ đếm lệnh tới địa chỉ cố định trong ROM chứa BIOS hoặc UEFI.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>2. Kiểm tra POST</h3><p>BIOS/UEFI kiểm tra phần cứng cơ bản (CPU, RAM, bàn phím, ổ đĩa) và dò thiết bị khởi động.</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>3. Nạp Bootloader</h3><p>Đọc đoạn mã mồi (MBR hoặc phân vùng EFI) từ ổ đĩa vào RAM và trao quyền điều khiển.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>4. Nạp Nhân (Kernel)</h3><p>Bootloader (như GRUB, Windows Boot Manager) tìm và nạp nhân OS từ đĩa vào bộ nhớ chính.</p></div><div class="f-step"><span class="f-num">Bước 5</span><h3>5. Khởi tạo hệ thống</h3><p>Nhân khởi tạo bảng ngắt, trình điều khiển thiết bị, gắn hệ thống file gốc và chạy tiến trình đầu tiên (init/systemd).</p></div></div>
+<div class="takeaway"><b>Điểm cốt lõi:</b> Chuỗi nhớ nhanh: Bật nguồn → BIOS/UEFI (POST) → Bootloader (MBR/EFI) → Nạp Kernel vào RAM → Khởi chạy tiến trình hệ thống &amp; giao diện đăng nhập.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dịch vụ, lời gọi hệ thống &amp; khởi động" data-title="Ý nghĩa của cơ chế khởi động mồi (Bootstrap)" data-narr="Lý do máy tính cần cơ chế khởi động nhiều bước rất thực tế: ROM có dung lượng nhỏ và cố định, trong khi hệ điều hành rất lớn và hay cập nhật. Vì vậy ROM chỉ giữ chương trình mồi nhỏ để tải Bootloader, rồi Bootloader mới nạp đầy đủ nhân hệ điều hành từ ổ đĩa.">
+<span class="kicker">Giải thích chuyên sâu</span>
+<h2>Vì sao không nạp thẳng toàn bộ hệ điều hành từ ROM?</h2>
+<div class="callout-box"><div class="main-point">Hệ điều hành có kích thước rất lớn và thường xuyên cập nhật nên phải lưu trên đĩa cứng; còn ROM chỉ chứa chương trình mồi nhỏ gọn (Bootstrap) đủ thông minh để đọc trình nạp lớn hơn từ đĩa.</div><div class="note-foot">Ở máy hiện đại, Bootloader 2 giai đoạn còn cho phép chọn nhiều hệ điều hành (dual-boot) hoặc chế độ phục hồi an toàn.</div></div>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 3 • Lịch sử, xử lý mẻ, đa chương &amp; chia sẻ thời gian" data-title="Phần 3: Xử lý mẻ, đa chương trình &amp; chia sẻ thời gian" data-narr="Sang Phần ba, chúng ta điểm qua năm thế hệ phát triển hệ điều hành và phân tích sâu ba mô hình quan trọng nhất trong đề cương: xử lý theo mẻ, đa chương trình và chia sẻ thời gian.">
+<div class="sec-num">03</div>
+<span class="kicker">Phần 3</span>
+<h1>Lịch sử phát triển, Xử lý theo mẻ, Đa chương trình và Chia sẻ thời gian</h1>
+<div class="divider"></div>
+<p class="lead">Từ máy tính ống chân không chưa có OS đến đa chương trình, chia sẻ thời gian và yêu cầu phần cứng đi kèm.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Lịch sử, xử lý mẻ, đa chương &amp; chia sẻ thời gian" data-title="Năm thế hệ phát triển hệ điều hành" data-narr="Lịch sử hệ điều hành gắn liền với năm thế hệ phần cứng: từ ống chân không chưa có hệ điều hành, sang bóng bán dẫn với hệ thống xử lý lô, đến mạch tích hợp với đa chương trình và chia sẻ thời gian, rồi kỷ nguyên máy tính cá nhân và ngày nay là thiết bị di động." data-anim="timeline">
+<span class="kicker">Lịch sử theo Bài giảng 2022</span>
+<h2>Năm thế hệ phát triển của máy tính và hệ điều hành</h2>
+<div class="timeline"><div class="t-item"><div class="t-date">1945 – 1955</div><div class="t-desc">Thế hệ 1 — Ống chân không: ENIAC, Colossus, Z3; đấu dây bảng cắm, chưa có hệ điều hành.</div></div><div class="t-item"><div class="t-date">1955 – 1965</div><div class="t-desc">Thế hệ 2 — Bóng bán dẫn &amp; Hệ thống lô (Batch): máy tính lớn mainframe, tách biệt lập trình viên và người vận hành.</div></div><div class="t-item"><div class="t-date">1965 – 1980</div><div class="t-desc">Thế hệ 3 — Mạch tích hợp IC &amp; Đa chương trình: IBM System/360, kỹ thuật SPOOL, chia sẻ thời gian và UNIX ra đời.</div></div><div class="t-item"><div class="t-date">1980 – 1990</div><div class="t-desc">Thế hệ 4 — Máy tính cá nhân (LSI): Intel 8080/8088, CP/M, MS-DOS, Windows, Macintosh và Mac OS X.</div></div><div class="t-item"><div class="t-date">1990 – nay</div><div class="t-desc">Thế hệ 5 — Máy tính di động &amp; Đám mây: Nokia N9000, Symbian, BlackBerry, iOS (2007) và Android (2008).</div></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Lịch sử, xử lý mẻ, đa chương &amp; chia sẻ thời gian" data-title="Bản chất của hệ thống xử lý theo mẻ (Batch)" data-narr="Trong hệ thống xử lý theo mẻ, các công việc được gom lại thành từng lô và chạy nối tiếp tự động nhờ trình giám sát thường trú. Cách này giảm thời gian thao tác thủ công, nhưng người dùng không thể tương tác trực tiếp và CPU vẫn bị rảnh khi chờ thiết bị vào ra.">
+<span class="kicker">Xử lý theo mẻ</span>
+<h2>Hệ thống xử lý theo mẻ (Batch Processing)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Cách vận hành</b><span class="sub">Các công việc (job) tương tự nhau được gom thành một mẻ trên băng từ hoặc bìa đục lỗ, nạp liên tiếp vào máy tính lớn mà không cần thao tác thủ công giữa từng bài.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Trình giám sát thường trú (Resident Monitor)</b><span class="sub">Tự động chuyển quyền điều khiển từ công việc này sang công việc kế tiếp khi xong — tiền thân sơ khai của hệ điều hành.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Ưu điểm</b><span class="sub">Giảm mạnh thời gian thiết lập máy giữa các công việc, tiết kiệm chi phí vận hành phòng máy.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Nhược điểm</b><span class="sub">Người dùng không tương tác trực tiếp khi chạy; CPU vẫn nhàn rỗi rất lâu mỗi khi một công việc phải chờ I/O chậm.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Lịch sử, xử lý mẻ, đa chương &amp; chia sẻ thời gian" data-title="Kỹ thuật SPOOLing hỗ trợ xử lý theo mẻ" data-narr="Để khắc phục tốc độ quá chậm của đầu đọc bìa và máy in, kỹ thuật SPOOLing dùng đĩa từ làm vùng đệm trung gian. CPU chỉ cần đọc ghi với đĩa tốc độ cao, tạo thành hàng đợi công việc sẵn sàng, mở đường trực tiếp cho hệ thống đa chương trình.">
+<span class="kicker">Tối ưu I/O</span>
+<h2>SPOOLing — Đệm dữ liệu vào ra qua đĩa tốc độ cao</h2>
+<div class="callout-box"><div class="main-point">SPOOL (Simultaneous Peripheral Operation On-Line) dùng đĩa từ làm bộ đệm trung gian: đọc trước các công việc từ đầu đọc bìa chậm lên đĩa và ghi kết quả ra đĩa trước khi in.</div><p>Nhờ SPOOLing, CPU làm việc trực tiếp với đĩa nhanh hơn nhiều lần so với đầu đọc bìa hay máy in, đồng thời tạo ra hàng đợi công việc sẵn sàng trên đĩa — tiền đề cho đa chương trình.</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Lịch sử, xử lý mẻ, đa chương &amp; chia sẻ thời gian" data-title="Nguyên lý của Đa chương trình (Multiprogramming)" data-narr="Ý tưởng cốt lõi của đa chương trình là nạp đồng thời nhiều chương trình vào bộ nhớ chính. Khi tiến trình đang chạy phải tạm dừng để chờ thiết bị vào ra, hệ điều hành lập tức chuyển CPU sang phục vụ một tiến trình khác đang sẵn sàng, nhờ đó CPU không bị bỏ không." data-anim="bars">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Đa chương trình: Luôn giữ nhiều tiến trình trong RAM để CPU không rảnh</h2>
+<div class="bar-strip"><div class="bar-seg tone-d" style="flex:1"><span class="bar-lbl">Nhân OS</span><span class="bar-sub">Thường trú</span></div><div class="bar-seg tone-a" style="flex:1.3"><span class="bar-lbl">Tiến trình A</span><span class="bar-sub">Đang chạy CPU</span></div><div class="bar-seg tone-c" style="flex:1.3"><span class="bar-lbl">Tiến trình B</span><span class="bar-sub">Đang chờ I/O</span></div><div class="bar-seg tone-b" style="flex:1.3"><span class="bar-lbl">Tiến trình C</span><span class="bar-sub">Sẵn sàng</span></div><div class="bar-seg tone-free" style="flex:1"><span class="bar-lbl">Vùng trống</span><span class="bar-sub">Chờ nạp</span></div></div>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Khi Tiến trình A thực hiện I/O và phải chờ, OS lập tức chuyển CPU sang chạy Tiến trình C đang sẵn sàng.</span></li><li><span class="idx">•</span><span class="txt">Tại một thời điểm trên 1 CPU vẫn chỉ có 1 tiến trình chạy, nhưng tổng thời gian CPU bận tăng vọt.</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Lịch sử, xử lý mẻ, đa chương &amp; chia sẻ thời gian" data-title="Lợi ích của hệ thống đa chương trình" data-narr="Đa chương trình mang lại bốn lợi ích rõ rệt: nâng cao tối đa hiệu suất sử dụng CPU, tăng số lượng công việc hoàn thành trên mỗi đơn vị thời gian, giúp các tác vụ ngắn bớt phải chờ đợi, và khai thác đồng thời cả CPU lẫn các thiết bị vào ra." data-anim="pillars">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Bốn lợi ích lớn của Đa chương trình</h2>
+<div class="grid"><div class="card"><span class="card-tag">Lợi ích 1</span><h3>Tăng hiệu suất sử dụng CPU</h3><p>Tận dụng tối đa thời gian CPU thay vì để CPU chờ I/O chậm chạp.</p></div><div class="card"><span class="card-tag">Lợi ích 2</span><h3>Tăng thông lượng hệ thống</h3><p>Hoàn thành được nhiều công việc hơn trong cùng một đơn vị thời gian.</p></div><div class="card"><span class="card-tag">Lợi ích 3</span><h3>Giảm thời gian chờ công việc ngắn</h3><p>Công việc ngắn không phải đợi vô ích sau một công việc dài đang bị chặn vì I/O.</p></div><div class="card"><span class="card-tag">Lợi ích 4</span><h3>Tận dụng đồng bộ tài nguyên</h3><p>CPU, bộ nhớ và nhiều thiết bị I/O cùng hoạt động song song trong hệ thống.</p></div></div>
+<div class="takeaway"><b>Ghi nhớ:</b> Mục tiêu số một của Đa chương trình là tối đa hóa hiệu suất sử dụng CPU và thông lượng (Throughput).</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Lịch sử, xử lý mẻ, đa chương &amp; chia sẻ thời gian" data-title="Yêu cầu phần cứng đối với đa chương trình" data-narr="Để chạy đa chương trình an toàn, phần cứng phải đáp ứng năm yêu cầu: bộ nhớ đủ lớn, cơ chế bảo vệ vùng nhớ giữa các tiến trình, hai chế độ nhân và người dùng, hệ thống ngắt cùng DMA, và đồng hồ định thời để ngăn tiến trình độc chiếm CPU.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Năm yêu cầu phần cứng bắt buộc cho hệ thống đa chương trình</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Dung lượng bộ nhớ đủ lớn</b><span class="sub">RAM phải đủ chứa nhân hệ điều hành cùng nhiều chương trình người dùng đồng thời.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Cơ chế bảo vệ bộ nhớ (MMU, thanh ghi Base/Limit)</b><span class="sub">Ngăn tiến trình này truy cập hoặc ghi đè trái phép vào vùng nhớ của tiến trình khác hay của nhân.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Hai chế độ hoạt động của CPU (Kernel &amp; User mode)</b><span class="sub">Chỉ nhân mới được thực thi lệnh đặc quyền như quản lý ngắt, truy cập I/O trực tiếp.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Hệ thống ngắt (Interrupt) và DMA</b><span class="sub">Cho phép thiết bị I/O hoạt động độc lập và báo CPU khi xong mà không cần CPU chờ vòng lặp.</span></span></li><li><span class="idx">5</span><span class="txt"><b>Đồng hồ định thời (Hardware Timer)</b><span class="sub">Phát ngắt định kỳ để nhân lấy lại quyền điều khiển CPU, ngăn một tiến trình chiếm giữ CPU vô hạn.</span></span></li></ul>
+<div class="takeaway"><b>Ghi nhớ:</b> Câu hỏi kinh điển trong đề cương: &#x27;Yêu cầu đối với phần cứng của đa chương trình&#x27; — nhớ đủ 5 trụ cột: RAM lớn, bảo vệ bộ nhớ, 2 chế độ CPU, Ngắt/DMA và Timer.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Lịch sử, xử lý mẻ, đa chương &amp; chia sẻ thời gian" data-title="Hệ thống chia sẻ thời gian (Time-Sharing)" data-narr="Chia sẻ thời gian là bước phát triển tiếp theo của đa chương trình. CPU chuyển đổi cực nhanh giữa các tiến trình theo từng lát cắt thời gian ngắn, giúp nhiều người dùng hoặc nhiều ứng dụng tương tác trực tiếp mà có cảm giác như đang chạy đồng thời.">
+<span class="kicker">Mở rộng của đa chương trình</span>
+<h2>Chia sẻ thời gian (Time-Sharing / Multitasking)</h2>
+<div class="callout-box"><div class="main-point">Là bước phát triển logic của đa chương trình: CPU chuyển đổi luân phiên giữa các tiến trình rất nhanh (theo lát cắt thời gian vài mili giây), tạo cảm giác mỗi người dùng có một máy tính riêng.</div><p>Người dùng có thể tương tác trực tiếp qua bàn phím, chuột, màn hình với thời gian đáp ứng ngắn (thường dưới 1 giây). Cần thêm kỹ thuật điều độ quay vòng, bộ nhớ ảo và hệ thống file trực tuyến.</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Lịch sử, xử lý mẻ, đa chương &amp; chia sẻ thời gian" data-title="Bảng so sánh Xử lý mẻ, Đa chương và Chia sẻ thời gian" data-narr="Hãy so sánh nhanh ba mô hình. Xử lý theo mẻ chạy nối tiếp không tương tác. Đa chương trình chuyển CPU khi có tiến trình chờ vào ra nhằm tối đa hóa hiệu suất CPU. Còn chia sẻ thời gian cắt nhỏ thời gian CPU bằng đồng hồ ngắt để tối ưu thời gian phản hồi cho người dùng.">
+<span class="kicker">Tổng hợp so sánh</span>
+<h2>So sánh ba mô hình vận hành hệ điều hành</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Tiêu chí</th><th>Xử lý theo mẻ (Batch)</th><th>Đa chương trình</th><th>Chia sẻ thời gian</th></tr></thead><tbody><tr><td>Mục tiêu chính</td><td>Giảm thời gian nạp việc thủ công</td><td>Tối đa hóa hiệu suất CPU</td><td>Tối thiểu hóa thời gian đáp ứng</td></tr><tr><td>Tương tác người dùng</td><td>Không có</td><td>Hạn chế / Không trực tiếp</td><td>Trực tiếp, thời gian thực gần</td></tr><tr><td>Chuyển đổi CPU</td><td>Khi xong toàn bộ job</td><td>Khi tiến trình chờ I/O</td><td>Khi hết lát cắt thời gian (Timer) hoặc chờ I/O</td></tr><tr><td>Độ phức tạp OS</td><td>Thấp</td><td>Trung bình (cần quản lý RAM, điều độ)</td><td>Cao (cần bộ nhớ ảo, bảo vệ, điều độ công bằng)</td></tr></tbody></table></div>
+<div class="takeaway"><b>Nhận xét:</b> Ghi nhớ từ khóa phân biệt: Đa chương trình tối ưu hiệu suất CPU; Chia sẻ thời gian tối ưu thời gian đáp ứng cho người dùng.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Lịch sử, xử lý mẻ, đa chương &amp; chia sẻ thời gian" data-title="Các dòng hệ điều hành hiện đại khác" data-narr="Bên cạnh máy tính cá nhân và máy chủ, hệ điều hành còn phát triển mạnh ở các dòng chuyên biệt như hệ điều hành thời gian thực yêu cầu đúng hạn tuyệt đối, hệ điều hành phân tán trên cụm máy chủ và hệ điều hành nhúng trên điện thoại, thiết bị thông minh.">
+<span class="kicker">Mở rộng kiến thức</span>
+<h2>Hệ điều hành thời gian thực, phân tán và nhúng</h2>
+<div class="grid"><div class="card"><span class="card-tag">RTOS</span><h3>Thời gian thực</h3><p>Đảm bảo thời hạn đáp ứng chặt chẽ (hard/soft real-time) cho hàng không, y tế, điều khiển công nghiệp.</p></div><div class="card"><span class="card-tag">Distributed</span><h3>Hệ điều hành phân tán</h3><p>Kết nối nhiều máy tính độc lập qua mạng nhưng hiển thị như một hệ thống thống nhất.</p></div><div class="card"><span class="card-tag">Embedded / Mobile</span><h3>Nhúng &amp; Di động</h3><p>Tối ưu cho tài nguyên hạn chế, pin và cảm ứng như Android, iOS, hệ thống trên ô tô, IoT.</p></div></div>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 4 • Thành phần hệ điều hành, nhân &amp; hai chế độ" data-title="Phần 4: Các thành phần của OS, Nhân &amp; Hai chế độ" data-narr="Tiếp theo là Phần bốn: các thành phần cấu tạo nên một hệ điều hành tiêu biểu, vai trò cốt lõi của nhân và cơ chế bảo vệ bằng hai chế độ thực thi.">
+<div class="sec-num">04</div>
+<span class="kicker">Phần 4</span>
+<h1>Các thành phần của Hệ điều hành, Nhân và Hai chế độ thực thi</h1>
+<div class="divider"></div>
+<p class="lead">Đi sâu vào cấu trúc bên trong của hệ điều hành theo mục 1.3 Bài giảng: từng phân hệ chức năng, vai trò của nhân và cơ chế bảo vệ hai chế độ.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Thành phần hệ điều hành, nhân &amp; hai chế độ" data-title="Tổng quan 6 thành phần của hệ điều hành" data-narr="Theo bài giảng, một hệ điều hành tiêu biểu gồm sáu thành phần: quản lý tiến trình, quản lý bộ nhớ chính, quản lý vào ra, quản lý file và thư mục, giao diện người dùng, và các chương trình tiện ích đi kèm." data-anim="pillars">
+<span class="kicker">Mục 1.3.1 Bài giảng</span>
+<h2>Sáu thành phần cơ bản của một hệ điều hành tiêu biểu</h2>
+<div class="grid"><div class="card"><span class="card-tag">Thành phần 1</span><h3>Quản lý tiến trình</h3><p>Tạo, xóa, lập lịch, tạm dừng, đồng bộ và giao tiếp giữa các tiến trình.</p></div><div class="card"><span class="card-tag">Thành phần 2</span><h3>Quản lý bộ nhớ chính</h3><p>Theo dõi vùng nhớ, cấp phát, thu hồi và quyết định nạp dữ liệu vào RAM.</p></div><div class="card"><span class="card-tag">Thành phần 3</span><h3>Quản lý vào/ra (I/O)</h3><p>Che giấu đặc thù phần cứng qua bộ đệm, giao diện chung và trình điều khiển thiết bị.</p></div><div class="card"><span class="card-tag">Thành phần 4</span><h3>Quản lý file &amp; thư mục</h3><p>Trừu tượng hóa lưu trữ thành tệp, thư mục, ánh xạ xuống đĩa và phân quyền.</p></div><div class="card"><span class="card-tag">Thành phần 5</span><h3>Giao diện người dùng</h3><p>Bộ dịch lệnh Shell (CLI) hoặc giao diện đồ họa (GUI) tiếp nhận yêu cầu.</p></div><div class="card"><span class="card-tag">Thành phần 6</span><h3>Tiện ích &amp; Ứng dụng đi kèm</h3><p>Thành phần không bắt buộc: nén tệp, trình biên dịch, soạn thảo (Notepad, vi).</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Thành phần hệ điều hành, nhân &amp; hai chế độ" data-title="Chi tiết thành phần Quản lý tiến trình" data-narr="Phân hệ quản lý tiến trình chịu trách nhiệm lập lịch CPU, tạo và kết thúc tiến trình, tạm dừng hay tiếp tục thực thi, đồng thời cung cấp công cụ đồng bộ hóa và giao tiếp giữa các tiến trình đang chạy đồng thời.">
+<span class="kicker">Thành phần 1</span>
+<h2>Nhiệm vụ của phân hệ Quản lý tiến trình</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Phân biệt Chương trình vs Tiến trình</b><span class="sub">Chương trình là thực thể thụ động nằm trên đĩa; Tiến trình là thực thể tích cực đang thực thi với bộ đếm lệnh và tài nguyên riêng.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Lập lịch tiến trình và luồng trên CPU</b><span class="sub">Quyết định tiến trình nào được chạy tiếp theo khi nhiều tiến trình cùng tồn tại.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Tạo, xóa, tạm dừng và tiếp tục tiến trình</b><span class="sub">Quản lý trọn vòng đời của cả tiến trình hệ thống lẫn tiến trình người dùng.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Đồng bộ hóa &amp; Giao tiếp tiến trình</b><span class="sub">Cung cấp cơ chế tránh xung đột dữ liệu dùng chung và hỗ trợ trao đổi thông tin.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Thành phần hệ điều hành, nhân &amp; hai chế độ" data-title="Chi tiết thành phần Quản lý bộ nhớ chính" data-narr="Vì CPU chỉ đọc lệnh trực tiếp từ bộ nhớ chính, phân hệ quản lý bộ nhớ giữ vai trò trung tâm. Nó theo dõi mọi vùng nhớ đang dùng, quyết định nạp hay đưa tiến trình ra đĩa, và thực hiện cấp phát, thu hồi bộ nhớ khi cần.">
+<span class="kicker">Thành phần 2</span>
+<h2>Nhiệm vụ của phân hệ Quản lý bộ nhớ chính</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Trung tâm hoạt động của máy tính</b><span class="sub">RAM là thiết bị lưu trữ lớn duy nhất CPU truy cập trực tiếp; mọi lệnh và dữ liệu phải nạp vào RAM trước khi CPU xử lý.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Theo dõi trạng thái bộ nhớ</b><span class="sub">Ghi nhận chính xác vùng nào đang được sử dụng, bởi tiến trình nào và vùng nào còn trống.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Quyết định nạp và hoán đổi</b><span class="sub">Chọn tiến trình hoặc trang nào được đưa vào RAM và đưa ra đĩa khi bộ nhớ đầy.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Cấp phát và thu hồi không gian nhớ</b><span class="sub">Cấp bộ nhớ khi tiến trình yêu cầu và giải phóng ngay khi tiến trình kết thúc.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Thành phần hệ điều hành, nhân &amp; hai chế độ" data-title="Chi tiết thành phần Quản lý vào/ra (I/O)" data-narr="Phân hệ quản lý vào ra giúp che giấu sự khác biệt phức tạp của hàng trăm loại phần cứng. Nó kết hợp bộ nhớ đệm, giao diện điều khiển chung và các trình điều khiển thiết bị chuyên biệt để ứng dụng đọc ghi thống nhất.">
+<span class="kicker">Thành phần 3</span>
+<h2>Nhiệm vụ của phân hệ Quản lý vào/ra</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Che giấu đặc thù phần cứng</b><span class="sub">Người dùng và ứng dụng không cần biết chi tiết điện tử của từng hãng ổ đĩa, card mạng hay máy in.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Quản lý bộ đệm (Buffering, Caching, Spooling)</b><span class="sub">Giảm chênh lệch tốc độ giữa CPU cực nhanh và thiết bị ngoại vi chậm.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Giao diện trình điều khiển chung</b><span class="sub">Cung cấp chuẩn giao tiếp thống nhất giữa nhân với mọi loại thiết bị.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Trình điều khiển thiết bị (Device Driver)</b><span class="sub">Chỉ trình điều khiển chuyên biệt mới biết chi tiết thanh ghi của thiết bị cụ thể mà nó phụ trách.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Thành phần hệ điều hành, nhân &amp; hai chế độ" data-title="Chi tiết thành phần Quản lý file và thư mục" data-narr="Phân hệ quản lý file trừu tượng hóa đĩa vật lý thành tệp và thư mục dễ dùng. Nó phụ trách tạo xóa tệp, tổ chức thư mục, ánh xạ dữ liệu xuống lưu trữ thứ cấp, sao lưu an toàn và kiểm soát quyền truy cập.">
+<span class="kicker">Thành phần 4</span>
+<h2>Nhiệm vụ của phân hệ Quản lý file và thư mục</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Trừu tượng hóa lưu trữ vật lý</b><span class="sub">Biến các rãnh, cung từ trên đĩa từ, SSD, đĩa quang thành khái niệm logic thống nhất là File và Thư mục.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Tạo, xóa và thao tác nguyên thủy</b><span class="sub">Hỗ trợ tạo, xóa, mở, đọc, ghi, sắp xếp tệp trong cây thư mục.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Ánh xạ tệp xuống lưu trữ thứ cấp</b><span class="sub">Quản lý vị trí từng khối dữ liệu của tệp trên đĩa vật lý.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Sao lưu và kiểm soát truy cập</b><span class="sub">Hỗ trợ sao lưu trên phương tiện ổn định và phân quyền đọc, ghi, thực thi cho từng người dùng.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Thành phần hệ điều hành, nhân &amp; hai chế độ" data-title="Giao diện người dùng và Chương trình tiện ích" data-narr="Hai thành phần ở lớp ngoài cùng là giao diện người dùng và các chương trình tiện ích. Giao diện nhận lệnh qua dòng lệnh hoặc đồ họa, còn tiện ích như công cụ nén tệp hay trình soạn thảo là phần mở rộng không bắt buộc giúp người dùng thao tác thuận tiện hơn.">
+<span class="kicker">Thành phần 5 &amp; 6</span>
+<h2>Giao diện người dùng và Chương trình tiện ích đi kèm</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Thành phần 5</span><h3>Giao diện người dùng</h3><ul><li>Tiếp nhận và diễn giải yêu cầu của người dùng.</li><li>Chuyển hóa thao tác thành các lời gọi dịch vụ của hệ điều hành.</li><li>Gồm vỏ dòng lệnh (bash, cmd) và giao diện đồ họa (Windows Explorer, X Window).</li></ul></div><div class="cmp-col alt"><span class="card-tag">Thành phần 6 • Không bắt buộc</span><h3>Tiện ích &amp; Ứng dụng sẵn có</h3><ul><li>Giúp sử dụng hệ thống thuận tiện và hiệu quả hơn.</li><li>Ví dụ tiện ích: nén tệp, sao lưu, quản lý đĩa.</li><li>Ví dụ ứng dụng kèm theo: trình biên dịch C, Notepad, trình soạn thảo vi.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Thành phần hệ điều hành, nhân &amp; hai chế độ" data-title="Khái niệm và vai trò của Nhân (Kernel)" data-narr="Nhân là phần cốt lõi nhất của hệ điều hành và luôn thường trú trong bộ nhớ chính. Nằm ngay trên phần cứng, nhân đảm nhiệm xử lý ngắt, lập lịch tiến trình, quản lý ánh xạ bộ nhớ và kiểm soát toàn bộ quyền truy cập thiết bị vào ra.">
+<span class="kicker">Mục 1.3.2 Bài giảng</span>
+<h2>Nhân (Kernel) — Trái tim của hệ điều hành</h2>
+<div class="callout-box"><div class="main-point">Nhân là phần cốt lõi thực hiện các chức năng cơ bản và quan trọng nhất của hệ điều hành, luôn thường trú trong bộ nhớ chính từ lúc khởi động cho đến khi tắt máy.</div><p>Nhân nằm trực tiếp trên phần cứng: chứa trình xử lý ngắt, bộ điều phối mức thấp, quản lý tiến trình và luồng, quản lý ánh xạ bộ nhớ ảo sang vật lý, kiểm soát quyền truy cập CPU và thiết bị I/O.</p></div>
+<div class="takeaway"><b>Mẹo ôn thi:</b> Mọi chương trình khác đều chạy ở chế độ người dùng; chỉ mã trong Nhân mới chạy trực tiếp ở chế độ nhân đặc quyền.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Thành phần hệ điều hành, nhân &amp; hai chế độ" data-title="Chế độ nhân và Chế độ người dùng" data-narr="Máy tính hiện đại dùng một bit chế độ trong CPU để tách biệt hai mức quyền. Chế độ nhân có toàn quyền điều khiển phần cứng và chạy lệnh đặc quyền. Ngược lại, chế độ người dùng bị giới hạn nghiêm ngặt, phải đi qua lời gọi hệ thống mỗi khi cần dịch vụ phần cứng.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Hai chế độ thực thi: Chế độ nhân vs Chế độ người dùng</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Mode bit = 0</span><h3>Chế độ nhân (Kernel / Privilege Mode)</h3><ul><li>Còn gọi là chế độ đặc quyền hoặc chế độ giám sát.</li><li>Có đầy đủ quyền truy cập và điều khiển mọi phần cứng máy tính.</li><li>Thực thi được các lệnh đặc quyền: quản lý ngắt, thao tác I/O, sửa bảng trang, dừng CPU.</li><li>Dành riêng cho mã nguồn của nhân hệ điều hành.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Mode bit = 1</span><h3>Chế độ người dùng (User Mode)</h3><ul><li>Bị hạn chế chặt chẽ quyền truy cập phần cứng và vùng nhớ của tiến trình khác.</li><li>Không được phép thực thi lệnh đặc quyền; nếu cố gọi sẽ bị CPU phát bẫy lỗi và hủy tiến trình.</li><li>Muốn dùng dịch vụ phần cứng bắt buộc phải thông qua lời gọi hệ thống (System Call).</li><li>Dành cho mọi ứng dụng người dùng và tiện ích thông thường.</li></ul></div></div>
+<div class="takeaway"><b>So sánh nhanh:</b> Phần cứng CPU sử dụng một bit chế độ (mode bit) để phân biệt tức thì đang ở chế độ nhân hay người dùng.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Thành phần hệ điều hành, nhân &amp; hai chế độ" data-title="Cơ chế chuyển đổi giữa hai chế độ CPU" data-narr="Ứng dụng không thể tự ý bật chế độ nhân. Sự chuyển đổi từ chế độ người dùng sang chế độ nhân chỉ do phần cứng thực hiện khi có lời gọi hệ thống, ngắt thiết bị hoặc lỗi ngoại lệ, và nhân sẽ hạ lại chế độ người dùng trước khi trả quyền về ứng dụng." data-anim="flow">
+<span class="kicker">Bảo vệ phần cứng</span>
+<h2>Khi nào CPU chuyển từ chế độ người dùng sang chế độ nhân?</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>Đang chạy ứng dụng</h3><p>CPU ở User Mode (mode bit = 1), ứng dụng chỉ dùng tài nguyên được cấp.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>Sự kiện kích hoạt</h3><p>Xảy ra lời gọi hệ thống (trap), ngắt phần cứng (I/O, timer) hoặc ngoại lệ lỗi.</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>Vào chế độ nhân</h3><p>Phần cứng tự động đặt mode bit = 0 và chuyển tới trình xử lý tin cậy trong nhân.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>Quay về người dùng</h3><p>Xử lý xong, nhân đặt lại mode bit = 1 và trả quyền điều khiển về chương trình.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Thành phần hệ điều hành, nhân &amp; hai chế độ" data-title="Vì sao bắt buộc phải có hai chế độ thực thi?" data-narr="Cơ chế hai chế độ là lá chắn sống còn của hệ điều hành. Nó ngăn ứng dụng lỗi làm sập nhân, cô lập dữ liệu giữa các tiến trình đang chạy chung bộ nhớ, và đảm bảo mọi thao tác phần cứng đều qua một đầu mối kiểm soát duy nhất.">
+<span class="kicker">Tầm quan trọng</span>
+<h2>Ba lý do bắt buộc phải tách biệt hai chế độ thực thi</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Bảo vệ hệ điều hành khỏi ứng dụng lỗi</b><span class="sub">Một chương trình người dùng bị lỗi con trỏ hay vòng lặp vô hạn không thể phá hỏng mã của nhân.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Cô lập giữa các tiến trình người dùng</b><span class="sub">Ngăn ứng dụng này đọc trộm mật khẩu hoặc ghi đè dữ liệu của ứng dụng khác trong RAM.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Kiểm soát truy cập phần cứng an toàn</b><span class="sub">Tránh việc hai ứng dụng cùng ghi vào một khối đĩa cùng lúc gây hỏng toàn bộ hệ thống file.</span></span></li></ul>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Phần 5: Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-narr="Chúng ta bước vào Phần năm, phần cuối của Chương một: nghiên cứu ba kiến trúc tổ chức hệ điều hành là nguyên khối, phân lớp và vi nhân, đồng thời so sánh ưu nhược điểm của chúng.">
+<div class="sec-num">05</div>
+<span class="kicker">Phần 5</span>
+<h1>Các kiểu cấu trúc Hệ điều hành và Tổng kết Chương 1</h1>
+<div class="divider"></div>
+<p class="lead">Phân tích và so sánh ba kiến trúc trọng tâm: Nguyên khối, Phân lớp và Vi nhân, cùng nguyên tắc thiết kế hệ điều hành hiện đại.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Cấu trúc nguyên khối (Monolithic)" data-narr="Trong cấu trúc nguyên khối, toàn bộ hệ điều hành chạy như một chương trình lớn duy nhất trong chế độ nhân. Các thủ tục có thể gọi trực tiếp lẫn nhau rất nhanh, tiêu biểu như các hệ điều hành UNIX truyền thống và nhân Linux.">
+<span class="kicker">Mục 1.3.3a Bài giảng</span>
+<h2>Cấu trúc nguyên khối (Monolithic System)</h2>
+<div class="callout-box"><div class="main-point">Toàn bộ hệ điều hành (quản lý tiến trình, bộ nhớ, hệ thống file, trình điều khiển thiết bị) được liên kết thành một chương trình nhị phân duy nhất chạy hoàn toàn ở chế độ nhân.</div><p>Mọi thủ tục trong nhân có thể gọi trực tiếp lẫn nhau mà không cần chuyển chế độ hay truyền thông điệp. Ví dụ kinh điển: UNIX truyền thống, nhân Linux, MS-DOS.</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Tổ chức 3 mức thủ tục trong hệ nguyên khối" data-narr="Dù chạy chung một khối, hệ nguyên khối vẫn tổ chức thành ba lớp thủ tục: chương trình chính điều phối, tập thủ tục dịch vụ cho từng lời gọi hệ thống, và bộ thủ tục tiện ích dùng chung. Ngày nay, các mô đun và trình điều khiển còn có thể nạp động khi cần." data-anim="flow">
+<span class="kicker">Cấu trúc nội bộ Monolithic</span>
+<h2>Tổ chức cơ bản của một hệ điều hành nguyên khối</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>Chương trình chính</h3><p>Tiếp nhận lời gọi hệ thống sau lệnh bẫy và gọi thủ tục dịch vụ tương ứng.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>Tập thủ tục dịch vụ</h3><p>Thực hiện cụ thể từng lời gọi hệ thống (đọc file, tạo tiến trình, cấp nhớ...).</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>Thủ tục tiện ích</h3><p>Hỗ trợ chung cho nhiều thủ tục dịch vụ, ví dụ lấy dữ liệu từ không gian người dùng.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>Mô-đun nạp động</h3><p>Hệ nguyên khối hiện đại hỗ trợ nạp thêm driver theo nhu cầu (module Linux, DLL trên Windows).</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Ưu và nhược điểm của Cấu trúc nguyên khối" data-narr="Cấu trúc nguyên khối nổi bật nhờ hiệu năng rất cao vì mọi lời gọi diễn ra trực tiếp trong nhân. Tuy nhiên, nhược điểm lớn là mã nguồn phình to khó bảo trì, và chỉ một lỗi nhỏ trong trình điều khiển thiết bị cũng có thể làm sập toàn bộ hệ thống.">
+<span class="kicker">Đánh giá Monolithic</span>
+<h2>Ưu điểm và Nhược điểm của Cấu trúc nguyên khối</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Ưu điểm</span><h3>Hiệu năng vượt trội</h3><ul><li>Tốc độ thực thi rất cao vì các thành phần gọi thẳng hàm của nhau trong cùng không gian nhân.</li><li>Chi phí chuyển đổi ngữ cảnh và giao tiếp nội bộ cực thấp.</li><li>Thiết kế ban đầu đơn giản, dễ tối ưu hiệu suất phần cứng.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Nhược điểm</span><h3>Khó bảo trì &amp; Độ tin cậy kém</h3><ul><li>Hàng nghìn thủ tục gọi lẫn nhau không hạn chế khiến hệ thống cồng kềnh, khó hiểu và khó sửa lỗi.</li><li>Một lỗi nhỏ trong một driver (như lỗi con trỏ của driver âm thanh) có thể làm treo hoặc sập toàn bộ máy tính.</li><li>Khó mở rộng hoặc kiểm thử độc lập từng thành phần.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Kiến trúc phân lớp &amp; Hệ điều hành THE của Dijkstra" data-narr="Kiến trúc phân lớp chia hệ điều hành thành nhiều tầng chồng lên nhau, mỗi tầng chỉ dùng dịch vụ của tầng ngay dưới nó. Ví dụ kinh điển là hệ điều hành THE của Dijkstra gồm sáu lớp, từ lớp không phân bổ CPU cho đến lớp năm dành cho người vận hành." data-anim="timeline">
+<span class="kicker">Mục 1.3.3b Bài giảng</span>
+<h2>Kiến trúc phân lớp: Ví dụ kinh điển hệ điều hành THE (Dijkstra, 1968)</h2>
+<div class="timeline"><div class="t-item"><div class="t-date">Lớp 5 • Trên cùng</div><div class="t-desc">Người vận hành hệ thống (Operator).</div></div><div class="t-item"><div class="t-date">Lớp 4</div><div class="t-desc">Chương trình người dùng — không cần lo về tiến trình, bộ nhớ hay I/O.</div></div><div class="t-item"><div class="t-date">Lớp 3</div><div class="t-desc">Quản lý thiết bị vào/ra và bộ đệm luồng dữ liệu.</div></div><div class="t-item"><div class="t-date">Lớp 2</div><div class="t-desc">Giao tiếp giữa tiến trình và bảng điều khiển vận hành.</div></div><div class="t-item"><div class="t-date">Lớp 1</div><div class="t-desc">Quản lý bộ nhớ và phân trang trên RAM cùng bộ nhớ trống.</div></div><div class="t-item"><div class="t-date">Lớp 0 • Dưới cùng</div><div class="t-desc">Phân bổ CPU, xử lý ngắt và chuyển đổi đa chương trình cơ bản.</div></div></div>
+<div class="takeaway"><b>Kết luận:</b> Nguyên tắc vàng: Mỗi lớp N chỉ được phép sử dụng dịch vụ của lớp N-1 ngay bên dưới và cung cấp dịch vụ cho lớp N+1 phía trên.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Ưu và nhược điểm của Kiến trúc phân lớp" data-narr="Kiến trúc phân lớp giúp việc xây dựng và gỡ lỗi trở nên dễ dàng nhờ kiểm thử cuốn chiếu từ lớp dưới lên. Đổi lại, rất khó tách rạch ròi các chức năng có phụ thuộc lẫn nhau, và hiệu năng bị giảm khi lời gọi phải đi qua nhiều tầng.">
+<span class="kicker">Đánh giá Layered</span>
+<h2>Ưu điểm và Nhược điểm của Kiến trúc phân lớp</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Ưu điểm</span><h3>Dễ xây dựng và gỡ lỗi</h3><ul><li>Tính mô-đun rõ ràng: xây dựng và kiểm thử tuần tự từ lớp dưới cùng lên trên.</li><li>Khi phát hiện lỗi ở lớp k, lập trình viên khoanh vùng ngay trong lớp k vì các lớp dưới đã được kiểm chứng.</li><li>Dễ thay đổi cài đặt bên trong một lớp miễn giữ nguyên giao diện.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Nhược điểm</span><h3>Khó phân chia lớp &amp; Chi phí gọi tầng</h3><ul><li>Rất khó định nghĩa ranh giới lớp hợp lý do các thành phần thường phụ thuộc vòng (ví dụ quản lý bộ nhớ cần driver đĩa, còn driver đĩa lại cần bộ nhớ).</li><li>Hiệu năng giảm hơn nguyên khối vì một yêu cầu có thể phải đi xuyên qua nhiều lớp trung gian.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Cấu trúc vi nhân (Microkernel)" data-narr="Ý tưởng của cấu trúc vi nhân là thu gọn nhân đến mức tối thiểu, chỉ giữ những chức năng không thể thiếu như xử lý ngắt và truyền thông điệp. Hệ thống file hay trình điều khiển thiết bị được đưa ra ngoài chạy ở chế độ người dùng, giúp tăng mạnh độ tin cậy.">
+<span class="kicker">Mục 1.3.3c Bài giảng</span>
+<h2>Cấu trúc vi nhân (Microkernel) — Giữ nhân nhỏ nhất có thể</h2>
+<div class="callout-box"><div class="main-point">Đưa càng ít mã vào chế độ nhân càng tốt (chỉ giữ lập lịch cơ bản, xử lý ngắt, giao tiếp IPC tối thiểu). Các dịch vụ như hệ thống file, trình điều khiển thiết bị chạy như tiến trình máy chủ ở chế độ người dùng.</div><p>Bài giảng chỉ rõ: mật độ lỗi công nghiệp khoảng 2 đến 10 lỗi trên 1.000 dòng mã. Nhân nguyên khối 5 triệu dòng có thể chứa hàng chục nghìn lỗi; thu nhỏ nhân xuống khoảng 12.000 dòng (như MINIX 3) nâng cao độ tin cậy vượt bậc.</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Cơ chế hoạt động của Vi nhân MINIX 3" data-narr="Trong vi nhân như MINIX ba, ứng dụng đóng vai trò khách gửi thông điệp qua vi nhân đến các tiến trình máy chủ như máy chủ file hay trình điều khiển. Nếu một trình điều khiển gặp lỗi, máy chủ giám sát chỉ cần khởi động lại tiến trình đó mà không làm sập toàn máy." data-anim="flow">
+<span class="kicker">Mô hình Client – Server</span>
+<h2>Cách hoạt động của hệ thống Vi nhân (như MINIX 3, QNX, Mach)</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>1. Tiến trình khách</h3><p>Ứng dụng người dùng cần đọc file sẽ gửi một thông điệp yêu cầu qua vi nhân.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>2. Vi nhân chuyển tin</h3><p>Vi nhân định tuyến thông điệp an toàn tới máy chủ quản lý file ở User Mode.</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>3. Máy chủ &amp; Driver</h3><p>Máy chủ file phối hợp với tiến trình driver đĩa (cũng ở User Mode) để đọc dữ liệu.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>4. Tự phục hồi lỗi</h3><p>Nếu driver âm thanh hay mạng gặp lỗi, máy chủ giám sát tự khởi động lại nó mà không làm sập máy.</p></div></div>
+<div class="takeaway"><b>Điểm cốt lõi:</b> Vi nhân rất được ưa chuộng trong hệ thống nhúng, hàng không, quân sự và thời gian thực (QNX, PikeOS, MINIX 3) nhờ khả năng tự phục hồi.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Ưu và nhược điểm của Cấu trúc vi nhân" data-narr="Vi nhân có ưu thế tuyệt đối về độ tin cậy, bảo mật và khả năng mở rộng vì lỗi dịch vụ không làm sập nhân. Tuy nhiên, việc liên tục truyền thông điệp và chuyển ngữ cảnh giữa các tiến trình máy chủ khiến hiệu năng thấp hơn so với kiến trúc nguyên khối.">
+<span class="kicker">Đánh giá Microkernel</span>
+<h2>Ưu điểm và Nhược điểm của Cấu trúc vi nhân</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Ưu điểm</span><h3>Độ tin cậy, Bảo mật &amp; Mở rộng cao</h3><ul><li>Độ tin cậy rất cao: lỗi ở driver hay hệ thống file bị cô lập, không làm sập nhân.</li><li>Dễ mở rộng, dễ bảo trì và dễ chuyển sang kiến trúc phần cứng mới.</li><li>Bảo mật tốt vì hầu hết dịch vụ chạy với đặc quyền thấp ở chế độ người dùng.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Nhược điểm</span><h3>Chi phí giao tiếp lớn, giảm hiệu năng</h3><ul><li>Hiệu năng kém hơn nguyên khối do phải chuyển đổi chế độ và chuyển ngữ cảnh liên tục.</li><li>Chi phí truyền thông điệp (IPC) giữa tiến trình khách, vi nhân và máy chủ khá cao.</li><li>Ít dùng thuần túy trên máy tính để bàn phổ thông (thường kết hợp thành kiến trúc lai).</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Bảng so sánh Nguyên khối, Phân lớp và Vi nhân" data-narr="Bảng tổng kết này giúp bạn trả lời gọn gàng câu hỏi so sánh ba cấu trúc. Nguyên khối nhanh nhất nhưng kém tin cậy nhất; phân lớp dễ gỡ lỗi nhưng khó chia tầng; còn vi nhân an toàn và dễ mở rộng nhất nhưng tốn chi phí truyền thông điệp.">
+<span class="kicker">Tổng hợp thi tự luận</span>
+<h2>So sánh ba kiểu cấu trúc hệ điều hành</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Tiêu chí</th><th>Nguyên khối (Monolithic)</th><th>Phân lớp (Layered)</th><th>Vi nhân (Microkernel)</th></tr></thead><tbody><tr><td>Vị trí dịch vụ</td><td>Tất cả nằm trong chế độ nhân</td><td>Chia thành nhiều lớp phân cấp</td><td>Đưa tối đa ra chế độ người dùng</td></tr><tr><td>Hiệu năng</td><td>Rất cao (gọi hàm trực tiếp)</td><td>Trung bình (qua nhiều lớp)</td><td>Thấp hơn (tốn chi phí IPC)</td></tr><tr><td>Độ tin cậy</td><td>Thấp (1 lỗi driver có thể sập máy)</td><td>Khá tốt (dễ kiểm thử từng lớp)</td><td>Rất cao (lỗi bị cô lập, tự phục hồi)</td></tr><tr><td>Bảo trì &amp; Mở rộng</td><td>Khó khi hệ thống lớn</td><td>Dễ sửa trong từng lớp, khó tách lớp</td><td>Rất dễ thêm/sửa dịch vụ độc lập</td></tr><tr><td>Ví dụ tiêu biểu</td><td>UNIX cổ điển, Linux, MS-DOS</td><td>THE (Dijkstra), thiết kế phân tầng</td><td>MINIX 3, QNX, L4, Mach (nền macOS)</td></tr></tbody></table></div>
+<div class="takeaway"><b>Nhận xét:</b> Thực tế hiện nay nhiều OS dùng Kiến trúc Lai (Hybrid) như Windows NT và macOS để dung hòa hiệu năng của nguyên khối và tính mô-đun của vi nhân.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Mở rộng: Exokernel và Kiến trúc Lai (Hybrid)" data-narr="Ngoài ba kiến trúc cơ bản, bài giảng còn đề cập Exokernel chỉ phân chia tài nguyên thô để ứng dụng tự tối ưu, và kiến trúc lai trên Windows hay macOS nhằm kết hợp tốc độ của nguyên khối với tính mô đun của vi nhân.">
+<span class="kicker">Kiến thức bổ trợ từ Bài giảng</span>
+<h2>Hai hướng kiến trúc hiện đại: Exokernel và Kiến trúc Lai</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Exokernel</span><h3>Nhân tối giản theo lập luận End-to-End</h3><ul><li>Không cung cấp các trừu tượng cố định mà chỉ phân chia và bảo vệ tài nguyên phần cứng thô.</li><li>Ứng dụng tự liên kết thư viện hệ điều hành (LibOS) phù hợp nhất với bài toán của mình.</li><li>Giảm lớp trừu tượng thừa, tối ưu hiệu suất cho ứng dụng đặc thù.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Hybrid Kernel</span><h3>Kiến trúc Lai trong thực tế</h3><ul><li>Kết hợp ý tưởng mô-đun của vi nhân nhưng đặt các dịch vụ nhạy cảm hiệu năng vào không gian nhân.</li><li>Windows (họ NT) và macOS (nhân XNU từ Mach + BSD) là hai đại diện nổi bật.</li><li>Cân bằng thực tế giữa tốc độ cao và khả năng bảo trì.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Mục tiêu và ba nguyên tắc thiết kế hệ điều hành" data-narr="Khi thiết kế một hệ điều hành, kỹ sư hướng tới bốn mục tiêu là trừu tượng hóa, cung cấp thao tác nguyên thủy, đảm bảo độc lập và quản lý phần cứng, đồng thời tuân thủ ba nguyên tắc giao diện: đơn giản, đầy đủ và hiệu quả.">
+<span class="kicker">Mục 1.4 Bài giảng</span>
+<h2>Bốn mục tiêu và Ba nguyên tắc thiết kế giao diện OS</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Bốn mục tiêu thiết kế</b><span class="sub">Định nghĩa các trừu tượng phù hợp; Cung cấp thao tác nguyên thủy; Đảm bảo tính độc lập; Quản lý phần cứng hiệu quả.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Nguyên tắc 1 — Đơn giản</b><span class="sub">Giao diện càng đơn giản càng dễ hiểu, ít lỗi. Sự hoàn hảo đạt được khi không còn gì để bớt đi.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Nguyên tắc 2 — Đầy đủ</b><span class="sub">Cung cấp đủ mọi cơ chế cần thiết (lưu trữ, giao tiếp, đồng bộ) để đáp ứng nhu cầu ứng dụng.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Nguyên tắc 3 — Hiệu quả</b><span class="sub">Tính năng phải triển khai hiệu quả và chi phí trực quan rõ ràng (ví dụ lseek rẻ hơn nhiều so với read đĩa).</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Ba kỹ thuật tối ưu hiệu suất của hệ điều hành" data-narr="Để hệ điều hành vừa tin cậy vừa nhanh, các nhà thiết kế áp dụng ba kỹ thuật kinh điển: đánh đổi không gian bộ nhớ lấy thời gian xử lý, sử dụng bộ nhớ đệm cache luôn chính xác, và dùng bảng gợi ý để tăng tốc tìm kiếm." data-anim="pillars">
+<span class="kicker">Hiệu suất hệ thống</span>
+<h2>Ba kỹ thuật cải thiện hiệu suất cốt lõi</h2>
+<div class="grid"><div class="card"><span class="card-tag">Kỹ thuật 1</span><h3>Đánh đổi Không gian – Thời gian</h3><p>Dùng thêm bộ nhớ (bảng tra, cấu trúc dữ liệu phụ) để rút ngắn thời gian tính toán và tìm kiếm.</p></div><div class="card"><span class="card-tag">Kỹ thuật 2</span><h3>Bộ nhớ đệm (Caching)</h3><p>Lưu kết quả đã tính hoặc dữ liệu vừa đọc vào vùng nhớ nhanh; lần sau tra cache trước, đảm bảo luôn chính xác.</p></div><div class="card"><span class="card-tag">Kỹ thuật 3</span><h3>Gợi ý (Hints)</h3><p>Lưu manh mối giúp tìm nhanh hơn nhưng không bảo đảm chắc chắn đúng; hệ thống tự kiểm chứng khi dùng.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Hệ điều hành tiêu biểu: UNIX và Linux" data-narr="Trong số các hệ điều hành thực tế, Linux là biến thể mã nguồn mở nổi tiếng nhất của UNIX. Khởi đầu năm một nghìn chín trăm chín mươi mốt bởi Linus Torvalds theo kiến trúc nguyên khối, ngày nay Linux thống trị máy chủ, siêu máy tính và làm nền tảng cho Android.">
+<span class="kicker">Mục 1.5 Bài giảng</span>
+<h2>UNIX và sự phát triển của Linux</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Nguồn gốc Linux (1991)</b><span class="sub">Sinh viên Phần Lan Linus Torvalds viết bản 0.01 dựa trên ý tưởng MINIX, ban đầu chỉ khoảng 9.300 dòng C và 950 dòng hợp ngữ.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Thiết kế nguyên khối có mô-đun</b><span class="sub">Khác với vi nhân MINIX, Linux chọn thiết kế nguyên khối chạy toàn bộ trong nhân nhưng hỗ trợ nạp mô-đun linh hoạt.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Phát triển mạnh mẽ</b><span class="sub">Từ bản 1.0 (1994) có TCP/IP đến bản 2.0 (1996) hỗ trợ 64-bit và đa xử lý đối xứng; nay thống trị máy chủ, siêu máy tính và làm nhân cho Android.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Hệ điều hành tiêu biểu: Windows và Android" data-narr="Trên máy tính cá nhân, Windows trải qua bốn thời kỳ từ MS-DOS đến nhân NT và Windows hiện đại. Còn trên di động, Android xây dựng trên nhân Linux với hệ sinh thái ứng dụng Java mã nguồn mở đã vươn lên dẫn đầu thị phần toàn cầu.">
+<span class="kicker">Mục 1.5 Bài giảng</span>
+<h2>Windows trên máy tính và Android trên di động</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Microsoft Windows</span><h3>Bốn thời kỳ phát triển</h3><ul><li>MS-DOS (1981 trên IBM PC dùng CPU Intel 8088).</li><li>Windows dựa trên MS-DOS (1985–1998: vỏ đồ họa đến Win 95/98).</li><li>Windows dựa trên nhân NT ổn định, đa nhiệm ưu tiên.</li><li>Windows hiện đại trên PC, máy chủ, Xbox và đám mây Azure.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Google Android</span><h3>Nền tảng di động nguồn mở</h3><ul><li>Xây dựng trên nhân Linux, Google mua lại năm 2005 và ra mắt bản 1.0 năm 2008.</li><li>Nhân và thư viện cấp thấp viết bằng C/C++; tầng ứng dụng và API viết bằng Java/Kotlin.</li><li>Mã nguồn mở giúp các hãng dễ tùy biến cho điện thoại, TV, ô tô và thiết bị nhúng.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Tổng hợp câu hỏi tự luận trọng tâm Chương 1 (Phần 1)" data-narr="Trước khi khép lại Chương một, hãy rà soát nhanh các câu hỏi tự luận hay gặp nhất: nêu hai chức năng cơ bản của hệ điều hành, phân biệt giao diện người dùng với lời gọi hệ thống, và trình bày năm bước khởi động máy tính.">
+<span class="kicker">Ôn thi tự luận</span>
+<h2>Các câu hỏi trọng tâm Chương 1 cần thuộc chắc (1/2)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Câu 1: Hai chức năng cơ bản của OS?</b><span class="sub">Trình bày rõ: Cung cấp máy mở rộng (trừu tượng hóa phần cứng) và Quản lý tài nguyên (ghép kênh thời gian &amp; không gian).</span></span></li><li><span class="idx">2</span><span class="txt"><b>Câu 2: Phân biệt Shell/GUI với System Call?</b><span class="sub">Shell/GUI giao tiếp giữa người dùng và OS; System Call giao tiếp giữa chương trình ứng dụng và nhân OS qua lệnh bẫy TRAP.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Câu 3: Các bước khởi động hệ điều hành?</b><span class="sub">Bật nguồn → BIOS/UEFI chạy POST → Nạp Bootloader (MBR/EFI) → Nạp nhân vào RAM → Khởi tạo thiết bị &amp; tiến trình gốc.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Cấu trúc nguyên khối, phân lớp, vi nhân &amp; tổng kết" data-title="Tổng hợp câu hỏi tự luận trọng tâm Chương 1 (Phần 2)" data-narr="Ba câu hỏi trọng tâm còn lại là: lợi ích và năm yêu cầu phần cứng của đa chương trình, sự khác biệt giữa chế độ nhân và chế độ người dùng, cùng bảng so sánh ưu nhược điểm giữa cấu trúc nguyên khối, phân lớp và vi nhân.">
+<span class="kicker">Ôn thi tự luận</span>
+<h2>Các câu hỏi trọng tâm Chương 1 cần thuộc chắc (2/2)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Câu 4: Lợi ích &amp; yêu cầu phần cứng của đa chương trình?</b><span class="sub">Lợi ích: tăng hiệu suất CPU, thông lượng. Yêu cầu phần cứng: RAM lớn, bảo vệ bộ nhớ, 2 chế độ CPU, Ngắt/DMA và Timer.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Câu 5: Chế độ nhân vs Chế độ người dùng?</b><span class="sub">Phân biệt qua mode bit, quyền thực thi lệnh đặc quyền và cách chuyển đổi an toàn qua ngắt hoặc bẫy.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Câu 6: So sánh Nguyên khối, Phân lớp, Vi nhân?</b><span class="sub">Nhấn mạnh đánh đổi giữa Hiệu năng (Nguyên khối cao nhất) với Độ tin cậy &amp; Mô-đun (Vi nhân cao nhất).</span></span></li></ul>
+</section>
+<section class="slide slide-hero" data-dur="6500" data-sec="Hoàn thành Chương 1" data-title="Hoàn thành Chương 1" data-narr="Chúc mừng bạn đã hoàn thành Chương một, Tổng quan về hệ điều hành với sáu mươi hai slide trọn vẹn. Bạn có thể bấm nút mục lục để ôn lại phần cần nhớ hoặc chuyển sang video Chương hai về quản lý tiến trình và đồng bộ hóa.">
+<span class="hero-badge">HOÀN THÀNH CHƯƠNG 1</span>
+<h1>Bạn đã nắm vững Tổng quan về Hệ điều hành!</h1>
+<div class="divider"></div>
+<p class="lead">Mở Mục lục (☰) để xem lại bất kỳ slide nào bạn muốn, hoặc chuyển sang Chương 2: Quản lý tiến trình và đồng bộ hóa để tiếp tục ôn tập.</p>
+<div class="hero-meta"><span class="pill">62 slide hoàn chỉnh</span><span class="pill">Đủ 5 mục Đề cương Chương 1</span><span class="pill">Tiếp theo: Chương 2</span></div>
+</section>
+</div>
+<div id="ctrl">
+  <button id="prev" aria-label="Slide trước" title="Slide trước (←)">◀</button>
+  <button id="play" aria-label="Phát hoặc dừng" title="Phát / Tạm dừng (Space)">❚❚</button>
+  <button id="next" aria-label="Slide sau" title="Slide sau (→)">▶</button>
+  <div id="prog-wrap" title="Bấm để chuyển nhanh theo tiến độ">
+    <div id="prog-total"><div id="fill-total"></div></div>
+    <div id="prog"><div id="fill"></div></div>
+  </div>
+  <div id="num"></div>
+  <button id="mute" aria-label="Bật hoặc tắt giọng đọc" title="Bật / Tắt giọng đọc">🔊</button>
+  <button id="toc-btn" aria-label="Danh sách slide" title="Mục lục slide">☰</button>
+</div>
+<div id="drawer" aria-hidden="true">
+  <div id="drawer-head">
+    <span>Mục lục slide (62 slide)</span>
+    <button id="drawer-close" aria-label="Đóng mục lục">✕</button>
+  </div>
+  <div id="drawer-list"></div>
+</div>
+<div id="start">
+  <span class="hero-badge">Chương 1 • HỆ ĐIỀU HÀNH • 62 SLIDE</span>
+  <h1>Chương 1: Tổng quan về Hệ điều hành</h1>
+  <p>Tổng hợp trọn vẹn theo Đề cương ôn tập và Bài giảng Hệ điều hành 2022 — Khái niệm, dịch vụ, lời gọi hệ thống, đa chương trình, nhân và kiến trúc OS.</p>
+  <button id="go">Bắt đầu xem</button>
+  <p class="cap">Video có giọng đọc tiếng Việt dùng giọng có sẵn trên trình duyệt hoặc thiết bị của bạn. Bật loa trước khi xem.</p>
+</div>
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var LANG='vi-VN';
+var PHON={"os": "ô ét", "cpu": "xê pê u", "ram": "ram", "rom": "rom", "bios": "bai ót", "uefi": "u e ép i", "mbr": "em bi a", "bootloader": "bút lốt đơ", "bootstrap": "bút tráp", "post": "pốt", "i/o": "ai ô", "io": "ai ô", "dma": "đê em ây", "api": "ây pi ai", "posix": "pô xích", "win32": "win ba hai", "cli": "xê lờ i", "gui": "gờ u i", "shell": "seo", "bash": "bát", "kernel": "cơ nồ", "microkernel": "mai cờ rô cơ nồ", "monolithic": "mô nô li thíc", "exokernel": "ếch xô cơ nồ", "syscall": "xít côn", "system call": "xít tầm côn", "system calls": "xít tầm côn", "trap": "tráp", "interrupt": "in tơ rắp", "hal": "hát a lờ", "dll": "đê lờ lờ", "unix": "u ních", "linux": "li nức", "minix": "mi ních", "windows": "win đâu", "ms-dos": "em ét đót", "dos": "đót", "mac os x": "mác ô ét mười", "macos": "mác ô ét", "android": "an đờ roi", "ios": "ai ô ét", "symbian": "xim bi ân", "ibm": "ai bi em", "intel": "in theo", "eniac": "e ni ắc", "wimp": "wim", "pc": "pê xê", "pcb": "pê xê bê", "pid": "pê ai đi", "tcb": "tê xê bê", "new": "niu", "ready": "rét đi", "running": "răn ning", "waiting": "uây ting", "blocked": "bờ lốc", "terminated": "tơ mi nây tựt", "context switch": "con tếch xờ uých", "dispatcher": "đít pát chơ", "heap": "híp", "stack": "xờ tắc", "text": "tếch", "data": "đây ta", "fork": "phóc", "exec": "ếch xéc", "wait": "uây", "exit": "ếch xít", "thread": "thờ rét", "threads": "thờ rét", "multithreading": "man ti thờ rét đinh", "pthreads": "pê thờ rét", "rpc": "a pê xê", "smp": "ét em pê", "amdahl": "am đan", "fcfs": "ép xê ép ét", "fifo": "phai phô", "sjf": "ét giây ép", "srtf": "ét a tê ép", "round robin": "rao rô bin", "rr": "a a", "gantt": "gan", "quantum": "quan tâm", "preemptive": "pờ ri em típ", "non-preemptive": "non pờ ri em típ", "multilevel queue": "man ti le vồ kiu", "multilevel feedback queue": "man ti le vồ phít bách kiu", "aging": "ây dinh", "ipc": "ai pê xê", "shared memory": "se me mô ri", "message passing": "mét xít pát xinh", "race condition": "rây con đi sần", "critical section": "cờ ri ti cồ xéc sần", "mutual exclusion": "miu tru ồ ích cờ lu dần", "progress": "pờ rô gờ rét", "bounded waiting": "bao đựt uây ting", "peterson": "pi tơ xơn", "test_and_set": "tét en xét", "test and set": "tét en xét", "compare_and_swap": "com pe en xờ oáp", "atomic": "a tô mích", "busy waiting": "bi di uây ting", "spinlock": "xờ pin lốc", "mutex": "miu tếch", "semaphore": "xê ma pho", "semaphores": "xê ma pho", "signal": "xích nồ", "monitor": "mo ni tơ", "producer": "pờ rô điêu xơ", "consumer": "con xiu mơ", "buffer": "bắp phơ", "deadlock": "đét lốc", "starvation": "xờ ta vây sần", "banker": "banh cơ", "safe state": "xếp xờ tết", "rag": "a ây gi", "mmu": "em em u", "base": "bây", "limit": "li mít", "relocation": "ri lô cây sần", "buddy": "bắt đi", "first fit": "phớt phít", "best fit": "bét phít", "worst fit": "uốt phít", "next fit": "nếch phít", "compaction": "com pắc sần", "paging": "pây dinh", "segmentation": "xéc men tây sần", "page": "pây", "frame": "phờ rêm", "offset": "óp xét", "page table": "pây tây bồ", "ptbr": "pê tê bê a", "tlb": "tê lờ bê", "hit ratio": "hít rây si ô", "hit": "hít", "miss": "mít", "eat": "i ây ti", "dynamic loading": "đai na mích lốt đinh", "dynamic linking": "đai na mích linh kinh", "shared library": "se lai bờ ra ri", "virtual memory": "vơ tru ồ me mô ri", "demand paging": "đi man pây dinh", "page fault": "pây phôn", "valid": "va lít", "invalid": "in va lít", "dirty bit": "đơ ti bít", "modify bit": "mo đi phai bít", "prepaging": "pờ ri pây dinh", "opt": "ô pê tê", "optimal": "óp ti mồ", "lru": "lờ a u", "clock": "cờ lốc", "second chance": "xê cần chan", "belady": "bê la đi", "thrashing": "thờ rát sinh", "working set": "uốc kinh xét", "swap": "xờ oáp", "bit": "bít", "byte": "bai", "kb": "ki lô bai", "mb": "mê ga bai", "gb": "gi ga bai", "file": "phai", "fcb": "ép xê bê", "fat": "phát", "fat16": "phát mười sáu", "fat32": "phát ba hai", "ntfs": "en tê ép ét", "ext4": "ếch xờ tê bốn", "inode": "ai nốt", "i-node": "ai nốt", "bitmap": "bít máp", "bit vector": "bít véc tơ", "free list": "phờ ri lít", "acl": "ây xê lờ", "chmod": "xê hát mốt", "fsck": "ép ét xê ca", "chkdsk": "chếch đít", "journaling": "giơ nơ linh", "raid": "rết", "mount": "mao", "symlink": "xim linh", "hard link": "hát linh", "soft link": "xóp linh", "eof": "i ô ép", "open": "ô pần", "read": "rít", "write": "rai", "close": "cờ lâu", "seek": "xích", "lseek": "eo xích", "metadata": "mê ta đây ta", "cluster": "cờ lát tơ", "sector": "xéc tơ", "block": "bờ lốc", "dijkstra": "đai xờ tra"};
+var ANIMS={
+  timeline:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.t-item');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},450+i*1300)});
+  },
+  flow:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.f-step');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},450+i*1250)});
+  },
+  pillars:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.card');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},400+i*1150)});
+  },
+  bars:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.bar-seg');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},350+i*900)});
+  }
+};
+
+var cur=0,playing=false,started=false,speechDone=true,muted=false,tok=0,t0=0,elapsed=0,timers=[],audio=null;
+var synth=window.speechSynthesis,voice=null,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pickVoice(){
+  if(!synth)return;
+  var v=synth.getVoices();
+  voice=null;
+  for(var i=0;i<v.length;i++){
+    if(v[i].lang&&v[i].lang.toLowerCase().indexOf(LANG.slice(0,2).toLowerCase())===0){voice=v[i];break}
+  }
+}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function dur(i){return +slides[i].dataset.dur||6500}
+var keys=Object.keys(PHON).sort(function(a,b){return b.length-a.length}),re=null;
+if(keys.length)re=new RegExp('(?<![\\p{L}\\p{N}])('+keys.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')(?![\\p{L}\\p{N}])','giu');
+function phonetic(t){return re?t.replace(re,function(w){return PHON[w.toLowerCase()]||w}):t}
+
+var dList=document.getElementById('drawer-list');
+var dItems=[];
+slides.forEach(function(s,i){
+  var btn=document.createElement('button');
+  btn.className='d-item';
+  var title=s.dataset.title||('Slide '+(i+1));
+  btn.innerHTML='<span class="d-n">'+(i+1)+'</span><span>'+title+'</span>';
+  btn.onclick=function(){closeDrawer();show(i)};
+  dList.appendChild(btn);
+  dItems.push(btn);
+});
+function closeDrawer(){
+  var d=document.getElementById('drawer');
+  d.classList.remove('open');
+  d.setAttribute('aria-hidden','true');
+}
+
+function speak(){
+  speechDone=true;tok++;
+  if(audio){audio.pause();audio=null}
+  if(synth)synth.cancel();
+  if(!started||muted)return;
+  var s=slides[cur],mine=tok;
+  function fin(){if(tok===mine)speechDone=true}
+  if(s.dataset.audio){
+    audio=new Audio(s.dataset.audio);speechDone=false;audio.onended=fin;audio.onerror=fin;
+    if(playing)audio.play().catch(fin);
+    return;
+  }
+  if(!synth||!s.dataset.narr)return;
+  var u=new SpeechSynthesisUtterance(phonetic(s.dataset.narr));
+  u.lang=LANG;if(voice)u.voice=voice;u.rate=.98;
+  speechDone=false;u.onend=u.onerror=fin;
+  synth.speak(u);
+  if(!playing)synth.pause();
+}
+function show(n){
+  cur=(n+slides.length)%slides.length;
+  slides.forEach(function(s,i){s.classList.toggle('on',i===cur)});
+  dItems.forEach(function(b,i){b.classList.toggle('active',i===cur)});
+  timers.forEach(clearTimeout);timers=[];
+  elapsed=0;t0=performance.now();
+  document.getElementById('num').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('fill-total').style.width=((cur+1)/slides.length*100)+'%';
+  var sec=slides[cur].dataset.sec;
+  if(sec)document.getElementById('crumb').textContent=sec;
+  var a=slides[cur].dataset.anim;if(a&&ANIMS[a])ANIMS[a](later,reduce);
+  speak();
+}
+function setPlay(){document.getElementById('play').textContent=playing?'❚❚':'▶'}
+function tick(now){
+  if(playing){
+    elapsed+=now-t0;
+    if(elapsed>=dur(cur)&&speechDone){
+      if(cur<slides.length-1)show(cur+1);
+      else{playing=false;setPlay()}
+    }
+  }
+  t0=now;
+  document.getElementById('fill').style.width=Math.min(100,elapsed/dur(cur)*100)+'%';
+  requestAnimationFrame(tick);
+}
+document.getElementById('play').onclick=function(){
+  if(!started)return;
+  if(!playing&&cur===slides.length-1&&elapsed>=dur(cur)&&speechDone){playing=true;setPlay();show(0);return}
+  playing=!playing;setPlay();
+  if(audio){if(playing)audio.play();else audio.pause()}
+  else if(synth&&!muted){if(playing)synth.resume();else synth.pause()}
+};
+document.getElementById('mute').onclick=function(){
+  muted=!muted;this.textContent=muted?'🔇':'🔊';
+  if(muted){if(synth)synth.cancel();if(audio)audio.pause();speechDone=true;tok++}else speak();
+};
+document.getElementById('prev').onclick=function(){show(cur-1)};
+document.getElementById('next').onclick=function(){show(cur+1)};
+document.getElementById('go').onclick=function(){
+  started=true;playing=true;setPlay();
+  document.getElementById('start').style.display='none';show(0);
+};
+document.getElementById('toc-btn').onclick=function(){
+  var d=document.getElementById('drawer');
+  var open=!d.classList.contains('open');
+  d.classList.toggle('open',open);
+  d.setAttribute('aria-hidden',open?'false':'true');
+  if(open&&dItems[cur])dItems[cur].scrollIntoView({block:'center'});
+};
+document.getElementById('drawer-close').onclick=closeDrawer;
+document.getElementById('prog-wrap').onclick=function(e){
+  var r=this.getBoundingClientRect();
+  var idx=Math.floor((e.clientX-r.left)/r.width*slides.length);
+  idx=Math.max(0,Math.min(slides.length-1,idx));
+  show(idx);
+};
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeDrawer();
+  else if(e.key==='ArrowRight')show(cur+1);
+  else if(e.key==='ArrowLeft')show(cur-1);
+  else if(e.key===' '&&started){e.preventDefault();document.getElementById('play').click()}
+});
+show(0);setPlay();t0=performance.now();requestAnimationFrame(tick);
+document.getElementById('go').focus();
+})();
+</script>
+</body>
+</html>

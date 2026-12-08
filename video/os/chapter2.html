@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chương 2: Quản lý Tiến trình và Đồng bộ hóa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F7FA;
+  --panel:#FFFFFF;
+  --panel-alt:#E9EFF6;
+  --ink:#0F172A;
+  --muted:#475569;
+  --accent:#0369A1;
+  --accent-soft:rgba(3,105,161,.11);
+  --teal:#0D9488;
+  --teal-soft:rgba(13,148,136,.12);
+  --amber:#D97706;
+  --amber-soft:rgba(217,119,6,.13);
+  --rose:#BE123C;
+  --rose-soft:rgba(190,18,60,.11);
+  --line:#CBD5E1;
+  --code-bg:#0F172A;
+  --code-ink:#E2E8F0;
+  --shadow:0 8px 28px rgba(15,23,42,.06);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1120;
+    --panel:#111827;
+    --panel-alt:#1E293B;
+    --ink:#F1F5F9;
+    --muted:#94A3B8;
+    --accent:#38BDF8;
+    --accent-soft:rgba(56,189,248,.16);
+    --teal:#2DD4BF;
+    --teal-soft:rgba(45,212,191,.16);
+    --amber:#FBBF24;
+    --amber-soft:rgba(251,191,36,.16);
+    --rose:#FB7185;
+    --rose-soft:rgba(251,113,133,.16);
+    --line:#334155;
+    --code-bg:#020617;
+    --code-ink:#E2E8F0;
+    --shadow:0 10px 32px rgba(0,0,0,.40);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1120;
+  --panel:#111827;
+  --panel-alt:#1E293B;
+  --ink:#F1F5F9;
+  --muted:#94A3B8;
+  --accent:#38BDF8;
+  --accent-soft:rgba(56,189,248,.16);
+  --teal:#2DD4BF;
+  --teal-soft:rgba(45,212,191,.16);
+  --amber:#FBBF24;
+  --amber-soft:rgba(251,191,36,.16);
+  --rose:#FB7185;
+  --rose-soft:rgba(251,113,133,.16);
+  --line:#334155;
+  --code-bg:#020617;
+  --code-ink:#E2E8F0;
+  --shadow:0 10px 32px rgba(0,0,0,.40);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 5vw;
+  border-bottom:1px solid var(--line);
+  background:var(--panel);
+  font-size:13px;
+  color:var(--muted);
+  flex-shrink:0;
+}
+#topbar .ch-tag{
+  font-family:"Space Grotesk","Be Vietnam Pro",sans-serif;
+  font-weight:700;
+  color:var(--accent);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+#topbar .sec-crumb{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-weight:500;
+}
+#stage{
+  flex:1;
+  position:relative;
+  min-height:0;
+  overflow:hidden;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  padding:3.6vh 6vw;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  gap:2vh;
+  max-width:1160px;
+  margin:0 auto;
+  width:100%;
+  overflow-y:auto;
+}
+.slide.on{
+  display:flex;
+  animation:fadeSlide .36s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:clamp(12px,1.25vw,14px);
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.kicker::before{
+  content:"";
+  width:22px;
+  height:2px;
+  background:var(--teal);
+  display:inline-block;
+}
+h1,h2{
+  font-family:"Space Grotesk","Be Vietnam Pro",sans-serif;
+  margin:0;
+  color:var(--ink);
+}
+h1{
+  font-size:clamp(28px,4.8vw,56px);
+  line-height:1.14;
+  font-weight:700;
+  letter-spacing:-.02em;
+}
+h2{
+  font-size:clamp(22px,3.3vw,38px);
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+h3{
+  font-size:clamp(15px,1.85vw,20px);
+  line-height:1.3;
+  margin:0 0 6px;
+  font-weight:700;
+  color:var(--ink);
+}
+p,li{
+  font-size:clamp(14.5px,1.75vw,19.5px);
+  line-height:1.56;
+  margin:0;
+  color:var(--muted);
+}
+p b,li b,strong{color:var(--ink);font-weight:700}
+.lead{
+  font-size:clamp(16px,2vw,22px);
+  line-height:1.5;
+  color:var(--ink);
+  max-width:46em;
+}
+.divider{
+  width:72px;
+  height:4px;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),var(--teal));
+}
+.slide-hero{align-items:flex-start;gap:2.4vh}
+.hero-badge{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:700;
+  font-size:clamp(12px,1.35vw,14px);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.pill{
+  padding:6px 12px;
+  border-radius:8px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  font-size:clamp(12px,1.35vw,14px);
+  color:var(--muted);
+  font-weight:600;
+}
+.slide-section{align-items:flex-start}
+.sec-num{
+  font-family:"Space Grotesk","Be Vietnam Pro",sans-serif;
+  font-size:clamp(54px,9.5vw,116px);
+  font-weight:700;
+  line-height:.9;
+  color:var(--teal-soft);
+  -webkit-text-stroke:1.5px var(--teal);
+  user-select:none;
+}
+.blist{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:1.3vh;
+}
+.blist.compact{gap:.9vh}
+.blist li{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:10px;
+  padding:1.4vh 1.6vw;
+  box-shadow:var(--shadow);
+}
+.blist.compact li{padding:1vh 1.4vw;font-size:clamp(14px,1.55vw,17.5px)}
+.blist li .idx{
+  flex-shrink:0;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:13px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:2px;
+}
+.blist li .txt{flex:1;color:var(--ink)}
+.blist li .sub{display:block;font-size:.88em;color:var(--muted);margin-top:3px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:1.8vh 1.6vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.card.lit{
+  border-color:var(--accent);
+  transform:translateY(-3px);
+  box-shadow:0 12px 26px rgba(3,105,161,.16);
+}
+.card-tag{
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--teal);
+}
+.card p{font-size:clamp(13.5px,1.5vw,17px);line-height:1.5}
+.compare{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+}
+.cmp-col{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-top:4px solid var(--accent);
+  border-radius:12px;
+  padding:2vh 1.8vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.cmp-col.alt{border-top-color:var(--teal)}
+.cmp-col ul{margin:0;padding-left:1.2em;display:grid;gap:7px}
+.cmp-col li{font-size:clamp(13.5px,1.55vw,17.5px);color:var(--ink)}
+.takeaway{
+  background:var(--amber-soft);
+  border:1px solid var(--amber);
+  border-radius:10px;
+  padding:1.2vh 1.6vw;
+  font-size:clamp(13.5px,1.55vw,17px);
+  color:var(--ink);
+}
+.timeline{display:grid;gap:10px}
+.t-item{
+  display:grid;
+  grid-template-columns:minmax(95px,155px) 1fr;
+  gap:14px;
+  align-items:start;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:1.2vh 1.5vw;
+  transition:border-color .35s ease,background .35s ease,transform .35s ease;
+}
+.t-item.lit{
+  border-color:var(--accent);
+  background:var(--panel-alt);
+  transform:translateX(4px);
+}
+.t-date{
+  font-family:"JetBrains Mono",monospace;
+  font-weight:700;
+  font-size:clamp(13px,1.45vw,16.5px);
+  color:var(--accent);
+}
+.t-desc{font-size:clamp(13.5px,1.55vw,17.5px);color:var(--ink)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+.f-step{
+  flex:1 1 170px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:1.6vh 1.4vw;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  transition:border-color .35s ease,transform .35s ease,box-shadow .35s ease;
+}
+.f-step.lit{
+  border-color:var(--teal);
+  transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(13,148,136,.16);
+}
+.f-num{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;
+  font-weight:700;
+  color:var(--teal);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.f-step p{font-size:clamp(13px,1.45vw,16.5px)}
+.callout-box{
+  background:linear-gradient(135deg,var(--panel) 0%,var(--panel-alt) 100%);
+  border:1.5px solid var(--accent);
+  border-radius:14px;
+  padding:2.4vh 2.4vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.callout-box .main-point{
+  font-size:clamp(17px,2.15vw,24px);
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.42;
+}
+.formula-box,.code-box{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  background:var(--code-bg);
+  color:var(--code-ink);
+  border-radius:10px;
+  padding:1.5vh 1.8vw;
+  font-size:clamp(12.5px,1.4vw,16px);
+  line-height:1.55;
+  overflow-x:auto;
+  margin:0;
+  border:1px solid var(--line);
+}
+.note-foot{
+  font-size:clamp(13px,1.45vw,15.5px);
+  color:var(--muted);
+  border-top:1px dashed var(--line);
+  padding-top:10px;
+}
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow)}
+.os-tbl{width:100%;border-collapse:collapse;font-size:clamp(12.5px,1.4vw,16px)}
+.os-tbl th,.os-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.os-tbl th{background:var(--panel-alt);color:var(--ink);font-weight:700;white-space:nowrap}
+.os-tbl td{color:var(--ink)}
+.os-tbl tr:last-child td{border-bottom:none}
+.bar-strip{
+  display:flex;
+  width:100%;
+  border-radius:12px;
+  overflow:hidden;
+  border:1.5px solid var(--line);
+  min-height:66px;
+  box-shadow:var(--shadow);
+}
+.bar-seg{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:8px 6px;
+  border-right:1px solid rgba(255,255,255,.28);
+  text-align:center;
+  transition:transform .3s ease,filter .3s ease;
+}
+.bar-seg:last-child{border-right:none}
+.bar-seg.lit{filter:brightness(1.12);transform:scaleY(1.04)}
+.bar-lbl{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(12px,1.4vw,16px)}
+.bar-sub{font-size:clamp(11px,1.15vw,13px);opacity:.9}
+.tone-a{background:var(--accent);color:#fff}
+.tone-b{background:var(--teal);color:#fff}
+.tone-c{background:var(--amber);color:#0F172A}
+.tone-d{background:var(--rose);color:#fff}
+.tone-free{background:var(--panel-alt);color:var(--muted);border:1px dashed var(--line)}
+.bar-ticks{
+  display:flex;
+  justify-content:space-between;
+  font-family:"JetBrains Mono",monospace;
+  font-size:clamp(11.5px,1.25vw,14px);
+  color:var(--muted);
+  padding:0 2px;
+}
+#ctrl{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 4vw calc(10px + env(safe-area-inset-bottom,0px));
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  flex-shrink:0;
+}
+#ctrl button{
+  background:none;
+  border:1px solid var(--line);
+  color:var(--ink);
+  border-radius:8px;
+  min-width:40px;
+  height:36px;
+  font-size:15px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 8px;
+  transition:background .15s ease,border-color .15s ease;
+}
+#ctrl button:hover{background:var(--panel-alt);border-color:var(--accent)}
+#ctrl button:focus-visible,#start button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#prog-wrap{flex:1;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+#prog-total{height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+#fill-total{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+#prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--teal)}
+#num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);min-width:62px;text-align:right;font-weight:600}
+#drawer{
+  position:fixed;
+  top:0;right:0;bottom:0;
+  width:min(380px,88vw);
+  background:var(--panel);
+  border-left:1px solid var(--line);
+  box-shadow:-12px 0 36px rgba(0,0,0,.18);
+  transform:translateX(100%);
+  transition:transform .28s cubic-bezier(.22,1,.36,1);
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+}
+#drawer.open{transform:translateX(0)}
+#drawer-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  font-weight:700;font-size:15px;color:var(--ink);
+}
+#drawer-close{
+  background:none;border:1px solid var(--line);color:var(--ink);
+  border-radius:6px;width:32px;height:32px;cursor:pointer;font-size:16px;
+}
+#drawer-list{flex:1;overflow-y:auto;padding:8px}
+.d-item{
+  width:100%;text-align:left;background:none;border:none;color:var(--ink);
+  padding:9px 10px;border-radius:8px;cursor:pointer;
+  display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.35;
+}
+.d-item:hover{background:var(--panel-alt)}
+.d-item.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.d-n{
+  flex-shrink:0;min-width:24px;height:22px;border-radius:6px;
+  background:var(--panel-alt);color:var(--muted);
+  font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.d-item.active .d-n{background:var(--accent);color:#fff}
+#start{
+  position:fixed;inset:0;z-index:30;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:6vw;gap:20px;
+}
+#start h1{max-width:22ch;font-size:clamp(26px,4.5vw,50px)}
+#start p{max-width:46ch;font-size:clamp(15px,1.8vw,19px);color:var(--muted)}
+#go{
+  background:var(--accent);color:#fff;border:none;border-radius:12px;
+  padding:14px 32px;font-size:17px;font-weight:700;cursor:pointer;
+  box-shadow:0 8px 24px rgba(3,105,161,.28);
+  transition:transform .15s ease,filter .15s ease;
+}
+#go:hover{transform:translateY(-1px);filter:brightness(1.08)}
+#start .cap{font-size:13px;color:var(--muted);max-width:44ch}
+@media (prefers-reduced-motion:reduce){
+  .slide.on{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <span class="ch-tag">Chương 2</span>
+  <span class="sec-crumb" id="crumb">Chương 2: Quản lý Tiến trình và Đồng bộ hóa</span>
+</div>
+<div id="stage">
+<section class="slide slide-hero" data-dur="6500" data-sec="Chương 2 • Quản lý tiến trình và đồng bộ hóa" data-title="Mở đầu Chương 2: Quản lý tiến trình và đồng bộ hóa" data-narr="Chào mừng bạn đến với bài giảng Chương hai, Quản lý tiến trình và đồng bộ hóa. Đây là chương trọng tâm và giàu bài tập nhất của môn Hệ điều hành, gồm năm phần từ tiến trình, luồng, lập lịch CPU đến đồng bộ hóa và phân tích bế tắc.">
+<span class="hero-badge">CHƯƠNG 2 • HỆ ĐIỀU HÀNH • 66 SLIDE</span>
+<h1>Quản lý Tiến trình và Đồng bộ hóa</h1>
+<div class="divider"></div>
+<p class="lead">Hệ thống hóa đầy đủ kiến thức và ví dụ tính toán từ Đề cương &amp; Bài giảng Hệ điều hành 2022: tiến trình, luồng, điều độ CPU, đồng bộ hóa, bài toán kinh điển và xử lý bế tắc.</p>
+<div class="hero-meta"><span class="pill">66 slide chuyên sâu</span><span class="pill">Đủ 7 mục Đề cương Chương 2</span><span class="pill">Kèm biểu đồ Gantt &amp; Banker</span></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Tiến trình, PCB, 5 trạng thái &amp; chuyển ngữ cảnh" data-title="Lộ trình 5 phần của Chương 2" data-narr="Chương hai bao phủ năm mảng lớn: khái niệm tiến trình và PCB, lập trình đa dòng, điều độ CPU với năm thuật toán kinh điển, bài toán đoạn nguy hiểm cùng giải thuật Peterson, và cuối cùng là Semaphore, Monitor cùng lý thuyết bế tắc.">
+<span class="kicker">Lộ trình ôn tập</span>
+<h2>Năm mảng kiến thức cốt lõi của Chương 2</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Tiến trình, PCB &amp; 5 trạng thái</b><span class="sub">Phân biệt chương trình với tiến trình, tạo/kết thúc, cấu trúc PCB và chuyển ngữ cảnh.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Dòng thực hiện &amp; Đa dòng</b><span class="sub">Tài nguyên dùng chung và riêng, dòng mức người dùng vs mức nhân, 3 mô hình đa dòng.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Điều độ CPU &amp; Các thuật toán</b><span class="sub">Preemptive vs Non-preemptive, 5 tiêu chí đánh giá và FCFS, SJF, SRTF, Ưu tiên, Round Robin.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Đoạn nguy hiểm &amp; Lời giải cơ bản</b><span class="sub">Điều kiện tranh đua, 3 yêu cầu đoạn nguy hiểm, Peterson, cấm ngắt và Test_and_Set.</span></span></li><li><span class="idx">5</span><span class="txt"><b>Semaphore, Monitor &amp; Bế tắc</b><span class="sub">Bài toán Sản xuất – Tiêu dùng, Triết gia ăn cơm, 4 điều kiện bế tắc, Banker và phân biệt Đói.</span></span></li></ul>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 1 • Tiến trình, PCB, 5 trạng thái &amp; chuyển ngữ cảnh" data-title="Phần 1: Tiến trình, PCB, 5 trạng thái &amp; chuyển ngữ cảnh" data-narr="Bắt đầu Phần một, chúng ta tìm hiểu khái niệm tiến trình, cấu trúc bộ nhớ, khối điều khiển PCB, mô hình năm trạng thái và cơ chế chuyển đổi ngữ cảnh.">
+<div class="sec-num">01</div>
+<span class="kicker">Phần 1</span>
+<h1>Tiến trình, Khối PCB, Năm trạng thái và Chuyển đổi ngữ cảnh</h1>
+<div class="divider"></div>
+<p class="lead">Hiểu rõ bản chất đơn vị công việc cơ bản nhất trong hệ điều hành và cách CPU luân phiên giữa nhiều tiến trình.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Tiến trình, PCB, 5 trạng thái &amp; chuyển ngữ cảnh" data-title="Phân biệt Chương trình và Tiến trình" data-narr="Điểm đầu tiên cần phân biệt rạch ròi là chương trình và tiến trình. Chương trình chỉ là tệp mã lệnh thụ động nằm trên đĩa. Khi được nạp vào bộ nhớ để chạy, nó trở thành tiến trình, một thực thể tích cực có bộ đếm lệnh, thanh ghi và không gian dữ liệu riêng.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>So sánh Chương trình (Program) và Tiến trình (Process)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Thực thể thụ động</span><h3>Chương trình (Program)</h3><ul><li>Là tập hợp mã lệnh tĩnh được lưu trữ dưới dạng tệp thực thi trên đĩa (ví dụ prog.exe, a.out).</li><li>Không có trạng thái thực thi, không tiêu thụ CPU hay RAM cho đến khi được nạp.</li><li>Một chương trình có thể sinh ra nhiều tiến trình độc lập.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Thực thể tích cực</span><h3>Tiến trình (Process)</h3><ul><li>Là một chương trình đang được nạp vào bộ nhớ và đang thực thi.</li><li>Có bộ đếm chương trình (PC), tập thanh ghi, ngăn xếp, heap, dữ liệu và tài nguyên riêng.</li><li>Hai tiến trình chạy cùng một chương trình (như 2 cửa sổ trình duyệt) vẫn có dữ liệu, stack, heap riêng biệt.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Tiến trình, PCB, 5 trạng thái &amp; chuyển ngữ cảnh" data-title="Bốn phân vùng bộ nhớ của một tiến trình" data-narr="Trong bộ nhớ chính, một tiến trình gồm bốn vùng chính: vùng Text chứa mã lệnh, vùng Data chứa biến toàn cục, vùng Heap dùng cho cấp phát động khi chạy, và vùng Stack lưu biến cục bộ cùng địa chỉ trả về khi gọi hàm." data-anim="bars">
+<span class="kicker">Hình 2.1 Bài giảng</span>
+<h2>Cấu trúc một tiến trình trong bộ nhớ chính</h2>
+<div class="bar-strip"><div class="bar-seg tone-a" style="flex:1.2"><span class="bar-lbl">Text (Mã lệnh)</span><span class="bar-sub">Chỉ đọc</span></div><div class="bar-seg tone-b" style="flex:1.2"><span class="bar-lbl">Data (Dữ liệu)</span><span class="bar-sub">Biến toàn cục</span></div><div class="bar-seg tone-c" style="flex:1.6"><span class="bar-lbl">Heap →</span><span class="bar-sub">Cấp phát động</span></div><div class="bar-seg tone-d" style="flex:1.6"><span class="bar-lbl">← Stack</span><span class="bar-sub">Biến cục bộ, gọi hàm</span></div></div>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Text: chứa mã máy của chương trình; Data: chứa các biến toàn cục và biến tĩnh.</span></li><li><span class="idx">•</span><span class="txt">Heap: cấp phát động trong lúc chạy (malloc/new), tăng dần lên địa chỉ cao.</span></li><li><span class="idx">•</span><span class="txt">Stack: chứa tham số hàm, địa chỉ trả về và biến cục bộ, tăng ngược từ địa chỉ cao xuống.</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Tiến trình, PCB, 5 trạng thái &amp; chuyển ngữ cảnh" data-title="Mô hình năm trạng thái tiến trình" data-narr="Trong vòng đời của mình, tiến trình đi qua năm trạng thái cơ bản: New khi mới tạo, Ready khi sẵn sàng chờ CPU, Running khi đang chạy trên CPU, Waiting khi tạm dừng chờ vào ra hoặc sự kiện, và Terminated khi đã kết thúc." data-anim="flow">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Năm trạng thái cơ bản của một tiến trình</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>1. New (Mới)</h3><p>Tiến trình đang được hệ điều hành khởi tạo và cấp phát cấu trúc ban đầu.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>2. Ready (Sẵn sàng)</h3><p>Đã đủ tài nguyên bộ nhớ, đang nằm trong hàng đợi chờ được gán CPU.</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>3. Running (Đang chạy)</h3><p>Các lệnh của tiến trình đang thực sự được thực thi trên CPU.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>4. Waiting (Chờ đợi)</h3><p>Tạm dừng vì đang chờ một sự kiện xảy ra (hoàn thành I/O, chờ tín hiệu).</p></div><div class="f-step"><span class="f-num">Bước 5</span><h3>5. Terminated (Kết thúc)</h3><p>Đã hoàn thành thực thi hoặc bị hủy; hệ điều hành thu hồi tài nguyên.</p></div></div>
+<div class="takeaway"><b>Điểm cốt lõi:</b> Trên hệ thống 1 CPU, tại mỗi thời điểm chỉ có tối đa 1 tiến trình ở trạng thái Running, nhưng có thể có rất nhiều tiến trình ở Ready và Waiting.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Tiến trình, PCB, 5 trạng thái &amp; chuyển ngữ cảnh" data-title="Các bước chuyển trạng thái của tiến trình" data-narr="Hãy lưu ý một lỗi rất hay nhầm khi vẽ giản đồ trạng thái: khi thao tác vào ra hoàn tất, tiến trình chuyển từ Waiting về Ready để xếp hàng chờ lịch, tuyệt đối không nhảy thẳng từ Waiting sang Running, và cũng không có mũi tên từ Ready sang Waiting.">
+<span class="kicker">Giản đồ trạng thái</span>
+<h2>Sáu chuyển đổi trạng thái quan trọng cần nhớ</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>New → Ready (Admitted)</b><span class="sub">Hệ điều hành chấp nhận nạp tiến trình mới vào hàng đợi sẵn sàng.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Ready → Running (Dispatch)</b><span class="sub">Bộ lập lịch chọn tiến trình và bộ điều phối trao CPU cho nó.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Running → Ready (Interrupt)</b><span class="sub">Hết lát cắt thời gian (quantum) hoặc có tiến trình ưu tiên cao hơn chiếm CPU.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Running → Waiting (I/O or Event wait)</b><span class="sub">Tiến trình tự yêu cầu thao tác I/O hoặc chờ một sự kiện chưa sẵn sàng.</span></span></li><li><span class="idx">5</span><span class="txt"><b>Waiting → Ready (I/O or Event completion)</b><span class="sub">Thao tác I/O hoàn tất; lưu ý phải về Ready chứ không nhảy thẳng lên Running.</span></span></li><li><span class="idx">6</span><span class="txt"><b>Running → Terminated (Exit)</b><span class="sub">Tiến trình chạy xong hoặc gặp lỗi nghiêm trọng buộc dừng.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Tiến trình, PCB, 5 trạng thái &amp; chuyển ngữ cảnh" data-title="Khối quản lý tiến trình (PCB)" data-narr="Mỗi tiến trình được hệ điều hành đại diện bằng một khối điều khiển PCB. PCB lưu giữ toàn bộ hồ sơ động của tiến trình gồm mã định danh, trạng thái, bộ đếm lệnh, các thanh ghi CPU, thông tin lập lịch, bảng quản lý bộ nhớ, thống kê thời gian và danh sách tệp đang mở." data-anim="pillars">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Khối điều khiển tiến trình PCB (Process Control Block)</h2>
+<div class="grid"><div class="card"><span class="card-tag">Định danh &amp; Trạng thái</span><h3>PID &amp; Process State</h3><p>Mã định danh duy nhất PID và trạng thái hiện tại (New, Ready, Running, Waiting...).</p></div><div class="card"><span class="card-tag">Ngữ cảnh CPU</span><h3>PC &amp; Thanh ghi CPU</h3><p>Bộ đếm chương trình chỉ lệnh kế tiếp và toàn bộ thanh ghi cần lưu khi ngắt.</p></div><div class="card"><span class="card-tag">Điều độ</span><h3>Thông tin lập lịch CPU</h3><p>Mức độ ưu tiên, con trỏ tới hàng đợi lập lịch và các tham số điều độ.</p></div><div class="card"><span class="card-tag">Bộ nhớ</span><h3>Quản lý bộ nhớ</h3><p>Thanh ghi Base, Limit, bảng trang hoặc bảng đoạn của riêng tiến trình.</p></div><div class="card"><span class="card-tag">Kế toán</span><h3>Thông tin tính toán</h3><p>Thời gian CPU đã dùng, giới hạn thời gian, số tài khoản người dùng.</p></div><div class="card"><span class="card-tag">Vào / Ra</span><h3>Trạng thái I/O</h3><p>Danh sách thiết bị I/O đang được cấp và danh sách các tệp đang mở.</p></div></div>
+<div class="takeaway"><b>Ghi nhớ:</b> PCB là &#x27;hồ sơ đại diện&#x27; duy nhất cho mỗi tiến trình trong nhân; mất PCB đồng nghĩa hệ điều hành mất dấu tiến trình.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Tiến trình, PCB, 5 trạng thái &amp; chuyển ngữ cảnh" data-title="Thao tác tạo và kết thúc tiến trình" data-narr="Tiến trình cha tạo ra tiến trình con hình thành nên cây tiến trình, ví dụ dùng lệnh fork và exec trên UNIX. Khi xong việc, tiến trình gọi exit để trả lại tài nguyên cho hệ điều hành, hoặc có thể bị tiến trình cha hủy bỏ khi không còn cần thiết.">
+<span class="kicker">Vòng đời tiến trình</span>
+<h2>Tạo tiến trình (Creation) và Kết thúc tiến trình (Termination)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Tạo tiến trình</span><h3>Quan hệ Cha – Con (Cây tiến trình)</h3><ul><li>Tiến trình cha tạo tiến trình con qua lời gọi hệ thống (ví dụ fork() rồi exec() trên UNIX/Linux, CreateProcess trên Windows).</li><li>Chia sẻ tài nguyên: dùng chung toàn bộ, dùng chung một phần hoặc không dùng chung.</li><li>Thực thi: cha và con chạy đồng thời, hoặc cha gọi wait() chờ con kết thúc.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Kết thúc tiến trình</span><h3>Hoàn thành bình thường &amp; Bị hủy</h3><ul><li>Tự kết thúc bằng lời gọi exit(), trả mã trạng thái cho cha và giải phóng tài nguyên.</li><li>Bị cha hủy (abort) khi vượt tài nguyên, không còn cần thiết hoặc khi cha kết thúc (kết thúc dây chuyền).</li><li>Zombie: con đã kết thúc nhưng cha chưa gọi wait() thu trạng thái; Orphan: cha kết thúc trước con.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Tiến trình, PCB, 5 trạng thái &amp; chuyển ngữ cảnh" data-title="Cơ chế chuyển đổi ngữ cảnh (Context Switch)" data-narr="Chuyển đổi ngữ cảnh là thao tác chuyển CPU từ tiến trình này sang tiến trình khác. Hệ điều hành lưu trạng thái của tiến trình cũ vào PCB của nó và nạp lại trạng thái đã lưu của tiến trình mới. Đây là chi phí quản lý thuần túy nên phần cứng luôn cố tối ưu cực nhanh." data-anim="flow">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Chuyển đổi ngữ cảnh (Context Switch) diễn ra như thế nào?</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>1. Ngắt xảy ra</h3><p>Tiến trình P0 đang chạy thì gặp ngắt đồng hồ hoặc lời gọi hệ thống.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>2. Lưu ngữ cảnh P0</h3><p>Nhân lưu trạng thái CPU (PC, thanh ghi, mode) của P0 vào PCB0.</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>3. Nạp ngữ cảnh P1</h3><p>Bộ lập lịch chọn P1; nhân nạp lại PC, thanh ghi và ánh xạ bộ nhớ từ PCB1.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>4. Thực thi P1</h3><p>CPU chạy tiếp P1 đúng tại vị trí nó từng tạm dừng trước đó.</p></div></div>
+<div class="takeaway"><b>Điểm cốt lõi:</b> Thời gian chuyển ngữ cảnh là chi phí thuần túy (overhead) vì CPU không thực hiện công việc hữu ích nào của người dùng trong lúc chuyển.</div>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 2 • Dòng thực hiện (Thread) &amp; mô hình đa dòng" data-title="Phần 2: Dòng thực hiện (Thread) &amp; Mô hình đa dòng" data-narr="Bước sang Phần hai, chúng ta tìm hiểu về dòng thực hiện hay còn gọi là luồng, sự khác nhau giữa tài nguyên dùng chung và riêng, cũng như các mô hình đa dòng hiện đại.">
+<div class="sec-num">02</div>
+<span class="kicker">Phần 2</span>
+<h1>Dòng thực hiện (Thread) và Mô hình Đa dòng</h1>
+<div class="divider"></div>
+<p class="lead">Tại sao một tiến trình cần nhiều dòng điều khiển, chúng chia sẻ gì, tách riêng gì và được ánh xạ giữa mức người dùng với mức nhân ra sao.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dòng thực hiện (Thread) &amp; mô hình đa dòng" data-title="Khái niệm Dòng thực hiện (Thread)" data-narr="Dòng thực hiện là đơn vị sử dụng CPU cơ bản nằm bên trong một tiến trình. Một tiến trình đa dòng cho phép ứng dụng làm nhiều việc cùng lúc, như trình duyệt vừa vẽ giao diện vừa tải dữ liệu mạng, hay máy chủ web phục vụ đồng thời nhiều kết nối.">
+<span class="kicker">Mục 2.2b Bài giảng</span>
+<h2>Dòng thực hiện (Thread) — Đơn vị sử dụng CPU cơ bản</h2>
+<div class="callout-box"><div class="main-point">Một dòng (thread) là một luồng điều khiển cơ bản bên trong một tiến trình. Một tiến trình đa dòng có thể thực hiện đồng thời nhiều tác vụ khác nhau trong cùng một không gian địa chỉ.</div><p>Ví dụ trong Bài giảng: trình duyệt web dùng 1 dòng hiển thị văn bản/ảnh trong khi dòng khác tải dữ liệu mạng; máy chủ web tạo dòng mới phục vụ từng máy khách thay vì tạo cả tiến trình mới tốn kém.</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dòng thực hiện (Thread) &amp; mô hình đa dòng" data-title="Tài nguyên dùng chung và riêng giữa các dòng" data-narr="Đây là câu hỏi rất hay gặp trong đề thi. Các dòng cùng thuộc một tiến trình sẽ dùng chung phần mã, phần dữ liệu, vùng Heap và các tệp đang mở. Nhưng mỗi dòng bắt buộc phải giữ riêng mã định danh dòng, bộ đếm lệnh, bộ thanh ghi và ngăn xếp Stack riêng.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Các dòng trong cùng một tiến trình: Chia sẻ gì và Giữ riêng gì?</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Dùng chung (Shared)</span><h3>Chia sẻ toàn bộ không gian tiến trình</h3><ul><li>Phần mã lệnh (Code / Text section).</li><li>Phần dữ liệu (Data section — biến toàn cục) và vùng nhớ Heap.</li><li>Các tài nguyên hệ điều hành: tệp đang mở, tín hiệu, kết nối mạng.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Dùng riêng (Private)</span><h3>Mỗi dòng giữ ngữ cảnh thực thi độc lập</h3><ul><li>Định danh dòng (Thread ID).</li><li>Bộ đếm chương trình (Program Counter — PC).</li><li>Tập thanh ghi CPU (Register set).</li><li>Ngăn xếp riêng (Stack) để lưu biến cục bộ và chuỗi gọi hàm.</li></ul></div></div>
+<div class="takeaway"><b>So sánh nhanh:</b> Mẹo nhớ nhanh cho bài thi: Dùng riêng = &#x27;ID, PC, Thanh ghi, Stack&#x27;; Dùng chung = &#x27;Code, Data, Heap, File&#x27;.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dòng thực hiện (Thread) &amp; mô hình đa dòng" data-title="Bốn lợi ích của lập trình đa dòng" data-narr="Lập trình đa dòng mang lại bốn lợi ích lớn: giữ giao diện luôn phản hồi mượt mà, chia sẻ dữ liệu tự nhiên không cần cơ chế trung gian, tiết kiệm thời gian tạo và chuyển ngữ cảnh, và khai thác tối đa sức mạnh của bộ xử lý đa lõi." data-anim="pillars">
+<span class="kicker">Động lực đa dòng</span>
+<h2>Bốn lợi ích lớn của lập trình đa dòng</h2>
+<div class="grid"><div class="card"><span class="card-tag">Lợi ích 1</span><h3>Khả năng đáp ứng</h3><p>Ứng dụng vẫn phản hồi người dùng ngay cả khi một dòng đang bị chặn chờ I/O hay xử lý dài.</p></div><div class="card"><span class="card-tag">Lợi ích 2</span><h3>Chia sẻ tài nguyên tự nhiên</h3><p>Các dòng mặc định dùng chung bộ nhớ tiến trình mà không cần cơ chế IPC phức tạp.</p></div><div class="card"><span class="card-tag">Lợi ích 3</span><h3>Tính kinh tế</h3><p>Tạo và chuyển đổi ngữ cảnh dòng nhanh hơn và ít tốn bộ nhớ hơn rất nhiều so với tiến trình.</p></div><div class="card"><span class="card-tag">Lợi ích 4</span><h3>Khả năng mở rộng đa lõi</h3><p>Trên CPU đa lõi, các dòng có thể chạy song song thực sự trên nhiều lõi cùng lúc.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dòng thực hiện (Thread) &amp; mô hình đa dòng" data-title="Đồng thời vs Song song và Định luật Amdahl" data-narr="Cần phân biệt đồng thời và song song: hệ một lõi vẫn chạy đồng thời nhờ xen kẽ, còn đa lõi mới chạy song song thực sự. Theo định luật Amdahl, tốc độ tăng tốc bị giới hạn chặt bởi phần mã tuần tự S, dù tăng số lõi lên vô hạn cũng không vượt quá một chia S.">
+<span class="kicker">Lập trình đa lõi</span>
+<h2>Phân biệt Đồng thời với Song song &amp; Định luật Amdahl</h2>
+<div class="callout-box"><div class="main-point">Đồng thời (Concurrency): nhiều tác vụ cùng tiến triển bằng cách xen kẽ trên 1 lõi. Song song (Parallelism): nhiều tác vụ thực sự chạy cùng một tức khắc trên nhiều lõi.</div><pre class="formula-box">Speedup &lt;= 1 / [ S + (1 - S) / N ]
+(S: tỷ lệ phần tuần tự không thể song song; N: số lõi CPU)</pre><p>Ví dụ Bài giảng: nếu ứng dụng có 25% tuần tự (S = 0,25) và 75% song song: 2 lõi tăng tốc tối đa 1,6 lần; 4 lõi tăng tốc 2,28 lần; dù N tiến tới vô cùng cũng không vượt quá 1/S = 4 lần.</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dòng thực hiện (Thread) &amp; mô hình đa dòng" data-title="Dòng mức người dùng và Dòng mức nhân" data-narr="Dòng mức người dùng do thư viện tự quản lý nên tạo và chuyển đổi cực nhanh, nhưng nhân không thấy được chúng nên một dòng bị chặn sẽ làm dừng cả tiến trình. Ngược lại, dòng mức nhân chạy song song tốt trên nhiều lõi nhưng tốn chi phí chuyển chế độ nhân hơn.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>So sánh Dòng mức người dùng (ULT) và Dòng mức nhân (KLT)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">User-Level Thread (ULT)</span><h3>Dòng mức người dùng</h3><ul><li>Quản lý hoàn toàn bởi thư viện dòng trong không gian người dùng; nhân không biết sự tồn tại của chúng.</li><li>Ưu điểm: tạo và chuyển đổi cực nhanh, không cần gọi hệ thống vào chế độ nhân.</li><li>Nhược điểm: một dòng gọi system call chặn sẽ chặn cả tiến trình; không tận dụng được nhiều lõi CPU.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Kernel-Level Thread (KLT)</span><h3>Dòng mức nhân</h3><ul><li>Được hỗ trợ, lập lịch và quản lý trực tiếp bởi nhân hệ điều hành (Windows, Linux, macOS).</li><li>Ưu điểm: một dòng bị chặn không chặn các dòng khác; chạy song song thật sự trên CPU đa lõi.</li><li>Nhược điểm: tạo và chuyển ngữ cảnh chậm hơn ULT vì phải đi qua chế độ nhân.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dòng thực hiện (Thread) &amp; mô hình đa dòng" data-title="Các mô hình đa dòng: Nhiều-Một, Một-Một, Nhiều-Nhiều" data-narr="Có ba mô hình ánh xạ đa dòng chính. Nhiều một ánh xạ tất cả vào một dòng nhân nên không song song được. Một một gắn từng đôi một như trên Linux và Windows, rất mạnh trên đa lõi nhưng tốn tài nguyên nhân. Nhiều nhiều dung hòa cả hai ưu điểm nhưng cài đặt phức tạp hơn." data-anim="pillars">
+<span class="kicker">Mục 2.2b Bài giảng</span>
+<h2>Ba mô hình ánh xạ giữa dòng người dùng và dòng nhân</h2>
+<div class="grid"><div class="card"><span class="card-tag">Many-to-One</span><h3>Mô hình Nhiều – Một</h3><p>Ánh xạ nhiều ULT vào 1 KLT. Quản lý nhanh nhưng 1 lời gọi chặn sẽ khóa cả tiến trình và không chạy song song trên đa lõi.</p></div><div class="card"><span class="card-tag">One-to-One</span><h3>Mô hình Một – Một</h3><p>Mỗi ULT tương ứng 1 KLT (Linux, Windows). Chạy song song tối đa nhưng tốn chi phí tạo dòng nhân nên phải giới hạn số dòng.</p></div><div class="card"><span class="card-tag">Many-to-Many &amp; 2-Level</span><h3>Mô hình Nhiều – Nhiều</h3><p>Ghép nhiều ULT lên số KLT nhỏ hơn hoặc bằng. Tạo thoải mái dòng người dùng, chạy song song tốt; biến thể 2 cấp cho phép gắn chặt 1 ULT với 1 KLT.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Dòng thực hiện (Thread) &amp; mô hình đa dòng" data-title="Ba thư viện dòng phổ biến hiện nay" data-narr="Trong thực tế lập trình, ba thư viện đa dòng phổ biến nhất là POSIX Pthreads trên hệ UNIX và Linux, thư viện dòng cấp nhân của Windows, và API dòng của Java chạy trên máy ảo JVM.">
+<span class="kicker">Thực tế triển khai</span>
+<h2>Ba thư viện lập trình đa dòng tiêu biểu</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>POSIX Pthreads</b><span class="sub">Chuẩn mở rộng của POSIX (không phải cài đặt cố định), có thể triển khai ở mức người dùng hoặc mức nhân trên UNIX/Linux/macOS.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Windows Threads</b><span class="sub">Thư viện cấp nhân sẵn có trong Win32 API của hệ điều hành Windows.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Java Threads</b><span class="sub">Quản lý trực tiếp trong chương trình Java qua JVM, bên dưới ánh xạ xuống thư viện dòng của hệ điều hành máy chủ.</span></span></li></ul>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 3 • Điều độ tiến trình &amp; các thuật toán lập lịch CPU" data-title="Phần 3: Điều độ tiến trình &amp; Các thuật toán lập lịch CPU" data-narr="Chúng ta bước vào Phần ba, Điều độ tiến trình. Phần này giải thích cách hệ điều hành chọn tiến trình chạy trên CPU và hướng dẫn chi tiết năm thuật toán lập lịch kinh điển cùng ví dụ tính toán.">
+<div class="sec-num">03</div>
+<span class="kicker">Phần 3</span>
+<h1>Điều độ tiến trình và Các thuật toán lập lịch CPU</h1>
+<div class="divider"></div>
+<p class="lead">Nắm chắc nguyên lý điều độ, năm tiêu chí đánh giá và cách chạy từng thuật toán FCFS, SJF, SRTF, Ưu tiên, Round Robin cùng biểu đồ Gantt.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Điều độ tiến trình &amp; các thuật toán lập lịch CPU" data-title="Chu kỳ CPU-I/O và các loại bộ lập lịch" data-narr="Quá trình chạy của mọi tiến trình đều xen kẽ giữa cụm tính toán CPU và cụm chờ vào ra. Khi CPU rảnh, bộ lập lịch ngắn hạn chọn một tiến trình trong hàng đợi sẵn sàng, còn bộ điều phối thực hiện chuyển ngữ cảnh và trao quyền điều khiển CPU.">
+<span class="kicker">Mục 2.3a Bài giảng</span>
+<h2>Chu kỳ luân phiên CPU – I/O và Bộ điều phối</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Chu kỳ CPU – I/O</b><span class="sub">Tiến trình thực thi xen kẽ giữa cụm xử lý CPU (CPU burst) và cụm chờ I/O. Phần lớn cụm CPU có thời lượng ngắn.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Tiến trình hướng I/O vs hướng CPU</b><span class="sub">Tiến trình hướng I/O có nhiều cụm CPU rất ngắn; tiến trình hướng CPU có ít cụm nhưng rất dài.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Bộ lập lịch ngắn hạn (CPU Scheduler)</b><span class="sub">Chọn một tiến trình từ hàng đợi sẵn sàng (Ready queue) khi CPU rảnh.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Bộ điều phối (Dispatcher)</b><span class="sub">Thực hiện chuyển ngữ cảnh, chuyển về User Mode và nhảy tới lệnh tiếp theo; thời gian mất gọi là độ trễ điều phối.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Điều độ tiến trình &amp; các thuật toán lập lịch CPU" data-title="Điều độ có và không có phân phối lại" data-narr="Điều độ chia làm hai loại. Điều độ không phân phối lại để tiến trình giữ CPU cho tới khi tự chờ vào ra hoặc kết thúc. Ngược lại, điều độ có phân phối lại cho phép hệ điều hành thu hồi CPU giữa chừng khi hết lát cắt thời gian hoặc có tiến trình quan trọng hơn đến.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Điều độ Không phân phối lại vs Có phân phối lại</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Non-preemptive</span><h3>Không phân phối lại (Không trưng dụng)</h3><ul><li>Chỉ lập lịch khi: (1) Running → Waiting, hoặc (4) Running → Terminated.</li><li>Tiến trình đã giữ CPU sẽ chạy liên tục cho đến khi tự nhường (chờ I/O) hoặc kết thúc.</li><li>Đơn giản, ít tranh đua dữ liệu trong nhân, nhưng kém phản hồi trên hệ chia sẻ thời gian.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Preemptive</span><h3>Có phân phối lại (Trưng dụng / Ưu tiên)</h3><ul><li>Lập lịch thêm ở: (2) Running → Ready (ngắt timer), và (3) Waiting → Ready (xong I/O).</li><li>OS có quyền thu hồi CPU bất cứ lúc nào để trao cho tiến trình khác phù hợp hơn.</li><li>Dùng trên hầu hết OS hiện đại (Windows, Linux, macOS); đòi hỏi đồng bộ hóa dữ liệu chia sẻ chặt chẽ.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Điều độ tiến trình &amp; các thuật toán lập lịch CPU" data-title="Năm tiêu chí đánh giá thuật toán điều độ" data-narr="Để đánh giá một thuật toán điều độ tốt hay xấu, ta dùng năm tiêu chí: cần tối đa hóa hiệu suất sử dụng CPU và thông lượng; đồng thời tối thiểu hóa thời gian quay vòng, thời gian chờ trong hàng đợi sẵn sàng và thời gian đáp ứng đầu tiên." data-anim="pillars">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Năm tiêu chí đánh giá thuật toán điều độ CPU</h2>
+<div class="grid"><div class="card"><span class="card-tag">Tối đa hóa ↑</span><h3>Hiệu suất sử dụng CPU</h3><p>Giữ CPU bận tối đa (thực tế 40% tải nhẹ đến 90% tải nặng).</p></div><div class="card"><span class="card-tag">Tối đa hóa ↑</span><h3>Thông lượng (Throughput)</h3><p>Số lượng tiến trình hoàn thành được trên mỗi đơn vị thời gian.</p></div><div class="card"><span class="card-tag">Tối thiểu hóa ↓</span><h3>Thời gian quay vòng (Turnaround)</h3><p>Tổng thời gian từ lúc tiến trình được gửi vào đến lúc hoàn thành (T_hoàn_thành − T_đến).</p></div><div class="card"><span class="card-tag">Tối thiểu hóa ↓</span><h3>Thời gian chờ (Waiting Time)</h3><p>Tổng thời gian tiến trình phải chờ trong hàng đợi sẵn sàng (Turnaround − CPU burst).</p></div><div class="card"><span class="card-tag">Tối thiểu hóa ↓</span><h3>Thời gian đáp ứng (Response)</h3><p>Từ lúc gửi yêu cầu đến lúc tạo ra phản hồi đầu tiên — cực quan trọng với hệ tương tác.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Điều độ tiến trình &amp; các thuật toán lập lịch CPU" data-title="Thuật toán FCFS (Đến trước phục vụ trước)" data-narr="Thuật toán đơn giản nhất là FCFS, đến trước phục vụ trước, cài đặt bằng hàng đợi FIFO và không phân phối lại. Dù dễ cài và không gây đói, FCFS dễ mắc hiệu ứng đoàn xe khi một tiến trình rất dài chặn hàng loạt tiến trình ngắn phía sau.">
+<span class="kicker">Thuật toán 1 • Non-preemptive</span>
+<h2>FCFS — First-Come, First-Served</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Nguyên lý</b><span class="sub">Tiến trình nào yêu cầu CPU trước sẽ được cấp phát CPU trước; cài đặt đơn giản bằng hàng đợi FIFO.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Tính chất</b><span class="sub">Là thuật toán không phân phối lại (non-preemptive), giữ CPU đến khi kết thúc hoặc chờ I/O.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Ưu điểm</b><span class="sub">Rất dễ hiểu, dễ cài đặt, công bằng theo thứ tự đến và không gây đói tài nguyên.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Nhược điểm — Hiệu ứng đoàn xe (Convoy Effect)</b><span class="sub">Nếu tiến trình dài chạy trước, nhiều tiến trình ngắn phải chờ rất lâu; thời gian chờ trung bình lớn và biến động mạnh theo thứ tự đến.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Điều độ tiến trình &amp; các thuật toán lập lịch CPU" data-title="Ví dụ biểu đồ Gantt thuật toán FCFS" data-narr="Xem ví dụ trong bài giảng với ba tiến trình P một hai mươi bốn mili giây, P hai và P ba đều ba mili giây. Nếu chạy theo thứ tự P một trước, thời gian chờ trung bình lên tới mười bảy mili giây. Chỉ cần đảo P hai, P ba lên trước, thời gian chờ trung bình giảm mạnh xuống còn ba mili giây." data-anim="bars">
+<span class="kicker">Ví dụ từ Bài giảng</span>
+<h2>Ví dụ FCFS: P1(24), P2(3), P3(3) cùng đến tại t = 0</h2>
+<div class="bar-strip"><div class="bar-seg tone-a" style="flex:24"><span class="bar-lbl">P1</span><span class="bar-sub">24 ms</span></div><div class="bar-seg tone-b" style="flex:3"><span class="bar-lbl">P2</span><span class="bar-sub">3 ms</span></div><div class="bar-seg tone-c" style="flex:3"><span class="bar-lbl">P3</span><span class="bar-sub">3 ms</span></div></div>
+<div class="bar-ticks"><span>0</span><span>24</span><span>27</span><span>30</span></div>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Thứ tự P1, P2, P3: chờ lần lượt 0, 24, 27 → Trung bình = (0 + 24 + 27) / 3 = 17 ms.</span></li><li><span class="idx">•</span><span class="txt">Nếu đến theo thứ tự P2, P3, P1: chờ lần lượt 6, 0, 3 → Trung bình chỉ còn (6 + 0 + 3) / 3 = 3 ms!</span></li></ul>
+<div class="takeaway"><b>Kết quả:</b> Thứ tự đến ảnh hưởng cực mạnh tới hiệu năng FCFS; không phù hợp cho hệ chia sẻ thời gian.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Điều độ tiến trình &amp; các thuật toán lập lịch CPU" data-title="Thuật toán SJF (Ngắn nhất trước)" data-narr="Thuật toán SJF chọn tiến trình có chu kỳ CPU tiếp theo ngắn nhất. Đây là thuật toán tối ưu giúp thời gian chờ trung bình nhỏ nhất. Tuy nhiên, ngoài thực tế ta khó biết trước chính xác độ dài cụm CPU nên phải ước lượng bằng trung bình hàm mũ, và tiến trình dài có nguy cơ bị đói.">
+<span class="kicker">Thuật toán 2 • Non-preemptive</span>
+<h2>SJF — Shortest Job First (Không phân phối lại)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Nguyên lý</b><span class="sub">Chọn tiến trình có thời lượng cụm CPU tiếp theo ngắn nhất; nếu bằng nhau thì dùng FCFS để phân định.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Ưu điểm tối ưu</b><span class="sub">Được chứng minh là tối ưu về thời gian chờ trung bình nhỏ nhất cho một tập tiến trình đã biết.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Khó khăn thực tế</b><span class="sub">Ở điều độ ngắn hạn không thể biết trước chính xác độ dài cụm CPU kế tiếp; phải dự đoán bằng trung bình hàm mũ: τ(n+1) = α·t(n) + (1−α)·τ(n).</span></span></li><li><span class="idx">4</span><span class="txt"><b>Nhược điểm</b><span class="sub">Có thể gây đói (starvation) cho các tiến trình dài nếu liên tục có tiến trình ngắn mới đến.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Điều độ tiến trình &amp; các thuật toán lập lịch CPU" data-title="Ví dụ biểu đồ Gantt thuật toán SJF" data-narr="Với bốn tiến trình có độ dài sáu, tám, bảy và ba mili giây, SJF sắp chạy theo thứ tự tăng dần là P bốn, P một, P ba rồi P hai. Thời gian chờ trung bình chỉ còn bảy mili giây, tốt hơn rõ rệt so với mức mười phẩy hai lăm mili giây của FCFS." data-anim="bars">
+<span class="kicker">Ví dụ từ Bài giảng</span>
+<h2>Ví dụ SJF: P1(6), P2(8), P3(7), P4(3) cùng đến tại t = 0</h2>
+<div class="bar-strip"><div class="bar-seg tone-d" style="flex:3"><span class="bar-lbl">P4</span><span class="bar-sub">3 ms</span></div><div class="bar-seg tone-a" style="flex:6"><span class="bar-lbl">P1</span><span class="bar-sub">6 ms</span></div><div class="bar-seg tone-c" style="flex:7"><span class="bar-lbl">P3</span><span class="bar-sub">7 ms</span></div><div class="bar-seg tone-b" style="flex:8"><span class="bar-lbl">P2</span><span class="bar-sub">8 ms</span></div></div>
+<div class="bar-ticks"><span>0</span><span>3</span><span>9</span><span>16</span><span>24</span></div>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Thứ tự chạy theo burst tăng dần: P4 (3) → P1 (6) → P3 (7) → P2 (8).</span></li><li><span class="idx">•</span><span class="txt">Thời gian chờ: P4 = 0, P1 = 3, P3 = 9, P2 = 16 → Trung bình = (0 + 3 + 9 + 16) / 4 = 7 ms.</span></li><li><span class="idx">•</span><span class="txt">So sánh: nếu dùng FCFS cho cùng tập này, thời gian chờ trung bình là 10,25 ms.</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Điều độ tiến trình &amp; các thuật toán lập lịch CPU" data-title="Thuật toán SRTF (Thời gian còn lại ngắn nhất)" data-narr="SRTF là phiên bản có phân phối lại của SJF. Mỗi khi có tiến trình mới đến với thời gian thực thi ngắn hơn thời gian còn lại của tiến trình đang chạy, nó sẽ chiếm ngay CPU. Trong ví dụ bài giảng, SRTF giảm thời gian chờ trung bình xuống còn sáu phẩy năm mili giây." data-anim="bars">
+<span class="kicker">Thuật toán 3 • Preemptive</span>
+<h2>SRTF — Shortest Remaining Time First (Ví dụ Bài giảng)</h2>
+<p class="lead">P1(đến 0, dài 8), P2(đến 1, dài 4), P3(đến 2, dài 9), P4(đến 3, dài 5).</p>
+<div class="bar-strip"><div class="bar-seg tone-a" style="flex:1"><span class="bar-lbl">P1</span><span class="bar-sub">0–1</span></div><div class="bar-seg tone-b" style="flex:4"><span class="bar-lbl">P2</span><span class="bar-sub">1–5</span></div><div class="bar-seg tone-d" style="flex:5"><span class="bar-lbl">P4</span><span class="bar-sub">5–10</span></div><div class="bar-seg tone-a" style="flex:7"><span class="bar-lbl">P1</span><span class="bar-sub">10–17</span></div><div class="bar-seg tone-c" style="flex:9"><span class="bar-lbl">P3</span><span class="bar-sub">17–26</span></div></div>
+<div class="bar-ticks"><span>0</span><span>1</span><span>5</span><span>10</span><span>17</span><span>26</span></div>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Tại t=1, P2 đến cần 4 ms &lt; thời gian còn lại của P1 (7 ms) → P2 chiếm CPU của P1.</span></li><li><span class="idx">•</span><span class="txt">Thời gian chờ trung bình SRTF = [(10−1) + (1−1) + (17−2) + (5−3)] / 4 = 26 / 4 = 6,5 ms (SJF thường là 7,75 ms).</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Điều độ tiến trình &amp; các thuật toán lập lịch CPU" data-title="Thuật toán lập lịch theo độ ưu tiên (Priority)" data-narr="Lập lịch ưu tiên gán cho mỗi tiến trình một mức ưu tiên và luôn chọn tiến trình có ưu tiên cao nhất. Vấn đề lớn nhất của thuật toán này là tiến trình ưu tiên thấp có thể bị bỏ đói vô hạn. Cách khắc phục kinh điển là kỹ thuật lão hóa, tăng dần ưu tiên cho tiến trình chờ lâu.">
+<span class="kicker">Thuật toán 4 • Có hoặc Không phân phối lại</span>
+<h2>Lập lịch theo Độ ưu tiên (Priority Scheduling)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Nguyên lý</b><span class="sub">Mỗi tiến trình có một mức ưu tiên (quy ước số nhỏ = ưu tiên cao trong Bài giảng); CPU cấp cho tiến trình ưu tiên cao nhất; bằng nhau thì theo FCFS.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Hai biến thể</b><span class="sub">Không phân phối lại (xếp đầu hàng đợi chờ xong) hoặc Có phân phối lại (chiếm CPU ngay nếu ưu tiên cao hơn tiến trình đang chạy).</span></span></li><li><span class="idx">3</span><span class="txt"><b>Nhược điểm lớn — Đói (Starvation)</b><span class="sub">Tiến trình ưu tiên thấp có thể phải chờ vô thời hạn khi liên tục có tiến trình ưu tiên cao xuất hiện.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Giải pháp — Lão hóa (Aging)</b><span class="sub">Tăng dần mức độ ưu tiên của tiến trình theo thời gian nó phải chờ đợi trong hàng đợi sẵn sàng.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Điều độ tiến trình &amp; các thuật toán lập lịch CPU" data-title="Thuật toán Round Robin (Quay vòng)" data-narr="Round Robin được thiết kế đặc biệt cho hệ chia sẻ thời gian. Mỗi tiến trình được cấp tối đa một lượng tử thời gian q rồi quay về cuối hàng đợi, đảm bảo công bằng và không bị đói. Lưu ý nếu q quá lớn nó thành FCFS, còn q quá nhỏ sẽ lãng phí quá nhiều chuyển đổi ngữ cảnh.">
+<span class="kicker">Thuật toán 5 • Preemptive</span>
+<h2>Round Robin (RR) — Thiết kế riêng cho hệ chia sẻ thời gian</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Nguyên lý</b><span class="sub">Dùng hàng đợi vòng FIFO kèm lát cắt thời gian q (time quantum, thường 10–100 ms). Mỗi tiến trình chạy tối đa q rồi bị ngắt timer đẩy về cuối hàng đợi.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Đảm bảo công bằng</b><span class="sub">Với n tiến trình, mỗi tiến trình nhận 1/n thời gian CPU và chờ không quá (n−1)·q giữa hai lượt; tuyệt đối không bị đói.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Ảnh hưởng của kích thước q</b><span class="sub">Nếu q quá lớn → RR suy biến thành FCFS. Nếu q quá nhỏ → phát sinh quá nhiều chuyển đổi ngữ cảnh làm giảm hiệu năng.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Quy tắc chọn q thực tế</b><span class="sub">Chọn q lớn hơn nhiều so với thời gian chuyển ngữ cảnh (&lt;10 µs) sao cho khoảng 80% cụm CPU kết thúc trong 1 quantum.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Điều độ tiến trình &amp; các thuật toán lập lịch CPU" data-title="Ví dụ biểu đồ Gantt Round Robin (q = 4 ms)" data-narr="Với cùng bộ dữ liệu P một hai mươi bốn, P hai ba và P ba ba mili giây cùng lượng tử q bằng bốn, P một chạy bốn mili giây đầu rồi nhường cho P hai và P ba hoàn thành sớm. Thời gian chờ trung bình chỉ còn năm phẩy sáu bảy mili giây, đáp ứng nhanh hơn hẳn FCFS." data-anim="bars">
+<span class="kicker">Ví dụ từ Bài giảng</span>
+<h2>Ví dụ Round Robin (q = 4 ms): P1(24), P2(3), P3(3) tại t = 0</h2>
+<div class="bar-strip"><div class="bar-seg tone-a" style="flex:4"><span class="bar-lbl">P1</span><span class="bar-sub">0–4</span></div><div class="bar-seg tone-b" style="flex:3"><span class="bar-lbl">P2</span><span class="bar-sub">4–7</span></div><div class="bar-seg tone-c" style="flex:3"><span class="bar-lbl">P3</span><span class="bar-sub">7–10</span></div><div class="bar-seg tone-a" style="flex:4"><span class="bar-lbl">P1</span><span class="bar-sub">10–14</span></div><div class="bar-seg tone-a" style="flex:4"><span class="bar-lbl">P1</span><span class="bar-sub">14–18</span></div><div class="bar-seg tone-a" style="flex:4"><span class="bar-lbl">P1</span><span class="bar-sub">18–22</span></div><div class="bar-seg tone-a" style="flex:4"><span class="bar-lbl">P1</span><span class="bar-sub">22–26</span></div><div class="bar-seg tone-a" style="flex:4"><span class="bar-lbl">P1</span><span class="bar-sub">26–30</span></div></div>
+<div class="bar-ticks"><span>0</span><span>4</span><span>7</span><span>10</span><span>14</span><span>18</span><span>22</span><span>26</span><span>30</span></div>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">P1 chạy 4 ms đầu rồi nhường P2 (3 ms, xong), P3 (3 ms, xong), sau đó P1 chạy nốt 20 ms còn lại.</span></li><li><span class="idx">•</span><span class="txt">Thời gian chờ: P1 = 10 − 4 = 6 ms; P2 = 4 ms; P3 = 7 ms → Trung bình = 17 / 3 = 5,67 ms.</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Điều độ tiến trình &amp; các thuật toán lập lịch CPU" data-title="Lập lịch Nhiều hàng đợi (MLQ) và Phản hồi (MLFQ)" data-narr="Để phục vụ nhiều loại tác vụ khác nhau, hệ điều hành dùng lập lịch nhiều hàng đợi. Trong mô hình phản hồi MLFQ, tiến trình ngắn được phục vụ ngay ở hàng đợi ưu tiên cao, tiến trình dài tự động hạ dần xuống hàng đợi dưới, còn tiến trình chờ lâu sẽ được nâng cấp tránh đói.">
+<span class="kicker">Mục 2.3c Bài giảng</span>
+<h2>Đa hàng đợi (MLQ) và Đa hàng đợi phản hồi (MLFQ)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Multilevel Queue (MLQ)</span><h3>Nhiều hàng đợi cố định</h3><ul><li>Chia hàng đợi sẵn sàng thành các nhóm cố định (hệ thống, tương tác, nền/lô...).</li><li>Mỗi hàng đợi có thuật toán riêng (ví dụ tương tác dùng RR, nền dùng FCFS).</li><li>Tiến trình gắn cố định với 1 hàng đợi: chi phí thấp nhưng kém linh hoạt.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Multilevel Feedback Queue (MLFQ)</span><h3>Nhiều hàng đợi phản hồi</h3><ul><li>Cho phép tiến trình di chuyển linh hoạt giữa các hàng đợi theo hành vi CPU.</li><li>Dùng hết quantum (ví dụ Q0 = 8 ms → Q1 = 16 ms → Q2 FCFS) thì bị hạ cấp xuống hàng đợi thấp hơn.</li><li>Chờ quá lâu ở hàng đợi thấp được nâng cấp (Aging) để tránh đói; tổng quát nhất nhưng phức tạp nhất.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Điều độ tiến trình &amp; các thuật toán lập lịch CPU" data-title="Bảng so sánh 5 thuật toán điều độ CPU" data-narr="Hãy ghi nhớ bảng so sánh năm thuật toán trọng tâm này: FCFS đơn giản nhưng có hiệu ứng đoàn xe; SJF và SRTF tối ưu thời gian chờ nhưng cần dự đoán và dễ gây đói; Priority cần lão hóa để chống đói; còn Round Robin công bằng và lý tưởng cho hệ tương tác.">
+<span class="kicker">Tổng hợp thi tự luận</span>
+<h2>So sánh nhanh 5 thuật toán điều độ trọng tâm</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Thuật toán</th><th>Phân phối lại</th><th>Ưu điểm chính</th><th>Nhược điểm chính</th></tr></thead><tbody><tr><td>FCFS</td><td>Không</td><td>Đơn giản, không đói</td><td>Hiệu ứng đoàn xe, chờ TB lớn</td></tr><tr><td>SJF</td><td>Không</td><td>Chờ TB tối ưu (nhỏ nhất)</td><td>Khó biết trước burst, dễ gây đói tiến trình dài</td></tr><tr><td>SRTF</td><td>Có</td><td>Chờ TB nhỏ hơn cả SJF</td><td>Tốn chuyển ngữ cảnh, dễ gây đói</td></tr><tr><td>Ưu tiên (Priority)</td><td>Có hoặc Không</td><td>Phục vụ đúng tầm quan trọng</td><td>Gây đói tiến trình ưu tiên thấp (cần Aging)</td></tr><tr><td>Round Robin (RR)</td><td>Có</td><td>Đáp ứng nhanh, công bằng, không đói</td><td>Phụ thuộc q; thời gian quay vòng có thể cao</td></tr></tbody></table></div>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 4 • Tiến trình đồng thời, đoạn nguy hiểm &amp; Peterson/Phần cứng" data-title="Phần 4: Tiến trình đồng thời, Đoạn nguy hiểm &amp; Lời giải cơ bản" data-narr="Chuyển sang Phần bốn, Đồng bộ hóa tiến trình. Chúng ta phân tích các mối quan hệ giữa tiến trình đồng thời, điều kiện tranh đua, bài toán đoạn nguy hiểm cùng giải thuật Peterson và lệnh phần cứng.">
+<div class="sec-num">04</div>
+<span class="kicker">Phần 4</span>
+<h1>Tiến trình đồng thời, Đoạn nguy hiểm, Peterson và Giải pháp phần cứng</h1>
+<div class="divider"></div>
+<p class="lead">Khi nhiều tiến trình cùng truy cập dữ liệu chia sẻ, điều gì xảy ra và làm sao đảm bảo an toàn bằng phần mềm lẫn phần cứng.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Tiến trình đồng thời, đoạn nguy hiểm &amp; Peterson/Phần cứng" data-title="Cạnh tranh và Hợp tác giữa các tiến trình đồng thời" data-narr="Các tiến trình chạy đồng thời tương tác theo ba dạng: cạnh tranh tài nguyên độc lập với nhau, hợp tác gián tiếp thông qua vùng nhớ dùng chung tốc độ cao, hoặc hợp tác trực tiếp bằng cách gửi và nhận thông điệp." data-anim="pillars">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Ba dạng tương tác giữa các tiến trình đồng thời</h2>
+<div class="grid"><div class="card"><span class="card-tag">Dạng 1 • Không biết nhau</span><h3>Cạnh tranh tài nguyên</h3><p>Các tiến trình độc lập cùng tranh giành CPU, máy in, bộ nhớ. Cần loại trừ lẫn nhau, tránh bế tắc và đói.</p></div><div class="card"><span class="card-tag">Dạng 2 • Gián tiếp</span><h3>Hợp tác qua chia sẻ tài nguyên</h3><p>Các tiến trình cùng đọc ghi vùng nhớ chung hoặc CSDL (Shared Memory). Nhanh nhưng dễ phát sinh lỗi tranh đua.</p></div><div class="card"><span class="card-tag">Dạng 3 • Trực tiếp</span><h3>Hợp tác qua trao đổi thông điệp</h3><p>Các tiến trình gọi send/receive trao đổi bản tin trực tiếp (Message Passing). Dễ đồng bộ, không cần bộ nhớ chung.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Tiến trình đồng thời, đoạn nguy hiểm &amp; Peterson/Phần cứng" data-title="Ví dụ điều kiện tranh đua (Race Condition)" data-narr="Xem ví dụ kinh điển trong bài giảng khi biến đếm bằng năm và hai tiến trình cùng tăng rồi giảm một. Do một câu lệnh cấp cao gồm ba lệnh máy nên khi xen kẽ, kết quả cuối cùng có thể sai thành bốn hoặc sáu thay vì năm. Đó chính là điều kiện tranh đua." data-anim="timeline">
+<span class="kicker">Mục 2.4a Bài giảng</span>
+<h2>Minh họa Race Condition: counter = 5, chạy đồng thời counter++ và counter--</h2>
+<div class="timeline"><div class="t-item"><div class="t-date">T0 • Producer</div><div class="t-desc">register1 = counter  →  register1 = 5</div></div><div class="t-item"><div class="t-date">T1 • Producer</div><div class="t-desc">register1 = register1 + 1  →  register1 = 6</div></div><div class="t-item"><div class="t-date">T2 • Consumer</div><div class="t-desc">register2 = counter  →  register2 = 5 (đọc giá trị cũ!)</div></div><div class="t-item"><div class="t-date">T3 • Consumer</div><div class="t-desc">register2 = register2 − 1  →  register2 = 4</div></div><div class="t-item"><div class="t-date">T4 • Producer</div><div class="t-desc">counter = register1  →  counter = 6</div></div><div class="t-item"><div class="t-date">T5 • Consumer</div><div class="t-desc">counter = register2  →  counter = 4 (SAI! Đúng phải là 5)</div></div></div>
+<div class="takeaway"><b>Kết luận:</b> Điều kiện tranh đua (Race Condition): kết quả cuối cùng phụ thuộc vào thứ tự xen kẽ ngẫu nhiên của các tiến trình truy cập dữ liệu chung.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Tiến trình đồng thời, đoạn nguy hiểm &amp; Peterson/Phần cứng" data-title="Cấu trúc bài toán đoạn nguy hiểm" data-narr="Đoạn nguy hiểm là phần mã truy cập vào tài nguyên dùng chung. Mọi tiến trình đều tuân theo cấu trúc bốn phần: đoạn vào để xin phép, đoạn nguy hiểm, đoạn ra để giải phóng quyền, và phần còn lại thực thi công việc bình thường.">
+<span class="kicker">Mục 2.4b Bài giảng</span>
+<h2>Đoạn nguy hiểm (Critical Section) và Cấu trúc chuẩn của tiến trình Pi</h2>
+<pre class="code-box">do {
+    // 1. Entry section   : Xin quyền vào đoạn nguy hiểm
+    // 2. Critical section: Truy cập biến chung, bảng, tệp...
+    // 3. Exit section    : Trả quyền, báo hiệu đã ra ngoài
+    // 4. Remainder section: Các công việc bình thường khác
+} while (true);</pre>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Đoạn nguy hiểm là đoạn mã trong đó tiến trình thay đổi tài nguyên hoặc dữ liệu dùng chung.</span></li><li><span class="idx">•</span><span class="txt">Nguyên tắc tối thượng: không bao giờ có hai tiến trình cùng thực thi trong đoạn nguy hiểm tại một thời điểm.</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Tiến trình đồng thời, đoạn nguy hiểm &amp; Peterson/Phần cứng" data-title="Ba yêu cầu của lời giải đoạn nguy hiểm" data-narr="Một lời giải đúng cho bài toán đoạn nguy hiểm phải thỏa mãn đồng thời ba yêu cầu: loại trừ lẫn nhau để chỉ một tiến trình ở trong tại một lúc, tính tiến triển để không bị đình trệ khi vùng đó trống, và chờ đợi có giới hạn để không tiến trình nào bị bỏ đói." data-anim="pillars">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Ba yêu cầu bắt buộc của mọi lời giải đoạn nguy hiểm</h2>
+<div class="grid"><div class="card"><span class="card-tag">Yêu cầu 1</span><h3>Loại trừ lẫn nhau (Mutual Exclusion)</h3><p>Nếu tiến trình Pi đang ở trong đoạn nguy hiểm thì không một tiến trình nào khác được phép vào đoạn nguy hiểm của chúng.</p></div><div class="card"><span class="card-tag">Yêu cầu 2</span><h3>Tiến triển / Phát triển (Progress)</h3><p>Khi đoạn nguy hiểm trống, chỉ các tiến trình muốn vào mới tham gia quyết định ai vào tiếp theo, và quyết định này không bị trì hoãn vô hạn.</p></div><div class="card"><span class="card-tag">Yêu cầu 3</span><h3>Chờ đợi có giới hạn (Bounded Waiting)</h3><p>Sau khi một tiến trình đã yêu cầu vào, số lần các tiến trình khác được vào trước nó phải bị giới hạn (tránh bỏ đói).</p></div></div>
+<div class="takeaway"><b>Ghi nhớ:</b> Ghi nhớ bộ 3 tiêu chuẩn vàng: Loại trừ lẫn nhau – Tiến triển – Chờ đợi có giới hạn.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Tiến trình đồng thời, đoạn nguy hiểm &amp; Peterson/Phần cứng" data-title="Giải thuật Peterson cho 2 tiến trình" data-narr="Giải thuật Peterson dùng mảng cờ flag để báo ý định muốn vào và biến turn để nhường lượt cho tiến trình kia. Nếu cả hai cùng muốn vào, biến turn chỉ giữ một giá trị nên đúng một tiến trình được vào trước. Nó thỏa mãn đủ cả ba yêu cầu nhưng chỉ dùng cho hai tiến trình và tốn CPU chờ bận.">
+<span class="kicker">Mục 2.4c Bài giảng</span>
+<h2>Giải thuật Peterson (Lời giải phần mềm cho 2 tiến trình P0, P1)</h2>
+<pre class="code-box">// Biến dùng chung: boolean flag[2] = {false, false}; int turn;
+// Mã cho tiến trình Pi (với j = 1 - i):
+do {
+    flag[i] = true;              // Pi báo muốn vào
+    turn = j;                    // Lịch sự nhường lượt cho Pj
+    while (flag[j] &amp;&amp; turn == j);// Chờ nếu Pj cũng muốn và tới lượt Pj
+    /* --- ĐOẠN NGUY HIỂM --- */
+    flag[i] = false;             // Pi ra khỏi đoạn nguy hiểm
+    /* --- PHẦN CÒN LẠI --- */
+} while (true);</pre>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Thỏa mãn đủ 3 yêu cầu: Loại trừ lẫn nhau, Tiến triển và Chờ đợi có giới hạn (tối đa nhường 1 lượt).</span></li><li><span class="idx">•</span><span class="txt">Hạn chế: chỉ áp dụng cho 2 tiến trình, gây chờ bận (busy waiting) và có thể sai trên CPU hiện đại do sắp xếp lại lệnh.</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Tiến trình đồng thời, đoạn nguy hiểm &amp; Peterson/Phần cứng" data-title="Giải pháp phần cứng: Cấm ngắt" data-narr="Giải pháp phần cứng đơn giản nhất là cấm ngắt trước khi vào đoạn nguy hiểm và bật lại khi ra. Cách này chạy tốt trên hệ một CPU trong nhân, nhưng hoàn toàn thất bại trên hệ thống nhiều lõi và cực kỳ nguy hiểm nếu trao cho chương trình người dùng.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Giải pháp Cấm ngắt (Disable Interrupts)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Cơ chế &amp; Ưu điểm</span><h3>Ngăn chuyển ngữ cảnh trên 1 CPU</h3><ul><li>Trước khi vào đoạn nguy hiểm, tiến trình tắt ngắt; khi ra thì bật lại ngắt.</li><li>Trên hệ đơn bộ xử lý, không có ngắt đồng hồ nên không xảy ra chuyển đổi tiến trình giữa chừng.</li><li>Đơn giản, hiệu quả cho các nhân không ưu tiên trên máy đơn lõi.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Nhược điểm nghiêm trọng</span><h3>Không dùng được cho ứng dụng &amp; đa lõi</h3><ul><li>Không an toàn nếu giao quyền cấm ngắt cho chương trình người dùng (quên bật lại sẽ treo cả máy).</li><li>Không hoạt động trên hệ đa xử lý / đa lõi: cấm ngắt trên lõi này không ngăn lõi khác truy cập RAM chung.</li><li>Làm trễ xử lý các ngắt thời gian thực và đồng hồ hệ thống.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Tiến trình đồng thời, đoạn nguy hiểm &amp; Peterson/Phần cứng" data-title="Lệnh phần cứng nguyên tử Test_and_Set" data-narr="Trên máy đa lõi, CPU cung cấp lệnh phần cứng nguyên tử như Test and Set. Lệnh này vừa đọc giá trị cũ vừa gán giá trị mới bằng đúng trong một bước không thể tách rời. Nhờ đó đảm bảo loại trừ lẫn nhau trên nhiều lõi, dù bản cơ bản vẫn gây chờ bận tốn CPU.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Lệnh nguyên tử Test_and_Set (Atomic Instruction)</h2>
+<pre class="code-box">// Thực thi NGUYÊN TỬ (không thể bị ngắt giữa chừng):
+boolean test_and_set(boolean *target) {
+    boolean rv = *target;
+    *target = true;
+    return rv;
+}
+// Ứng dụng khóa đoạn nguy hiểm (ban đầu lock = false):
+while (test_and_set(&amp;lock)) ;  // Chờ bận (Spinlock)
+/* --- ĐOẠN NGUY HIỂM --- */
+lock = false;</pre>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Hoạt động đúng trên cả hệ đơn lõi lẫn đa lõi vì phần cứng khóa bus bộ nhớ khi thực thi.</span></li><li><span class="idx">•</span><span class="txt">Đảm bảo Loại trừ lẫn nhau và Tiến triển; phiên bản cơ bản chưa đảm bảo Chờ đợi có giới hạn (cần thêm mảng waiting[]) và vẫn gây chờ bận.</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Tiến trình đồng thời, đoạn nguy hiểm &amp; Peterson/Phần cứng" data-title="Nhược điểm Chờ bận (Busy Waiting)" data-narr="Điểm yếu chung của Peterson và Test and Set là hiện tượng chờ bận: tiến trình liên tục quay vòng kiểm tra khóa, đốt sạch chu kỳ CPU một cách vô ích. Để tiến trình có thể ngủ chờ khi khóa đang bận, hệ điều hành cung cấp Semaphore và Monitor.">
+<span class="kicker">Chuyển tiếp sang Semaphore</span>
+<h2>Vì sao cần công cụ đồng bộ hóa cấp cao hơn?</h2>
+<div class="callout-box"><div class="main-point">Cả Peterson và Test_and_Set đều bắt tiến trình chạy vòng lặp while liên tục để kiểm tra khóa (Busy Waiting / Spinlock), gây lãng phí chu kỳ CPU nghiêm trọng trên hệ đơn lõi và dễ gây đảo ngược ưu tiên.</div><p>Giải pháp hiện đại là cho tiến trình bị chặn đi ngủ (chuyển sang trạng thái Waiting) và chỉ đánh thức khi tài nguyên rảnh — đó là lý do ra đời của Semaphore và Monitor.</p></div>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Phần 5: Semaphore, Monitor, Bài toán kinh điển &amp; Bế tắc" data-narr="Phần năm, phần cuối cùng của Chương hai, tập trung vào Semaphore, Monitor, bài toán người sản xuất người tiêu dùng, triết gia ăn cơm và toàn bộ lý thuyết xử lý bế tắc cùng tình trạng đói.">
+<div class="sec-num">05</div>
+<span class="kicker">Phần 5</span>
+<h1>Semaphore, Monitor, Bài toán kinh điển, Bế tắc và Đói</h1>
+<div class="divider"></div>
+<p class="lead">Công cụ đồng bộ hóa cấp cao, hai bài toán đồng bộ kinh điển và trọn bộ lý thuyết về bế tắc, Banker và phân biệt bế tắc với đói.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Semaphore và hai thao tác wait (P) – signal (V)" data-narr="Semaphore là một biến số nguyên đi kèm hàng đợi tiến trình, chỉ được truy cập qua hai thao tác nguyên tử là wait và signal. Khi giá trị âm, tiến trình bị chặn và đưa vào hàng đợi ngủ chờ thay vì chờ bận. Semaphore nhị phân dùng để khóa loại trừ, còn Semaphore đếm quản lý nhiều tài nguyên.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Semaphore (Đèn hiệu) của Dijkstra</h2>
+<pre class="code-box">// Semaphore S gồm biến nguyên value và hàng đợi tiến trình L:
+wait(S):   // còn gọi là P(S) hoặc down(S)
+    S.value--;
+    if (S.value &lt; 0) { đưa tiến trình vào S.L; block(); }
+
+signal(S): // còn gọi là V(S) hoặc up(S)
+    S.value++;
+    if (S.value &lt;= 0) { lấy tiến trình P từ S.L; wakeup(P); }</pre>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Counting Semaphore: giá trị nguyên bất kỳ, quản lý tài nguyên có nhiều phiên bản.</span></li><li><span class="idx">•</span><span class="txt">Binary Semaphore (Mutex): giá trị chỉ nhận 0 hoặc 1, dùng để khóa loại trừ lẫn nhau.</span></li><li><span class="idx">•</span><span class="txt">Ưu điểm: loại bỏ chờ bận (tiến trình ngủ trong hàng đợi S.L). Nhược điểm: lập trình viên dễ gọi nhầm thứ tự wait/signal gây bế tắc.</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Monitor và biến điều kiện" data-narr="Do Semaphore dễ bị lập trình viên gọi sai thứ tự gây bế tắc, Monitor ra đời ở mức ngôn ngữ lập trình. Monitor đóng gói dữ liệu chung cùng các hàm xử lý và tự động đảm bảo mỗi lúc chỉ có một tiến trình chạy bên trong, kết hợp biến điều kiện để chờ và đánh thức an toàn.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Monitor — Đóng gói dữ liệu và đồng bộ hóa tự động</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Bản chất</b><span class="sub">Là một kiểu dữ liệu trừu tượng (cấp ngôn ngữ lập trình) đóng gói biến chia sẻ cùng các thủ tục thao tác trên biến đó.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Loại trừ lẫn nhau tự động</b><span class="sub">Trình biên dịch đảm bảo tại một thời điểm chỉ có tối đa MỘT tiến trình hoạt động bên trong Monitor — tránh lỗi quên gọi signal như Semaphore.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Biến điều kiện (Condition Variable)</b><span class="sub">Dùng hai thao tác x.wait() để tạm nhả Monitor và ngủ chờ điều kiện, và x.signal() để đánh thức một tiến trình đang chờ trên biến x.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Ưu điểm so với Semaphore</b><span class="sub">An toàn hơn, có cấu trúc rõ ràng, dễ kiểm chứng (Java synchronized, C# lock lấy cảm hứng từ Monitor).</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Bài toán Người sản xuất – Người tiêu dùng" data-narr="Bài toán người sản xuất và người tiêu dùng với bộ đệm hữu hạn N ô yêu cầu ba điều kiện: người sản xuất phải dừng khi bộ đệm đầy, người tiêu dùng phải chờ khi bộ đệm rỗng, và cả hai không được sửa bộ đệm cùng lúc. Lời giải chuẩn dùng ba Semaphore là mutex, empty và full.">
+<span class="kicker">Bài toán kinh điển 1</span>
+<h2>Người sản xuất – Người tiêu dùng với bộ đệm hữu hạn (N ô)</h2>
+<div class="callout-box"><div class="main-point">Producer tạo dữ liệu đưa vào bộ đệm vòng kích thước N; Consumer lấy dữ liệu ra xử lý. Cần đảm bảo 3 ràng buộc: không ghi khi bộ đệm đầy, không đọc khi bộ đệm rỗng, và không cùng lúc sửa bộ đệm.</div><p>Dùng 3 Semaphore phối hợp: mutex = 1 (loại trừ lẫn nhau), empty = N (đếm số ô trống ban đầu), full = 0 (đếm số ô đã có dữ liệu).</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Lời giải Semaphore cho Producer – Consumer" data-narr="Hãy chú ý thứ tự lệnh trong lời giải. Người sản xuất gọi wait empty trước rồi mới gọi wait mutex, cuối cùng nhả mutex và báo signal full. Người tiêu dùng làm ngược lại với wait full trước rồi wait mutex. Nếu đảo nhầm wait mutex lên trước sẽ gây bế tắc ngay khi bộ đệm đầy hoặc rỗng.">
+<span class="kicker">Lời giải chuẩn thi tự luận</span>
+<h2>Mã giả Semaphore cho Producer và Consumer</h2>
+<pre class="code-box">// Khởi tạo: mutex = 1; empty = N; full = 0;
+Producer():                     Consumer():
+  while (true) {                  while (true) {
+    sản_xuất(item);                 wait(full);    // chờ có hàng
+    wait(empty);   // chờ ô trống   wait(mutex);   // khóa bộ đệm
+    wait(mutex);   // khóa bộ đệm   item = lấy_ra();
+    đưa_vào(item);                  signal(mutex); // mở khóa
+    signal(mutex); // mở khóa       signal(empty); // báo thêm ô trống
+    signal(full);  // báo có hàng   tiêu_dùng(item);
+  }                               }</pre>
+<div class="takeaway"><b>Ghi nhớ:</b> Cảnh báo bẫy thi: Tuyệt đối KHÔNG đảo thứ tự wait(empty) và wait(mutex)! Nếu giữ mutex trước rồi bị chặn ở empty/full sẽ gây BẾ TẮC ngay lập tức.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Bài toán Năm triết gia ăn cơm" data-narr="Trong bài toán năm triết gia ăn cơm, năm triết gia ngồi quanh bàn tròn với năm chiếc đũa đặt xen kẽ. Nếu cả năm người cùng lúc nhấc chiếc đũa bên trái rồi chờ chiếc bên phải, không ai ăn được và hệ thống lập tức rơi vào bế tắc vòng tròn.">
+<span class="kicker">Bài toán kinh điển 2</span>
+<h2>Bài toán Năm triết gia ăn cơm (Dining Philosophers)</h2>
+<div class="callout-box"><div class="main-point">Năm triết gia ngồi quanh bàn tròn, xen kẽ là 5 chiếc đũa (mỗi chiếc biểu diễn bằng 1 Semaphore chopstick[i] = 1). Để ăn, mỗi triết gia cần cầm cả đũa trái và đũa phải.</div><p>Nếu cả 5 triết gia cùng lúc cầm chiếc đũa bên trái (wait(chopstick[i])), thì tất cả cùng chờ đũa bên phải mãi mãi → Xảy ra BẾ TẮC (Deadlock)!</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Bốn giải pháp chống bế tắc cho Triết gia ăn cơm" data-narr="Để phá bế tắc cho bài toán triết gia ăn cơm, ta có ba cách nổi tiếng: chỉ cho tối đa bốn người ngồi vào bàn cùng lúc, yêu cầu chỉ cầm đũa khi cả hai chiếc đều rảnh, hoặc dùng quy tắc bất đối xứng để người chẵn người lẻ cầm đũa ngược thứ tự nhau.">
+<span class="kicker">Giải pháp kinh điển</span>
+<h2>Bốn giải pháp giải quyết bế tắc cho Năm triết gia</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Giới hạn tối đa 4 triết gia cùng ngồi bàn</b><span class="sub">Dùng thêm Semaphore room = 4; luôn có ít nhất 1 người đủ 2 đũa để ăn và trả đũa.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Chỉ cầm đũa khi cả hai chiếc đều rảnh</b><span class="sub">Kiểm tra và nhấc đồng thời cả 2 đũa trong một đoạn nguy hiểm (hoặc dùng Monitor).</span></span></li><li><span class="idx">3</span><span class="txt"><b>Giải pháp bất đối xứng (Phá vòng chờ)</b><span class="sub">Triết gia đánh số lẻ nhấc đũa trái trước rồi phải; triết gia số chẵn nhấc đũa phải trước rồi trái.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Lưu ý về Đói (Starvation)</b><span class="sub">Giải pháp không bế tắc vẫn cần đảm bảo công bằng để không có triết gia nào bị hai hàng xóm ăn luân phiên làm nhịn đói mãi.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Khái niệm Bế tắc (Deadlock)" data-narr="Bế tắc xảy ra khi một nhóm tiến trình rơi vào trạng thái chờ nhau vô tận: mỗi tiến trình đều giữ tài nguyên mà tiến trình khác cần và chờ tài nguyên đang bị tiến trình khác trong nhóm giữ. Ví dụ P i giữ ổ đĩa đòi máy in, còn P j giữ máy in lại đòi ổ đĩa.">
+<span class="kicker">Mục 2.5 Bài giảng</span>
+<h2>Bế tắc (Deadlock) là gì?</h2>
+<div class="callout-box"><div class="main-point">Một tập hợp các tiến trình ở trạng thái bế tắc khi mọi tiến trình trong tập đều đang chờ đợi một sự kiện (thường là giải phóng tài nguyên) mà chỉ một tiến trình khác cũng đang bị chờ trong chính tập đó mới có thể gây ra.</div><p>Quy trình chuẩn dùng tài nguyên: Yêu cầu (Request) → Sử dụng (Use) → Giải phóng (Release). Ví dụ Bài giảng: Pi giữ DVD đòi máy in, Pj giữ máy in đòi DVD → cả hai chờ nhau vĩnh viễn.</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Bốn điều kiện cần của Bế tắc" data-narr="Bế tắc chỉ có thể phát sinh khi bốn điều kiện xảy ra đồng thời: loại trừ lẫn nhau, giữ và chờ đợi, không thể cưỡng chế thu hồi tài nguyên, và tồn tại vòng tròn chờ đợi. Chỉ cần phá vỡ một trong bốn điều kiện này là bế tắc không thể xảy ra." data-anim="pillars">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Bốn điều kiện xảy ra ĐỒNG THỜI mới gây Bế tắc</h2>
+<div class="grid"><div class="card"><span class="card-tag">Điều kiện 1</span><h3>Loại trừ lẫn nhau</h3><p>Ít nhất một tài nguyên ở chế độ không chia sẻ; mỗi thời điểm chỉ 1 tiến trình được dùng.</p></div><div class="card"><span class="card-tag">Điều kiện 2</span><h3>Giữ và chờ đợi (Hold &amp; Wait)</h3><p>Tiến trình đang nắm giữ ít nhất 1 tài nguyên và chờ được cấp thêm tài nguyên khác đang bị giữ.</p></div><div class="card"><span class="card-tag">Điều kiện 3</span><h3>Không phân phối lại (No Preemption)</h3><p>Tài nguyên không thể bị cưỡng chế thu hồi; chỉ được giải phóng tự nguyện sau khi tiến trình dùng xong.</p></div><div class="card"><span class="card-tag">Điều kiện 4</span><h3>Vòng tròn chờ đợi (Circular Wait)</h3><p>Tồn tại chu trình P0 chờ P1, P1 chờ P2, ..., Pn chờ P0.</p></div></div>
+<div class="takeaway"><b>Ghi nhớ:</b> Bế tắc chỉ xảy ra khi CẢ BỐN điều kiện cùng đúng. Phá vỡ chỉ 1 trong 4 điều kiện là đủ ngăn chặn bế tắc.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Đồ thị cấp phát tài nguyên (RAG)" data-narr="Đồ thị cấp phát tài nguyên biểu diễn tiến trình bằng hình tròn, tài nguyên bằng hình chữ nhật, cùng hai loại cạnh yêu cầu và cạnh gán. Nếu đồ thị không có chu trình thì không có bế tắc. Nếu có chu trình và mỗi tài nguyên chỉ có một phiên bản thì chắc chắn xảy ra bế tắc.">
+<span class="kicker">Mục 2.5c Bài giảng</span>
+<h2>Phân tích bế tắc bằng Đồ thị cấp phát tài nguyên (RAG)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Cấu tạo đồ thị</b><span class="sub">Đỉnh hình tròn = Tiến trình (Pi); Đỉnh hình chữ nhật = Loại tài nguyên (Rj), dấu chấm bên trong = số phiên bản.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Hai loại cạnh có hướng</b><span class="sub">Cạnh yêu cầu: Pi → Rj (Pi đang xin Rj). Cạnh gán: Rj → Pi (1 phiên bản Rj đã cấp cho Pi).</span></span></li><li><span class="idx">3</span><span class="txt"><b>Quy tắc 1 — Không có chu trình</b><span class="sub">Chắc chắn hệ thống KHÔNG bị bế tắc.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Quy tắc 2 — Có chu trình</b><span class="sub">Nếu mỗi loại tài nguyên chỉ có 1 phiên bản → Chắc chắn BẾ TẮC (điều kiện cần và đủ). Nếu có nhiều phiên bản → Có thể bế tắc hoặc không (chỉ là điều kiện cần).</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Ba hướng xử lý bế tắc của hệ điều hành" data-narr="Hệ điều hành có ba cách ứng phó với bế tắc: chủ động ngăn chặn hoặc tránh trước, để xảy ra rồi phát hiện và khôi phục, hoặc bỏ qua hoàn toàn như cách Linux và Windows đang làm nhằm tối ưu hiệu năng vì bế tắc hiếm khi xảy ra ở mức hệ thống." data-anim="pillars">
+<span class="kicker">Mục 2.5d Bài giảng</span>
+<h2>Ba phương pháp xử lý bế tắc</h2>
+<div class="grid"><div class="card"><span class="card-tag">Hướng 1 • Chủ động</span><h3>Ngăn chặn hoặc Tránh bế tắc</h3><p>Đảm bảo hệ thống không bao giờ đi vào trạng thái bế tắc bằng giao thức ràng buộc hoặc kiểm tra trạng thái an toàn.</p></div><div class="card"><span class="card-tag">Hướng 2 • Bị động</span><h3>Phát hiện và Khôi phục</h3><p>Cho phép bế tắc xảy ra, định kỳ chạy thuật toán phát hiện rồi khôi phục bằng cách hủy tiến trình hoặc thu hồi tài nguyên.</p></div><div class="card"><span class="card-tag">Hướng 3 • Thực dụng</span><h3>Bỏ qua vấn đề (Thuật toán Đà điểu)</h3><p>Coi như bế tắc không xảy ra — cách mà hầu hết Linux và Windows áp dụng để tiết kiệm chi phí, giao trách nhiệm cho lập trình viên.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Ngăn chặn bế tắc bằng cách phá 4 điều kiện" data-narr="Ngăn chặn bế tắc nhằm loại bỏ ít nhất một trong bốn điều kiện cần. Thực tế khó phá loại trừ lẫn nhau và tốn kém khi phá giữ và chờ. Cách khả thi nhất là phá vòng tròn chờ bằng cách đánh số mọi tài nguyên và bắt buộc tiến trình xin theo thứ tự tăng dần.">
+<span class="kicker">Mục 2.5e Bài giảng</span>
+<h2>Ngăn chặn bế tắc: Phá vỡ từng điều kiện cần</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Phá Loại trừ lẫn nhau</b><span class="sub">Chỉ làm được với tài nguyên chia sẻ được (như tệp chỉ đọc); không thể phá với máy in hay khóa mutex.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Phá Giữ và chờ</b><span class="sub">Bắt tiến trình xin tất cả tài nguyên một lần trước khi chạy, hoặc phải trả hết tài nguyên cũ mới được xin mới → gây lãng phí tài nguyên và dễ đói.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Phá Không phân phối lại</b><span class="sub">Nếu tiến trình đang giữ tài nguyên mà xin thêm không có, nó phải giải phóng toàn bộ tài nguyên đang giữ.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Phá Vòng tròn chờ đợi (Khả thi nhất)</b><span class="sub">Đánh số thứ tự tăng dần F(R) cho mọi loại tài nguyên (ví dụ Băng từ=1, Đĩa=5, Máy in=12) và bắt buộc mọi tiến trình chỉ xin theo thứ tự tăng dần.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Tránh bế tắc và khái niệm Trạng thái an toàn" data-narr="Để tránh bế tắc, hệ điều hành yêu cầu tiến trình khai báo nhu cầu tối đa và luôn giữ hệ thống ở trạng thái an toàn, nghĩa là tìm được một thứ tự chạy cho mọi tiến trình đều hoàn thành. Trạng thái an toàn chắc chắn không bế tắc, còn trạng thái không an toàn có nguy cơ dẫn tới bế tắc.">
+<span class="kicker">Mục 2.5f Bài giảng</span>
+<h2>Trạng thái an toàn (Safe State) và Không an toàn</h2>
+<div class="callout-box"><div class="main-point">Hệ thống ở trạng thái an toàn nếu tồn tại một chuỗi an toàn &lt;P1, P2, ..., Pn&gt; sao cho mọi tiến trình Pi đều có thể nhận đủ tài nguyên tối đa từ lượng rảnh hiện tại cộng với tài nguyên các tiến trình đứng trước giải phóng.</div><p>Quan hệ bao hàm quan trọng: Trạng thái An toàn ⇒ Chắc chắn KHÔNG bế tắc. Trạng thái Bế tắc ⊂ Trạng thái Không an toàn (nhưng không an toàn chưa chắc đã bế tắc ngay, chỉ là có nguy cơ).</p></div>
+<div class="takeaway"><b>Mẹo ôn thi:</b> Ví dụ Bài giảng (12 băng từ): P0(giữ 5/10), P1(2/4), P2(2/9), rảnh 3 → Chuỗi an toàn &lt;P1, P0, P2&gt;. Nếu cấp thêm 1 cho P2 (còn rảnh 2) → rơi ngay vào trạng thái không an toàn!</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Thuật toán Banker: Bốn cấu trúc dữ liệu" data-narr="Với hệ thống có nhiều phiên bản tài nguyên, ta dùng thuật toán Banker. Thuật toán duy trì bốn cấu trúc dữ liệu: vectơ Available lưu tài nguyên còn rảnh, ma trận Max lưu nhu cầu tối đa, Allocation lưu phần đang giữ, và Need bằng Max trừ Allocation là phần còn cần thêm." data-anim="pillars">
+<span class="kicker">Tránh bế tắc đa phiên bản</span>
+<h2>Thuật toán Nhà băng (Banker&#x27;s Algorithm) — 4 ma trận/vectơ</h2>
+<div class="grid"><div class="card"><span class="card-tag">Vectơ 1 × m</span><h3>Available</h3><p>Số lượng tài nguyên hiện đang rảnh của từng loại Rj.</p></div><div class="card"><span class="card-tag">Ma trận n × m</span><h3>Max</h3><p>Nhu cầu tối đa của tiến trình Pi đối với từng loại tài nguyên Rj.</p></div><div class="card"><span class="card-tag">Ma trận n × m</span><h3>Allocation</h3><p>Số tài nguyên từng loại hiện đang được cấp phát cho tiến trình Pi.</p></div><div class="card"><span class="card-tag">Ma trận n × m</span><h3>Need = Max − Allocation</h3><p>Số tài nguyên tối đa mà tiến trình Pi còn cần thêm để hoàn thành.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Quy trình chạy thuật toán Banker" data-narr="Khi một tiến trình gửi yêu cầu mới, thuật toán Banker kiểm tra xem yêu cầu có hợp lệ và đủ tài nguyên rảnh hay không, sau đó giả định cấp thử rồi chạy thuật toán kiểm tra an toàn. Nếu tìm được chuỗi hoàn thành cho tất cả tiến trình thì cấp thật, nếu không thì hoàn tác và bắt tiến trình chờ." data-anim="flow">
+<span class="kicker">Bài tập Banker</span>
+<h2>Quy trình thuật toán Banker (Safety &amp; Resource-Request)</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>1. Kiểm tra Request</h3><p>Kiểm tra Request_i ≤ Need_i (không vượt khai báo) và Request_i ≤ Available (đủ hàng rảnh).</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>2. Cấp phát giả định</h3><p>Tạm trừ Available, cộng Allocation_i và trừ Need_i để thử trạng thái mới.</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>3. Chạy thuật toán Safety</h3><p>Khởi tạo Work = Available, Finish[i] = false. Lặp tìm Pi có Finish[i]=false và Need_i ≤ Work.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>4. Cập nhật &amp; Kết luận</h3><p>Gán Work = Work + Allocation_i, Finish[i] = true. Nếu mọi Finish đều true → An toàn (chấp nhận cấp); ngược lại → Hoàn tác và bắt Pi đợi.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Phát hiện và Khôi phục từ bế tắc" data-narr="Nếu không ngăn hay tránh từ đầu, hệ điều hành chạy thuật toán phát hiện bế tắc bằng đồ thị chờ hoặc ma trận yêu cầu. Khi phát hiện có bế tắc, hệ thống khôi phục bằng cách hủy bớt tiến trình bị kẹt hoặc thu hồi tài nguyên và quay lui tiến trình nạn nhân.">
+<span class="kicker">Mục 2.5g Bài giảng</span>
+<h2>Phát hiện bế tắc và Khôi phục hệ thống</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Phát hiện (Detection)</span><h3>Tìm chu trình hoặc tiến trình bị kẹt</h3><ul><li>Mỗi loại 1 phiên bản: rút gọn RAG thành Đồ thị chờ (Wait-for Graph) và tìm chu trình trong O(n²).</li><li>Nhiều phiên bản: dùng thuật toán tương tự Banker trên ma trận Allocation và Request (độ phức tạp O(m·n²)).</li><li>Tiến trình nào còn Finish[i] = false cuối cùng chính là các tiến trình bị bế tắc.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Khôi phục (Recovery)</span><h3>Phá vòng bế tắc để tiếp tục</h3><ul><li>Hủy tiến trình: hủy tất cả tiến trình bế tắc, hoặc hủy lần lượt từng tiến trình cho đến khi hết chu trình.</li><li>Thu hồi tài nguyên: chọn nạn nhân chi phí thấp nhất, quay lui (rollback) về điểm kiểm tra an toàn và cấp lại.</li><li>Cần tránh chọn mãi một nạn nhân gây ra nạn đói.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Phân biệt Bế tắc (Deadlock) và Đói (Starvation)" data-narr="Cần phân biệt thật rõ bế tắc và đói. Bế tắc là khi cả một nhóm tiến trình khóa chết vòng tròn lẫn nhau, không ai chạy tiếp được. Còn đói là tình trạng một tiến trình bị bỏ chờ vô thời hạn trong khi các tiến trình khác vẫn chạy bình thường, thường khắc phục bằng kỹ thuật lão hóa.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Phân biệt Bế tắc (Deadlock) và Đói (Starvation)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Deadlock (Bế tắc)</span><h3>Khóa chết lẫn nhau</h3><ul><li>Một nhóm tiến trình chờ vòng tròn tài nguyên của nhau; KHÔNG tiến trình nào trong nhóm tiến triển được.</li><li>Không bao giờ tự thoát nếu không có can thiệp từ bên ngoài (hủy/thu hồi).</li><li>Nguyên nhân: thỏa mãn đồng thời 4 điều kiện Coffman.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Starvation (Đói / Bỏ đói)</span><h3>Bị trì hoãn vô thời hạn</h3><ul><li>Một tiến trình bị chờ rất lâu hoặc vô hạn trong khi các tiến trình khác vẫn liên tục được cấp tài nguyên và chạy bình thường.</li><li>Về lý thuyết vẫn có thể được phục vụ nếu luồng tiến trình ưu tiên cao dừng lại.</li><li>Nguyên nhân: chính sách điều độ/cấp phát thiếu công bằng (SJF, Priority). Khắc phục bằng Lão hóa (Aging).</li></ul></div></div>
+<div class="takeaway"><b>So sánh nhanh:</b> Câu hỏi tự luận cực hay gặp: Bế tắc là cả nhóm đứng hình vĩnh viễn do giữ-chờ vòng tròn; Đói là 1 tiến trình bị bỏ rơi do bất công bằng.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Mở rộng: Phân biệt thêm Livelock" data-narr="Bên cạnh bế tắc và đói, đôi khi ta còn gặp Livelock: các tiến trình không bị chặn ngủ mà vẫn liên tục hoạt động và nhường nhau nhưng không bên nào tiến triển được. Khắc phục bằng cách thêm thời gian chờ ngẫu nhiên trước khi thử lại.">
+<span class="kicker">Mở rộng ôn thi</span>
+<h2>Livelock — Liên tục thay đổi trạng thái nhưng không tiến triển</h2>
+<div class="callout-box"><div class="main-point">Khác với Deadlock (các tiến trình bị chặn đứng hoàn toàn), trong Livelock các tiến trình vẫn liên tục chạy và nhường nhau (giống hai người đi ngược chiều cứ bước né sang cùng một bên) nhưng không bên nào hoàn thành công việc.</div><div class="note-foot">Cách tránh Livelock: thêm khoảng chờ ngẫu nhiên (random backoff) trước khi thử lại.</div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Mẹo giải bài tập Điều độ CPU" data-narr="Khi làm bài tập điều độ CPU, hãy luôn làm theo bốn bước: đọc kỹ thời điểm đến, vẽ biểu đồ Gantt theo từng mốc sự kiện, tính thời gian quay vòng bằng thời điểm xong trừ thời điểm đến, rồi lấy thời gian quay vòng trừ thời lượng chạy để ra thời gian chờ chính xác.">
+<span class="kicker">Kỹ năng làm bài thi</span>
+<h2>Bốn bước chuẩn giải bài tập Điều độ CPU không bao giờ sai</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Bước 1: Ghi rõ thời điểm đến &amp; độ dài CPU</b><span class="sub">Kiểm tra xem các tiến trình đến cùng lúc t = 0 hay đến ở các thời điểm khác nhau.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Bước 2: Vẽ biểu đồ Gantt từng mốc sự kiện</b><span class="sub">Đánh dấu rõ mốc bắt đầu, mốc bị ngắt (với SRTF, RR, Priority có phân phối lại) và mốc hoàn thành.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Bước 3: Tính Turnaround &amp; Waiting cho từng tiến trình</b><span class="sub">Turnaround = T_hoàn_thành − T_đến;  Waiting = Turnaround − T_burst.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Bước 4: Kiểm tra tổng độ dài Gantt</b><span class="sub">Tổng độ dài các đoạn trên Gantt (nếu không có CPU rảnh) phải bằng đúng tổng các CPU burst.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Mẹo phân tích bài tập Đồng bộ hóa &amp; Semaphore" data-narr="Với bài tập đồng bộ hóa dùng Semaphore, hãy kiểm tra ba điểm: luôn gọi wait điều kiện trước wait mutex, đảm bảo mọi lệnh wait đều có cặp signal tương ứng, và kiểm tra đúng giá trị khởi tạo ban đầu của từng Semaphore.">
+<span class="kicker">Kỹ năng làm bài thi</span>
+<h2>Ba mẹo tránh bẫy khi viết và phân tích Semaphore</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Kiểm tra thứ tự wait()</b><span class="sub">Luôn gọi wait trên semaphore điều kiện (empty, full) TRƯỚC khi gọi wait(mutex) để không giữ khóa khi đi ngủ.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Mỗi wait() phải tương ứng một signal()</b><span class="sub">Quên signal(mutex) hoặc gọi nhầm hai lần wait(mutex) liên tiếp sẽ gây bế tắc ngay lập tức.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Kiểm tra giá trị khởi tạo</b><span class="sub">Khóa loại trừ luôn khởi tạo bằng 1; đếm tài nguyên khởi tạo bằng số lượng ban đầu (ví dụ empty = N, full = 0).</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Mẹo giải nhanh bài tập thuật toán Banker" data-narr="Khi gặp bài tập Banker, bước đầu tiên luôn là tính ma trận Need bằng Max trừ Allocation. Sau đó đặt Work bằng Available, lần lượt chọn tiến trình có Need nhỏ hơn hoặc bằng Work rồi cộng trả Allocation của nó vào Work cho tới khi tất cả tiến trình đều hoàn thành.">
+<span class="kicker">Kỹ năng làm bài thi</span>
+<h2>Bốn bước giải nhanh bài tập Banker trên giấy thi</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Bước 1: Lập cột Need = Max − Allocation</b><span class="sub">Tính chính xác từng phần tử cho mọi tiến trình trước khi xét chuỗi.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Bước 2: Khởi tạo Work = Available</b><span class="sub">Duyệt tìm tiến trình chưa xong có Need_i ≤ Work theo từng thành phần.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Bước 3: Cộng trả Allocation_i vào Work</b><span class="sub">Ghi rõ tiến trình vừa chọn vào chuỗi an toàn và cập nhật Work mới ngay lập tức.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Bước 4: Với câu hỏi cấp phát Request</b><span class="sub">Kiểm tra Request ≤ Need và Request ≤ Available, cập nhật thử bảng rồi chạy lại Bước 2–3.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Ôn nhanh Phần 1 &amp; 2: Tiến trình và Dòng" data-narr="Điểm lại nửa đầu Chương hai: tiến trình là thực thể đang chạy quản lý qua PCB và năm trạng thái; chuyển ngữ cảnh là chi phí thuần túy; còn các dòng trong cùng tiến trình dùng chung mã và dữ liệu nhưng giữ riêng bộ đếm lệnh, thanh ghi và ngăn xếp.">
+<span class="kicker">Hệ thống hóa Chương 2</span>
+<h2>Điểm chốt Phần 1 &amp; 2 cần nhớ ngay</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Tiến trình</b><span class="sub">Thực thể tích cực gồm Text, Data, Heap, Stack; quản lý qua PCB; 5 trạng thái New–Ready–Running–Waiting–Terminated.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Chuyển ngữ cảnh</b><span class="sub">Lưu PCB cũ, nạp PCB mới — là chi phí thuần túy (overhead).</span></span></li><li><span class="idx">3</span><span class="txt"><b>Dòng (Thread)</b><span class="sub">Dùng chung Code, Data, Heap, File; dùng riêng ID, PC, Thanh ghi, Stack; 3 mô hình Nhiều–Một, Một–Một, Nhiều–Nhiều.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Ôn nhanh Phần 3 &amp; 4: Điều độ và Đoạn nguy hiểm" data-narr="Ở phần giữa Chương hai, hãy thuộc lòng năm tiêu chí đánh giá và năm thuật toán điều độ, cùng ba yêu cầu bắt buộc của đoạn nguy hiểm và ưu nhược điểm của Peterson, cấm ngắt và lệnh nguyên tử Test and Set.">
+<span class="kicker">Hệ thống hóa Chương 2</span>
+<h2>Điểm chốt Phần 3 &amp; 4 cần nhớ ngay</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Điều độ CPU</b><span class="sub">5 tiêu chí (CPU, Throughput, Turnaround, Waiting, Response); 5 thuật toán (FCFS, SJF, SRTF, Priority, RR).</span></span></li><li><span class="idx">2</span><span class="txt"><b>Đoạn nguy hiểm</b><span class="sub">3 yêu cầu bắt buộc: Loại trừ lẫn nhau, Tiến triển, Chờ đợi có giới hạn.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Lời giải cơ bản</b><span class="sub">Peterson (phần mềm, 2 tiến trình), Cấm ngắt (chỉ 1 CPU, nhân), Test_and_Set (nguyên tử, đa lõi, còn chờ bận).</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Semaphore, Monitor, bài toán kinh điển, Bế tắc &amp; Đói" data-title="Ôn nhanh Phần 5: Semaphore, Monitor và Bế tắc" data-narr="Cuối cùng, ở phần năm, ghi nhớ cơ chế ngủ chờ của Semaphore và Monitor, lời giải hai bài toán kinh điển, bốn điều kiện bế tắc cùng thuật toán Banker và sự khác biệt bản chất giữa bế tắc với tình trạng đói.">
+<span class="kicker">Hệ thống hóa Chương 2</span>
+<h2>Điểm chốt Phần 5 cần nhớ ngay</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Semaphore &amp; Monitor</b><span class="sub">Loại bỏ chờ bận bằng ngủ/đánh thức; Monitor đóng gói an toàn hơn Semaphore.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Hai bài toán kinh điển</b><span class="sub">Producer–Consumer (mutex, empty, full) và Dining Philosophers (phá vòng chờ bằng 4 chỗ hoặc bất đối xứng).</span></span></li><li><span class="idx">3</span><span class="txt"><b>Bế tắc vs Đói</b><span class="sub">4 điều kiện Coffman; xử lý bằng Ngăn chặn, Tránh (Banker), Phát hiện–Khôi phục hoặc Bỏ qua; phân biệt rõ Deadlock và Starvation.</span></span></li></ul>
+</section>
+<section class="slide slide-hero" data-dur="6500" data-sec="Hoàn thành Chương 2" data-title="Hoàn thành Chương 2" data-narr="Chúc mừng bạn đã hoàn thành sáu mươi sáu slide của Chương hai, Quản lý tiến trình và đồng bộ hóa. Hãy mở mục lục nếu muốn xem lại các ví dụ tính toán, hoặc tiếp tục sang Chương ba về Quản lý bộ nhớ.">
+<span class="hero-badge">HOÀN THÀNH CHƯƠNG 2</span>
+<h1>Bạn đã hoàn thành Chương 2: Quản lý Tiến trình &amp; Đồng bộ hóa!</h1>
+<div class="divider"></div>
+<p class="lead">Mở Mục lục (☰) để ôn lại biểu đồ Gantt, Peterson hay Banker bất kỳ lúc nào, hoặc chuyển sang Chương 3: Quản lý bộ nhớ kèm dạng bài tập luyện thi.</p>
+<div class="hero-meta"><span class="pill">66 slide đầy đủ</span><span class="pill">Đủ 7 mục Đề cương Chương 2</span><span class="pill">Tiếp theo: Chương 3</span></div>
+</section>
+</div>
+<div id="ctrl">
+  <button id="prev" aria-label="Slide trước" title="Slide trước (←)">◀</button>
+  <button id="play" aria-label="Phát hoặc dừng" title="Phát / Tạm dừng (Space)">❚❚</button>
+  <button id="next" aria-label="Slide sau" title="Slide sau (→)">▶</button>
+  <div id="prog-wrap" title="Bấm để chuyển nhanh theo tiến độ">
+    <div id="prog-total"><div id="fill-total"></div></div>
+    <div id="prog"><div id="fill"></div></div>
+  </div>
+  <div id="num"></div>
+  <button id="mute" aria-label="Bật hoặc tắt giọng đọc" title="Bật / Tắt giọng đọc">🔊</button>
+  <button id="toc-btn" aria-label="Danh sách slide" title="Mục lục slide">☰</button>
+</div>
+<div id="drawer" aria-hidden="true">
+  <div id="drawer-head">
+    <span>Mục lục slide (66 slide)</span>
+    <button id="drawer-close" aria-label="Đóng mục lục">✕</button>
+  </div>
+  <div id="drawer-list"></div>
+</div>
+<div id="start">
+  <span class="hero-badge">Chương 2 • HỆ ĐIỀU HÀNH • 66 SLIDE</span>
+  <h1>Chương 2: Quản lý Tiến trình và Đồng bộ hóa</h1>
+  <p>Tổng hợp đầy đủ theo Đề cương ôn tập và Bài giảng Hệ điều hành 2022 — Tiến trình, luồng, điều độ CPU, đồng bộ hóa, Semaphore, Monitor và xử lý bế tắc.</p>
+  <button id="go">Bắt đầu xem</button>
+  <p class="cap">Video có giọng đọc tiếng Việt dùng giọng có sẵn trên trình duyệt hoặc thiết bị của bạn. Bật loa trước khi xem.</p>
+</div>
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var LANG='vi-VN';
+var PHON={"os": "ô ét", "cpu": "xê pê u", "ram": "ram", "rom": "rom", "bios": "bai ót", "uefi": "u e ép i", "mbr": "em bi a", "bootloader": "bút lốt đơ", "bootstrap": "bút tráp", "post": "pốt", "i/o": "ai ô", "io": "ai ô", "dma": "đê em ây", "api": "ây pi ai", "posix": "pô xích", "win32": "win ba hai", "cli": "xê lờ i", "gui": "gờ u i", "shell": "seo", "bash": "bát", "kernel": "cơ nồ", "microkernel": "mai cờ rô cơ nồ", "monolithic": "mô nô li thíc", "exokernel": "ếch xô cơ nồ", "syscall": "xít côn", "system call": "xít tầm côn", "system calls": "xít tầm côn", "trap": "tráp", "interrupt": "in tơ rắp", "hal": "hát a lờ", "dll": "đê lờ lờ", "unix": "u ních", "linux": "li nức", "minix": "mi ních", "windows": "win đâu", "ms-dos": "em ét đót", "dos": "đót", "mac os x": "mác ô ét mười", "macos": "mác ô ét", "android": "an đờ roi", "ios": "ai ô ét", "symbian": "xim bi ân", "ibm": "ai bi em", "intel": "in theo", "eniac": "e ni ắc", "wimp": "wim", "pc": "pê xê", "pcb": "pê xê bê", "pid": "pê ai đi", "tcb": "tê xê bê", "new": "niu", "ready": "rét đi", "running": "răn ning", "waiting": "uây ting", "blocked": "bờ lốc", "terminated": "tơ mi nây tựt", "context switch": "con tếch xờ uých", "dispatcher": "đít pát chơ", "heap": "híp", "stack": "xờ tắc", "text": "tếch", "data": "đây ta", "fork": "phóc", "exec": "ếch xéc", "wait": "uây", "exit": "ếch xít", "thread": "thờ rét", "threads": "thờ rét", "multithreading": "man ti thờ rét đinh", "pthreads": "pê thờ rét", "rpc": "a pê xê", "smp": "ét em pê", "amdahl": "am đan", "fcfs": "ép xê ép ét", "fifo": "phai phô", "sjf": "ét giây ép", "srtf": "ét a tê ép", "round robin": "rao rô bin", "rr": "a a", "gantt": "gan", "quantum": "quan tâm", "preemptive": "pờ ri em típ", "non-preemptive": "non pờ ri em típ", "multilevel queue": "man ti le vồ kiu", "multilevel feedback queue": "man ti le vồ phít bách kiu", "aging": "ây dinh", "ipc": "ai pê xê", "shared memory": "se me mô ri", "message passing": "mét xít pát xinh", "race condition": "rây con đi sần", "critical section": "cờ ri ti cồ xéc sần", "mutual exclusion": "miu tru ồ ích cờ lu dần", "progress": "pờ rô gờ rét", "bounded waiting": "bao đựt uây ting", "peterson": "pi tơ xơn", "test_and_set": "tét en xét", "test and set": "tét en xét", "compare_and_swap": "com pe en xờ oáp", "atomic": "a tô mích", "busy waiting": "bi di uây ting", "spinlock": "xờ pin lốc", "mutex": "miu tếch", "semaphore": "xê ma pho", "semaphores": "xê ma pho", "signal": "xích nồ", "monitor": "mo ni tơ", "producer": "pờ rô điêu xơ", "consumer": "con xiu mơ", "buffer": "bắp phơ", "deadlock": "đét lốc", "starvation": "xờ ta vây sần", "banker": "banh cơ", "safe state": "xếp xờ tết", "rag": "a ây gi", "mmu": "em em u", "base": "bây", "limit": "li mít", "relocation": "ri lô cây sần", "buddy": "bắt đi", "first fit": "phớt phít", "best fit": "bét phít", "worst fit": "uốt phít", "next fit": "nếch phít", "compaction": "com pắc sần", "paging": "pây dinh", "segmentation": "xéc men tây sần", "page": "pây", "frame": "phờ rêm", "offset": "óp xét", "page table": "pây tây bồ", "ptbr": "pê tê bê a", "tlb": "tê lờ bê", "hit ratio": "hít rây si ô", "hit": "hít", "miss": "mít", "eat": "i ây ti", "dynamic loading": "đai na mích lốt đinh", "dynamic linking": "đai na mích linh kinh", "shared library": "se lai bờ ra ri", "virtual memory": "vơ tru ồ me mô ri", "demand paging": "đi man pây dinh", "page fault": "pây phôn", "valid": "va lít", "invalid": "in va lít", "dirty bit": "đơ ti bít", "modify bit": "mo đi phai bít", "prepaging": "pờ ri pây dinh", "opt": "ô pê tê", "optimal": "óp ti mồ", "lru": "lờ a u", "clock": "cờ lốc", "second chance": "xê cần chan", "belady": "bê la đi", "thrashing": "thờ rát sinh", "working set": "uốc kinh xét", "swap": "xờ oáp", "bit": "bít", "byte": "bai", "kb": "ki lô bai", "mb": "mê ga bai", "gb": "gi ga bai", "file": "phai", "fcb": "ép xê bê", "fat": "phát", "fat16": "phát mười sáu", "fat32": "phát ba hai", "ntfs": "en tê ép ét", "ext4": "ếch xờ tê bốn", "inode": "ai nốt", "i-node": "ai nốt", "bitmap": "bít máp", "bit vector": "bít véc tơ", "free list": "phờ ri lít", "acl": "ây xê lờ", "chmod": "xê hát mốt", "fsck": "ép ét xê ca", "chkdsk": "chếch đít", "journaling": "giơ nơ linh", "raid": "rết", "mount": "mao", "symlink": "xim linh", "hard link": "hát linh", "soft link": "xóp linh", "eof": "i ô ép", "open": "ô pần", "read": "rít", "write": "rai", "close": "cờ lâu", "seek": "xích", "lseek": "eo xích", "metadata": "mê ta đây ta", "cluster": "cờ lát tơ", "sector": "xéc tơ", "block": "bờ lốc", "dijkstra": "đai xờ tra"};
+var ANIMS={
+  timeline:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.t-item');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},450+i*1300)});
+  },
+  flow:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.f-step');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},450+i*1250)});
+  },
+  pillars:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.card');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},400+i*1150)});
+  },
+  bars:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.bar-seg');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},350+i*900)});
+  }
+};
+
+var cur=0,playing=false,started=false,speechDone=true,muted=false,tok=0,t0=0,elapsed=0,timers=[],audio=null;
+var synth=window.speechSynthesis,voice=null,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pickVoice(){
+  if(!synth)return;
+  var v=synth.getVoices();
+  voice=null;
+  for(var i=0;i<v.length;i++){
+    if(v[i].lang&&v[i].lang.toLowerCase().indexOf(LANG.slice(0,2).toLowerCase())===0){voice=v[i];break}
+  }
+}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function dur(i){return +slides[i].dataset.dur||6500}
+var keys=Object.keys(PHON).sort(function(a,b){return b.length-a.length}),re=null;
+if(keys.length)re=new RegExp('(?<![\\p{L}\\p{N}])('+keys.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')(?![\\p{L}\\p{N}])','giu');
+function phonetic(t){return re?t.replace(re,function(w){return PHON[w.toLowerCase()]||w}):t}
+
+var dList=document.getElementById('drawer-list');
+var dItems=[];
+slides.forEach(function(s,i){
+  var btn=document.createElement('button');
+  btn.className='d-item';
+  var title=s.dataset.title||('Slide '+(i+1));
+  btn.innerHTML='<span class="d-n">'+(i+1)+'</span><span>'+title+'</span>';
+  btn.onclick=function(){closeDrawer();show(i)};
+  dList.appendChild(btn);
+  dItems.push(btn);
+});
+function closeDrawer(){
+  var d=document.getElementById('drawer');
+  d.classList.remove('open');
+  d.setAttribute('aria-hidden','true');
+}
+
+function speak(){
+  speechDone=true;tok++;
+  if(audio){audio.pause();audio=null}
+  if(synth)synth.cancel();
+  if(!started||muted)return;
+  var s=slides[cur],mine=tok;
+  function fin(){if(tok===mine)speechDone=true}
+  if(s.dataset.audio){
+    audio=new Audio(s.dataset.audio);speechDone=false;audio.onended=fin;audio.onerror=fin;
+    if(playing)audio.play().catch(fin);
+    return;
+  }
+  if(!synth||!s.dataset.narr)return;
+  var u=new SpeechSynthesisUtterance(phonetic(s.dataset.narr));
+  u.lang=LANG;if(voice)u.voice=voice;u.rate=.98;
+  speechDone=false;u.onend=u.onerror=fin;
+  synth.speak(u);
+  if(!playing)synth.pause();
+}
+function show(n){
+  cur=(n+slides.length)%slides.length;
+  slides.forEach(function(s,i){s.classList.toggle('on',i===cur)});
+  dItems.forEach(function(b,i){b.classList.toggle('active',i===cur)});
+  timers.forEach(clearTimeout);timers=[];
+  elapsed=0;t0=performance.now();
+  document.getElementById('num').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('fill-total').style.width=((cur+1)/slides.length*100)+'%';
+  var sec=slides[cur].dataset.sec;
+  if(sec)document.getElementById('crumb').textContent=sec;
+  var a=slides[cur].dataset.anim;if(a&&ANIMS[a])ANIMS[a](later,reduce);
+  speak();
+}
+function setPlay(){document.getElementById('play').textContent=playing?'❚❚':'▶'}
+function tick(now){
+  if(playing){
+    elapsed+=now-t0;
+    if(elapsed>=dur(cur)&&speechDone){
+      if(cur<slides.length-1)show(cur+1);
+      else{playing=false;setPlay()}
+    }
+  }
+  t0=now;
+  document.getElementById('fill').style.width=Math.min(100,elapsed/dur(cur)*100)+'%';
+  requestAnimationFrame(tick);
+}
+document.getElementById('play').onclick=function(){
+  if(!started)return;
+  if(!playing&&cur===slides.length-1&&elapsed>=dur(cur)&&speechDone){playing=true;setPlay();show(0);return}
+  playing=!playing;setPlay();
+  if(audio){if(playing)audio.play();else audio.pause()}
+  else if(synth&&!muted){if(playing)synth.resume();else synth.pause()}
+};
+document.getElementById('mute').onclick=function(){
+  muted=!muted;this.textContent=muted?'🔇':'🔊';
+  if(muted){if(synth)synth.cancel();if(audio)audio.pause();speechDone=true;tok++}else speak();
+};
+document.getElementById('prev').onclick=function(){show(cur-1)};
+document.getElementById('next').onclick=function(){show(cur+1)};
+document.getElementById('go').onclick=function(){
+  started=true;playing=true;setPlay();
+  document.getElementById('start').style.display='none';show(0);
+};
+document.getElementById('toc-btn').onclick=function(){
+  var d=document.getElementById('drawer');
+  var open=!d.classList.contains('open');
+  d.classList.toggle('open',open);
+  d.setAttribute('aria-hidden',open?'false':'true');
+  if(open&&dItems[cur])dItems[cur].scrollIntoView({block:'center'});
+};
+document.getElementById('drawer-close').onclick=closeDrawer;
+document.getElementById('prog-wrap').onclick=function(e){
+  var r=this.getBoundingClientRect();
+  var idx=Math.floor((e.clientX-r.left)/r.width*slides.length);
+  idx=Math.max(0,Math.min(slides.length-1,idx));
+  show(idx);
+};
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeDrawer();
+  else if(e.key==='ArrowRight')show(cur+1);
+  else if(e.key==='ArrowLeft')show(cur-1);
+  else if(e.key===' '&&started){e.preventDefault();document.getElementById('play').click()}
+});
+show(0);setPlay();t0=performance.now();requestAnimationFrame(tick);
+document.getElementById('go').focus();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chương 4: Hệ thống File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F7FA;
+  --panel:#FFFFFF;
+  --panel-alt:#E9EFF6;
+  --ink:#0F172A;
+  --muted:#475569;
+  --accent:#0369A1;
+  --accent-soft:rgba(3,105,161,.11);
+  --teal:#0D9488;
+  --teal-soft:rgba(13,148,136,.12);
+  --amber:#D97706;
+  --amber-soft:rgba(217,119,6,.13);
+  --rose:#BE123C;
+  --rose-soft:rgba(190,18,60,.11);
+  --line:#CBD5E1;
+  --code-bg:#0F172A;
+  --code-ink:#E2E8F0;
+  --shadow:0 8px 28px rgba(15,23,42,.06);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1120;
+    --panel:#111827;
+    --panel-alt:#1E293B;
+    --ink:#F1F5F9;
+    --muted:#94A3B8;
+    --accent:#38BDF8;
+    --accent-soft:rgba(56,189,248,.16);
+    --teal:#2DD4BF;
+    --teal-soft:rgba(45,212,191,.16);
+    --amber:#FBBF24;
+    --amber-soft:rgba(251,191,36,.16);
+    --rose:#FB7185;
+    --rose-soft:rgba(251,113,133,.16);
+    --line:#334155;
+    --code-bg:#020617;
+    --code-ink:#E2E8F0;
+    --shadow:0 10px 32px rgba(0,0,0,.40);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1120;
+  --panel:#111827;
+  --panel-alt:#1E293B;
+  --ink:#F1F5F9;
+  --muted:#94A3B8;
+  --accent:#38BDF8;
+  --accent-soft:rgba(56,189,248,.16);
+  --teal:#2DD4BF;
+  --teal-soft:rgba(45,212,191,.16);
+  --amber:#FBBF24;
+  --amber-soft:rgba(251,191,36,.16);
+  --rose:#FB7185;
+  --rose-soft:rgba(251,113,133,.16);
+  --line:#334155;
+  --code-bg:#020617;
+  --code-ink:#E2E8F0;
+  --shadow:0 10px 32px rgba(0,0,0,.40);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 5vw;
+  border-bottom:1px solid var(--line);
+  background:var(--panel);
+  font-size:13px;
+  color:var(--muted);
+  flex-shrink:0;
+}
+#topbar .ch-tag{
+  font-family:"Space Grotesk","Be Vietnam Pro",sans-serif;
+  font-weight:700;
+  color:var(--accent);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+#topbar .sec-crumb{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-weight:500;
+}
+#stage{
+  flex:1;
+  position:relative;
+  min-height:0;
+  overflow:hidden;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  padding:3.6vh 6vw;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  gap:2vh;
+  max-width:1160px;
+  margin:0 auto;
+  width:100%;
+  overflow-y:auto;
+}
+.slide.on{
+  display:flex;
+  animation:fadeSlide .36s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:clamp(12px,1.25vw,14px);
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.kicker::before{
+  content:"";
+  width:22px;
+  height:2px;
+  background:var(--teal);
+  display:inline-block;
+}
+h1,h2{
+  font-family:"Space Grotesk","Be Vietnam Pro",sans-serif;
+  margin:0;
+  color:var(--ink);
+}
+h1{
+  font-size:clamp(28px,4.8vw,56px);
+  line-height:1.14;
+  font-weight:700;
+  letter-spacing:-.02em;
+}
+h2{
+  font-size:clamp(22px,3.3vw,38px);
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+h3{
+  font-size:clamp(15px,1.85vw,20px);
+  line-height:1.3;
+  margin:0 0 6px;
+  font-weight:700;
+  color:var(--ink);
+}
+p,li{
+  font-size:clamp(14.5px,1.75vw,19.5px);
+  line-height:1.56;
+  margin:0;
+  color:var(--muted);
+}
+p b,li b,strong{color:var(--ink);font-weight:700}
+.lead{
+  font-size:clamp(16px,2vw,22px);
+  line-height:1.5;
+  color:var(--ink);
+  max-width:46em;
+}
+.divider{
+  width:72px;
+  height:4px;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),var(--teal));
+}
+.slide-hero{align-items:flex-start;gap:2.4vh}
+.hero-badge{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:700;
+  font-size:clamp(12px,1.35vw,14px);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.pill{
+  padding:6px 12px;
+  border-radius:8px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  font-size:clamp(12px,1.35vw,14px);
+  color:var(--muted);
+  font-weight:600;
+}
+.slide-section{align-items:flex-start}
+.sec-num{
+  font-family:"Space Grotesk","Be Vietnam Pro",sans-serif;
+  font-size:clamp(54px,9.5vw,116px);
+  font-weight:700;
+  line-height:.9;
+  color:var(--teal-soft);
+  -webkit-text-stroke:1.5px var(--teal);
+  user-select:none;
+}
+.blist{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:1.3vh;
+}
+.blist.compact{gap:.9vh}
+.blist li{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:10px;
+  padding:1.4vh 1.6vw;
+  box-shadow:var(--shadow);
+}
+.blist.compact li{padding:1vh 1.4vw;font-size:clamp(14px,1.55vw,17.5px)}
+.blist li .idx{
+  flex-shrink:0;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:13px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:2px;
+}
+.blist li .txt{flex:1;color:var(--ink)}
+.blist li .sub{display:block;font-size:.88em;color:var(--muted);margin-top:3px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:1.8vh 1.6vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.card.lit{
+  border-color:var(--accent);
+  transform:translateY(-3px);
+  box-shadow:0 12px 26px rgba(3,105,161,.16);
+}
+.card-tag{
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--teal);
+}
+.card p{font-size:clamp(13.5px,1.5vw,17px);line-height:1.5}
+.compare{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+}
+.cmp-col{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-top:4px solid var(--accent);
+  border-radius:12px;
+  padding:2vh 1.8vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.cmp-col.alt{border-top-color:var(--teal)}
+.cmp-col ul{margin:0;padding-left:1.2em;display:grid;gap:7px}
+.cmp-col li{font-size:clamp(13.5px,1.55vw,17.5px);color:var(--ink)}
+.takeaway{
+  background:var(--amber-soft);
+  border:1px solid var(--amber);
+  border-radius:10px;
+  padding:1.2vh 1.6vw;
+  font-size:clamp(13.5px,1.55vw,17px);
+  color:var(--ink);
+}
+.timeline{display:grid;gap:10px}
+.t-item{
+  display:grid;
+  grid-template-columns:minmax(95px,155px) 1fr;
+  gap:14px;
+  align-items:start;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:1.2vh 1.5vw;
+  transition:border-color .35s ease,background .35s ease,transform .35s ease;
+}
+.t-item.lit{
+  border-color:var(--accent);
+  background:var(--panel-alt);
+  transform:translateX(4px);
+}
+.t-date{
+  font-family:"JetBrains Mono",monospace;
+  font-weight:700;
+  font-size:clamp(13px,1.45vw,16.5px);
+  color:var(--accent);
+}
+.t-desc{font-size:clamp(13.5px,1.55vw,17.5px);color:var(--ink)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+.f-step{
+  flex:1 1 170px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:1.6vh 1.4vw;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  transition:border-color .35s ease,transform .35s ease,box-shadow .35s ease;
+}
+.f-step.lit{
+  border-color:var(--teal);
+  transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(13,148,136,.16);
+}
+.f-num{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;
+  font-weight:700;
+  color:var(--teal);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.f-step p{font-size:clamp(13px,1.45vw,16.5px)}
+.callout-box{
+  background:linear-gradient(135deg,var(--panel) 0%,var(--panel-alt) 100%);
+  border:1.5px solid var(--accent);
+  border-radius:14px;
+  padding:2.4vh 2.4vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.callout-box .main-point{
+  font-size:clamp(17px,2.15vw,24px);
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.42;
+}
+.formula-box,.code-box{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  background:var(--code-bg);
+  color:var(--code-ink);
+  border-radius:10px;
+  padding:1.5vh 1.8vw;
+  font-size:clamp(12.5px,1.4vw,16px);
+  line-height:1.55;
+  overflow-x:auto;
+  margin:0;
+  border:1px solid var(--line);
+}
+.note-foot{
+  font-size:clamp(13px,1.45vw,15.5px);
+  color:var(--muted);
+  border-top:1px dashed var(--line);
+  padding-top:10px;
+}
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow)}
+.os-tbl{width:100%;border-collapse:collapse;font-size:clamp(12.5px,1.4vw,16px)}
+.os-tbl th,.os-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.os-tbl th{background:var(--panel-alt);color:var(--ink);font-weight:700;white-space:nowrap}
+.os-tbl td{color:var(--ink)}
+.os-tbl tr:last-child td{border-bottom:none}
+.bar-strip{
+  display:flex;
+  width:100%;
+  border-radius:12px;
+  overflow:hidden;
+  border:1.5px solid var(--line);
+  min-height:66px;
+  box-shadow:var(--shadow);
+}
+.bar-seg{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:8px 6px;
+  border-right:1px solid rgba(255,255,255,.28);
+  text-align:center;
+  transition:transform .3s ease,filter .3s ease;
+}
+.bar-seg:last-child{border-right:none}
+.bar-seg.lit{filter:brightness(1.12);transform:scaleY(1.04)}
+.bar-lbl{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(12px,1.4vw,16px)}
+.bar-sub{font-size:clamp(11px,1.15vw,13px);opacity:.9}
+.tone-a{background:var(--accent);color:#fff}
+.tone-b{background:var(--teal);color:#fff}
+.tone-c{background:var(--amber);color:#0F172A}
+.tone-d{background:var(--rose);color:#fff}
+.tone-free{background:var(--panel-alt);color:var(--muted);border:1px dashed var(--line)}
+.bar-ticks{
+  display:flex;
+  justify-content:space-between;
+  font-family:"JetBrains Mono",monospace;
+  font-size:clamp(11.5px,1.25vw,14px);
+  color:var(--muted);
+  padding:0 2px;
+}
+#ctrl{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 4vw calc(10px + env(safe-area-inset-bottom,0px));
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  flex-shrink:0;
+}
+#ctrl button{
+  background:none;
+  border:1px solid var(--line);
+  color:var(--ink);
+  border-radius:8px;
+  min-width:40px;
+  height:36px;
+  font-size:15px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 8px;
+  transition:background .15s ease,border-color .15s ease;
+}
+#ctrl button:hover{background:var(--panel-alt);border-color:var(--accent)}
+#ctrl button:focus-visible,#start button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#prog-wrap{flex:1;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+#prog-total{height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+#fill-total{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+#prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--teal)}
+#num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);min-width:62px;text-align:right;font-weight:600}
+#drawer{
+  position:fixed;
+  top:0;right:0;bottom:0;
+  width:min(380px,88vw);
+  background:var(--panel);
+  border-left:1px solid var(--line);
+  box-shadow:-12px 0 36px rgba(0,0,0,.18);
+  transform:translateX(100%);
+  transition:transform .28s cubic-bezier(.22,1,.36,1);
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+}
+#drawer.open{transform:translateX(0)}
+#drawer-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  font-weight:700;font-size:15px;color:var(--ink);
+}
+#drawer-close{
+  background:none;border:1px solid var(--line);color:var(--ink);
+  border-radius:6px;width:32px;height:32px;cursor:pointer;font-size:16px;
+}
+#drawer-list{flex:1;overflow-y:auto;padding:8px}
+.d-item{
+  width:100%;text-align:left;background:none;border:none;color:var(--ink);
+  padding:9px 10px;border-radius:8px;cursor:pointer;
+  display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.35;
+}
+.d-item:hover{background:var(--panel-alt)}
+.d-item.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.d-n{
+  flex-shrink:0;min-width:24px;height:22px;border-radius:6px;
+  background:var(--panel-alt);color:var(--muted);
+  font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.d-item.active .d-n{background:var(--accent);color:#fff}
+#start{
+  position:fixed;inset:0;z-index:30;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:6vw;gap:20px;
+}
+#start h1{max-width:22ch;font-size:clamp(26px,4.5vw,50px)}
+#start p{max-width:46ch;font-size:clamp(15px,1.8vw,19px);color:var(--muted)}
+#go{
+  background:var(--accent);color:#fff;border:none;border-radius:12px;
+  padding:14px 32px;font-size:17px;font-weight:700;cursor:pointer;
+  box-shadow:0 8px 24px rgba(3,105,161,.28);
+  transition:transform .15s ease,filter .15s ease;
+}
+#go:hover{transform:translateY(-1px);filter:brightness(1.08)}
+#start .cap{font-size:13px;color:var(--muted);max-width:44ch}
+@media (prefers-reduced-motion:reduce){
+  .slide.on{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <span class="ch-tag">Chương 4</span>
+  <span class="sec-crumb" id="crumb">Chương 4: Hệ thống File</span>
+</div>
+<div id="stage">
+<section class="slide slide-hero" data-dur="6500" data-sec="Chương 4 • Hệ thống file" data-title="Mở đầu Chương 4: Hệ thống file" data-narr="Chào mừng bạn đến với bài giảng Chương bốn, Hệ thống file. Đây là chương cuối cùng trong đề cương môn Hệ điều hành, trình bày đầy đủ năm mảng trọng tâm từ khái niệm file, tổ chức thư mục, cấp phát không gian đĩa, quản lý vùng trống đến bảo mật và toàn vẹn dữ liệu.">
+<span class="hero-badge">CHƯƠNG 4 • HỆ ĐIỀU HÀNH • 62 SLIDE</span>
+<h1>Hệ thống File (File System)</h1>
+<div class="divider"></div>
+<p class="lead">Hệ thống hóa đầy đủ 5 nhóm kiến thức trọng tâm theo Đề cương môn Hệ điều hành: cấu trúc file, tổ chức thư mục, 4 phương pháp cấp phát đĩa, quản lý vùng trống, bảo mật và toàn vẹn hệ thống file.</p>
+<div class="hero-meta"><span class="pill">62 slide trọn vẹn</span><span class="pill">Đủ 5 mục Đề cương Chương 4</span><span class="pill">So sánh chi tiết FAT &amp; i-node</span></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, tên, cấu trúc &amp; thao tác với File" data-title="Lộ trình 5 phần của Chương 4" data-narr="Chương bốn đi theo năm phần rõ ràng: đầu tiên là khái niệm và thao tác trên file, thứ hai là cấu trúc thư mục và đường dẫn, thứ ba là bốn kỹ thuật cấp phát đĩa, thứ tư là quản lý không gian trống, và cuối cùng là kiểm soát truy cập cùng đảm bảo tính toàn vẹn.">
+<span class="kicker">Lộ trình ôn tập</span>
+<h2>Năm nội dung cốt lõi của Chương 4</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>File: Khái niệm, tên, cấu trúc &amp; thao tác</b><span class="sub">Thuộc tính file, khối FCB, các thao tác cơ bản và ý nghĩa đặc biệt của thao tác mở file.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Thư mục &amp; Đường dẫn</b><span class="sub">Tổ chức bên trong thư mục; 4 cấu trúc (1 mức, 2 mức, cây, đồ thị không chu trình); đường dẫn tuyệt đối và tương đối.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Cấp phát không gian đĩa cho File</b><span class="sub">Khối liên tiếp, danh sách liên kết, bảng FAT, khối chỉ số / i-node và so sánh ưu nhược điểm.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Quản lý không gian trống</b><span class="sub">Bảng bit (Bitmap), danh sách liên kết và danh sách vùng trống.</span></span></li><li><span class="idx">5</span><span class="txt"><b>Kiểm soát truy cập &amp; Tính toàn vẹn</b><span class="sub">Mật khẩu, ACL, phân quyền UNIX, kiểm tra nhất quán (fsck/chkdsk) và ghi nhật ký Journaling.</span></span></li></ul>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 1 • Khái niệm, tên, cấu trúc &amp; thao tác với File" data-title="Phần 1: Khái niệm, tên, cấu trúc &amp; thao tác với File" data-narr="Chúng ta bắt đầu Phần một: khái niệm, quy tắc đặt tên, cấu trúc bên trong của file, các thao tác cơ bản và ý nghĩa thực sự của thao tác mở file.">
+<div class="sec-num">01</div>
+<span class="kicker">Phần 1</span>
+<h1>Khái niệm, Tên, Cấu trúc và Thao tác cơ bản với File</h1>
+<div class="divider"></div>
+<p class="lead">Hiểu cách hệ điều hành trừu tượng hóa đĩa vật lý thành tệp tin dễ sử dụng và vai trò thiết yếu của thao tác mở file.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, tên, cấu trúc &amp; thao tác với File" data-title="Khái niệm File và vai trò của Hệ thống file" data-narr="File là đơn vị lưu trữ logic cơ bản do hệ điều hành tạo ra để trừu tượng hóa các thiết bị lưu trữ vật lý. Nó cho phép lưu trữ lượng lớn dữ liệu bền vững ngay cả khi chương trình kết thúc hoặc tắt máy, và có thể chia sẻ giữa nhiều tiến trình.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>File (Tệp tin) là gì?</h2>
+<div class="callout-box"><div class="main-point">File là một tập hợp các thông tin có liên quan với nhau, được đặt tên và lưu trữ lâu dài trên bộ nhớ thứ cấp (đĩa từ, SSD, bộ nhớ flash) dưới dạng một đơn vị lưu trữ logic thống nhất.</div><p>Hệ điều hành trừu tượng hóa toàn bộ chi tiết vật lý (rãnh, cung từ, khối đĩa) thành không gian địa chỉ logic của file. Mọi chương trình và dữ liệu đều được lưu dưới dạng file.</p></div>
+<div class="takeaway"><b>Mẹo ôn thi:</b> Ba yêu cầu lớn của lưu trữ lâu dài: lưu lượng lớn, tồn tại sau khi tiến trình kết thúc, và nhiều tiến trình truy cập đồng thời được.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, tên, cấu trúc &amp; thao tác với File" data-title="Quy tắc đặt tên file và phần mở rộng (Extension)" data-narr="Tên file giúp con người và chương trình nhận diện dữ liệu mà không cần nhớ địa chỉ vật lý trên đĩa. Tên thường gồm phần tên chính và phần mở rộng chỉ kiểu tệp. Lưu ý rằng UNIX và Linux phân biệt chữ hoa chữ thường trong tên file, còn Windows thì không.">
+<span class="kicker">Đặt tên File</span>
+<h2>Tên File và Ý nghĩa của Phần mở rộng</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Cấu tạo hai phần</b><span class="sub">Thường gồm tên chính và phần mở rộng ngăn cách bởi dấu chấm (ví dụ: baigiang.pdf, main.c, kernel.dll).</span></span></li><li><span class="idx">2</span><span class="txt"><b>Phân biệt hoa – thường</b><span class="sub">UNIX/Linux phân biệt chữ hoa và thường (File.txt ≠ file.txt); Windows không phân biệt khi tìm kiếm nhưng vẫn giữ cách viết khi hiển thị.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Ý nghĩa phần mở rộng</b><span class="sub">Cho biết kiểu file và ứng dụng liên kết (.exe chương trình chạy, .c mã nguồn, .jpg ảnh). Trên Windows phần mở rộng có tính ràng buộc cao; trên UNIX thường chỉ mang tính quy ước (dùng magic number ở đầu file để nhận diện).</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, tên, cấu trúc &amp; thao tác với File" data-title="Ba dạng cấu trúc bên trong của File" data-narr="Về cấu trúc bên trong, file có ba dạng chính: dãy byte không cấu trúc như UNIX và Windows đang dùng vì linh hoạt tối đa, dãy các bản ghi cố định hoặc thay đổi, và cấu trúc cây bản ghi tìm kiếm theo khóa thường thấy trên hệ máy lớn." data-anim="pillars">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Ba kiểu cấu trúc tổ chức bên trong của một File</h2>
+<div class="grid"><div class="card"><span class="card-tag">Cấu trúc 1 • Phổ biến nhất</span><h3>Dãy byte không cấu trúc</h3><p>OS chỉ coi file là một chuỗi byte liên tiếp (UNIX, Linux, Windows). Mọi cấu trúc bên trong do chính chương trình ứng dụng tự diễn giải → linh hoạt tối đa.</p></div><div class="card"><span class="card-tag">Cấu trúc 2</span><h3>Dãy bản ghi (Records)</h3><p>File gồm chuỗi các bản ghi có độ dài cố định hoặc thay đổi; thao tác đọc ghi theo từng bản ghi (thường thấy ở hệ thống cũ).</p></div><div class="card"><span class="card-tag">Cấu trúc 3</span><h3>Cây các bản ghi (Tree)</h3><p>Các bản ghi tổ chức thành cây theo trường khóa (key) giúp tìm kiếm nhanh theo khóa — thường dùng trong máy tính lớn và hệ CSDL.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, tên, cấu trúc &amp; thao tác với File" data-title="Thuộc tính File và Khối điều khiển File (FCB)" data-narr="Mỗi file đều đi kèm tập thuộc tính quan trọng như tên, định danh, vị trí trên đĩa, kích thước, chủ sở hữu, quyền truy cập và dấu thời gian. Toàn bộ siêu dữ liệu này được hệ điều hành lưu trong khối điều khiển file FCB, hay còn gọi là i-node trên UNIX và Linux." data-anim="pillars">
+<span class="kicker">Siêu dữ liệu (Metadata)</span>
+<h2>Các thuộc tính của File (lưu trong FCB / i-node)</h2>
+<div class="grid"><div class="card"><span class="card-tag">Nhận diện</span><h3>Tên &amp; Định danh</h3><p>Tên đọc được cho người dùng và mã số định danh duy nhất (như số i-node) trong hệ thống file.</p></div><div class="card"><span class="card-tag">Vị trí &amp; Kích thước</span><h3>Con trỏ đĩa &amp; Dung lượng</h3><p>Vị trí các khối dữ liệu trên đĩa, kích thước hiện tại (byte) và kích thước tối đa cho phép.</p></div><div class="card"><span class="card-tag">Bảo vệ</span><h3>Chủ sở hữu &amp; Quyền</h3><p>ID người tạo/chủ sở hữu, nhóm và quyền đọc, ghi, thực thi (rwx) hoặc ACL.</p></div><div class="card"><span class="card-tag">Thời gian</span><h3>Dấu thời gian (Timestamps)</h3><p>Thời điểm tạo file, thời điểm chỉnh sửa nội dung gần nhất và thời điểm truy cập gần nhất.</p></div></div>
+<div class="takeaway"><b>Ghi nhớ:</b> Toàn bộ thuộc tính này được lưu trong một cấu trúc gọi là Khối điều khiển file (FCB — File Control Block), trên UNIX/Linux gọi là i-node.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, tên, cấu trúc &amp; thao tác với File" data-title="Hai phương thức truy cập File: Tuần tự và Trực tiếp" data-narr="Ứng dụng đọc dữ liệu từ file theo hai phương thức chính: truy cập tuần tự đọc nối tiếp từ đầu tới cuối, và truy cập trực tiếp cho phép nhảy thẳng tới vị trí bất kỳ bằng lệnh seek, cực kỳ quan trọng đối với cơ sở dữ liệu.">
+<span class="kicker">Truy cập dữ liệu</span>
+<h2>Truy cập Tuần tự (Sequential) vs Truy cập Trực tiếp (Direct/Random)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Sequential Access</span><h3>Truy cập tuần tự</h3><ul><li>Đọc/ghi lần lượt từng byte hoặc bản ghi từ đầu đến cuối file.</li><li>Con trỏ vị trí tự động tiến tới sau mỗi lệnh read/write.</li><li>Phù hợp với trình biên dịch, trình phát media, sao lưu băng từ.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Direct / Random Access</span><h3>Truy cập trực tiếp (ngẫu nhiên)</h3><ul><li>Nhảy thẳng tới bất kỳ khối hoặc vị trí byte nào bằng lệnh seek(pos) mà không cần đọc các phần trước.</li><li>Cực kỳ cần thiết cho cơ sở dữ liệu lớn, chỉ mục và truy vấn nhanh.</li><li>Hiệu quả phụ thuộc lớn vào phương pháp cấp phát không gian trên đĩa.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, tên, cấu trúc &amp; thao tác với File" data-title="Các thao tác cơ bản trên File" data-narr="Hệ điều hành cung cấp bảy thao tác nền tảng trên file: tạo mới, xóa bỏ, mở file, đóng file, đọc dữ liệu, ghi dữ liệu, định vị lại con trỏ bằng lệnh seek, và cắt ngắn nội dung file mà vẫn giữ lại thuộc tính.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Bảy thao tác cơ bản hệ điều hành cung cấp cho File</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Tạo file (Create) &amp; Xóa file (Delete)</b><span class="sub">Create: tìm chỗ trống, tạo mục nhập thư mục và FCB. Delete: giải phóng các khối đĩa và xóa mục nhập thư mục.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Mở file (Open) &amp; Đóng file (Close)</b><span class="sub">Open: tìm file theo đường dẫn, nạp FCB vào RAM. Close: ghi đệm còn sót ra đĩa và xóa mục khỏi bảng file đang mở.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Đọc (Read) &amp; Ghi (Write)</b><span class="sub">Đọc/ghi dữ liệu từ/vào vị trí con trỏ file hiện tại và tự động tịnh tiến con trỏ.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Định vị con trỏ (Seek / lseek) &amp; Cắt ngắn (Truncate)</b><span class="sub">Seek di chuyển con trỏ đến vị trí bất kỳ; Truncate xóa sạch nội dung nhưng giữ nguyên thuộc tính và tên file.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, tên, cấu trúc &amp; thao tác với File" data-title="Ý nghĩa của thao tác Mở file (Open)" data-narr="Thao tác mở file có ý nghĩa cực kỳ quan trọng về hiệu năng và quản lý. Thay vì mỗi lần đọc ghi lại phải duyệt cây thư mục chậm chạp trên đĩa và kiểm tra lại quyền, lệnh open chỉ làm việc đó đúng một lần, nạp siêu dữ liệu vào bảng trong RAM và trả về một định danh ngắn để các lệnh sau truy cập tức thì." data-anim="flow">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Tại sao phải có thao tác Mở file (Open) trước khi Đọc/Ghi?</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>Vấn đề nếu không Open</h3><p>Mỗi lần gọi read/write lại phải duyệt lại toàn bộ cây thư mục trên đĩa theo đường dẫn và kiểm tra lại quyền → cực kỳ chậm!</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>1. Tra đường dẫn 1 lần</h3><p>Lệnh open(path, mode) duyệt cây thư mục ĐÚNG MỘT LẦN để tìm FCB và kiểm tra quyền truy cập của tiến trình.</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>2. Nạp vào bảng RAM</h3><p>OS nạp FCB vào Bảng file đang mở toàn hệ thống (System-wide Open File Table) và tạo mục trong Bảng riêng của tiến trình.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>3. Trả về File Descriptor</h3><p>Trả về chỉ số ngắn (fd / handle); các lệnh read/write sau chỉ cần dùng fd tra ngay trong RAM siêu nhanh!</p></div></div>
+<div class="takeaway"><b>Điểm cốt lõi:</b> Ý nghĩa kép của Open: (1) Tăng tốc cực mạnh nhờ tránh duyệt đĩa lặp lại; (2) Kiểm tra quyền 1 lần và quản lý khóa/đồng bộ khi nhiều tiến trình cùng mở 1 file.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Khái niệm, tên, cấu trúc &amp; thao tác với File" data-title="Bảng file mở toàn hệ thống và bảng file mở của tiến trình" data-narr="Trong RAM, hệ điều hành duy trì hai cấp bảng file mở. Bảng riêng của từng tiến trình giữ con trỏ đọc ghi và quyền mở riêng; còn bảng chung toàn hệ thống giữ siêu dữ liệu đĩa và bộ đếm số tiến trình đang mở để chỉ xóa mục khi tất cả đã đóng.">
+<span class="kicker">Kiến trúc trong bộ nhớ</span>
+<h2>Hai cấp bảng quản lý File đang mở trong RAM</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Per-Process Open File Table</span><h3>Bảng riêng của mỗi tiến trình</h3><ul><li>Lưu con trỏ vị trí đọc/ghi hiện tại (Current File Pointer) của riêng tiến trình đó.</li><li>Lưu chế độ mở (chỉ đọc, đọc-ghi) và con trỏ trỏ sang mục tương ứng ở bảng toàn hệ thống.</li><li>Giúp 2 tiến trình cùng mở 1 file nhưng đọc ở 2 vị trí khác nhau độc lập.</li></ul></div><div class="cmp-col alt"><span class="card-tag">System-Wide Open File Table</span><h3>Bảng chung toàn hệ thống</h3><ul><li>Lưu thông tin độc lập với tiến trình: vị trí file trên đĩa, kích thước, thuộc tính FCB.</li><li>Lưu bộ đếm Open Count (số tiến trình đang mở file này).</li><li>Khi tất cả đóng file (Open Count về 0), OS mới gỡ mục này khỏi RAM và giải phóng tài nguyên.</li></ul></div></div>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 2 • Tổ chức Thư mục, cấu trúc &amp; Đường dẫn" data-title="Phần 2: Tổ chức Thư mục &amp; Đường dẫn" data-narr="Bước sang Phần hai, chúng ta tìm hiểu bản chất của thư mục, hai cách lưu thuộc tính bên trong thư mục, bốn cấu trúc thư mục kinh điển và phân biệt đường dẫn tuyệt đối với tương đối.">
+<div class="sec-num">02</div>
+<span class="kicker">Phần 2</span>
+<h1>Thư mục, Tổ chức bên trong, Các cấu trúc và Đường dẫn</h1>
+<div class="divider"></div>
+<p class="lead">Cách hệ điều hành phân loại hàng triệu file thành cấu trúc ngăn nắp và phân giải tên file sang dữ liệu trên đĩa.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Tổ chức Thư mục, cấu trúc &amp; Đường dẫn" data-title="Khái niệm và chức năng của Thư mục (Directory)" data-narr="Thư mục thực chất là một bảng ánh xạ nối tên file do người dùng đặt với thông tin định vị file trên đĩa. Nhờ thư mục, người dùng tìm kiếm nhanh hơn, phân nhóm tài liệu khoa học hơn và có thể đặt trùng tên file ở các thư mục khác nhau.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Thư mục (Directory) là gì và làm những nhiệm vụ gì?</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Bản chất</b><span class="sub">Thư mục thực chất là một bảng ký hiệu (symbol table) ánh xạ từ tên file dễ nhớ của người dùng sang định danh/thông tin định vị file (FCB hoặc số i-node).</span></span></li><li><span class="idx">2</span><span class="txt"><b>Hiệu quả &amp; Tiện lợi</b><span class="sub">Giúp tìm kiếm file nhanh chóng và cho phép nhiều người dùng đặt trùng tên file ở các thư mục khác nhau.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Phân nhóm logic</b><span class="sub">Gom các file liên quan theo dự án, môn học hoặc loại dữ liệu để dễ quản lý.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Các thao tác trên thư mục</b><span class="sub">Tìm kiếm file, tạo file, xóa file, liệt kê nội dung thư mục, đổi tên file và duyệt toàn bộ hệ thống file.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Tổ chức Thư mục, cấu trúc &amp; Đường dẫn" data-title="Hai cách tổ chức bên trong của một mục nhập thư mục" data-narr="Bên trong thư mục có hai cách tổ chức mục nhập. Cách thứ nhất như hệ FAT lưu thẳng toàn bộ thuộc tính ngay trong thư mục. Cách thứ hai như UNIX và Linux chỉ lưu tên file và số hiệu i-node trong thư mục, còn thuộc tính nằm ở i-node, giúp chia sẻ file qua nhiều tên rất dễ dàng.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Hai cách tổ chức khoản mục (Entry) bên trong Thư mục</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Cách 1 • Như FAT / MS-DOS</span><h3>Lưu trực tiếp thuộc tính trong Thư mục</h3><ul><li>Mỗi mục nhập gồm: [ Tên file | Toàn bộ thuộc tính + địa chỉ khối đầu ].</li><li>Ưu điểm: đọc thư mục là có ngay mọi thuộc tính, tiết kiệm 1 lần đọc đĩa.</li><li>Nhược điểm: mục nhập cồng kềnh, khó chia sẻ 1 file qua nhiều tên (hard link) vì thuộc tính bị nhân bản.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Cách 2 • Như UNIX / Linux Ext</span><h3>Thư mục chỉ lưu Tên + Con trỏ i-node</h3><ul><li>Mỗi mục nhập cực gọn: chỉ gồm [ Tên file | Số hiệu i-node ].</li><li>Toàn bộ thuộc tính và con trỏ khối đĩa nằm tập trung trong cấu trúc i-node riêng.</li><li>Ưu điểm: thư mục nhỏ gọn, hỗ trợ chia sẻ file (hard link) cực dễ vì nhiều tên cùng trỏ tới 1 i-node!</li></ul></div></div>
+<div class="takeaway"><b>So sánh nhanh:</b> Để hỗ trợ tên file dài tùy ý, mục nhập thư mục có thể dùng định dạng độ dài biến đổi hoặc lưu tên trong một vùng nhớ heap cuối khối thư mục.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Tổ chức Thư mục, cấu trúc &amp; Đường dẫn" data-title="Cấu trúc thư mục Một mức (Single-Level)" data-narr="Cấu trúc thư mục đơn giản nhất là thư mục một mức, đặt tất cả file vào chung một thư mục duy nhất. Hạn chế chí mạng của nó là mọi file đều phải khác tên nhau và không thể gom nhóm khi số lượng file tăng lớn.">
+<span class="kicker">Cấu trúc 1</span>
+<h2>Thư mục Một mức (Single-Level Directory)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Tổ chức</b><span class="sub">Tất cả mọi file của hệ thống đều nằm chung trong DUY NHẤT một thư mục phẳng.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Ưu điểm</b><span class="sub">Cực kỳ đơn giản, dễ cài đặt, tốc độ định vị file nhanh khi số lượng file ít.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Nhược điểm nghiêm trọng — Xung đột tên</b><span class="sub">Mọi file trong toàn bộ đĩa phải có tên duy nhất; hai người dùng không thể cùng đặt tên baocao.docx.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Nhược điểm — Không phân nhóm</b><span class="sub">Khi có hàng nghìn file, người dùng không thể sắp xếp theo chủ đề hay thư mục con.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Tổ chức Thư mục, cấu trúc &amp; Đường dẫn" data-title="Cấu trúc thư mục Hai mức (Two-Level)" data-narr="Thư mục hai mức tách riêng cho mỗi người dùng một thư mục độc lập dưới thư mục gốc chung. Cách này giải quyết được vấn đề trùng tên giữa nhiều người dùng, nhưng mỗi cá nhân vẫn chưa thể tự tạo thư mục con để sắp xếp công việc của mình.">
+<span class="kicker">Cấu trúc 2</span>
+<h2>Thư mục Hai mức (Two-Level Directory)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Tổ chức</b><span class="sub">Gồm 1 Thư mục gốc chính (MFD — Master File Directory) chứa danh sách người dùng; mỗi người dùng có 1 Thư mục riêng (UFD — User File Directory).</span></span></li><li><span class="idx">2</span><span class="txt"><b>Ưu điểm</b><span class="sub">Giải quyết được xung đột tên giữa các người dùng khác nhau (User A và User B đều có thể có file test.c); tăng cường cô lập bảo mật.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Nhược điểm</b><span class="sub">Mỗi người dùng vẫn không thể tạo thư mục con bên trong để phân loại file của chính mình; khó chia sẻ file giữa các người dùng.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Tổ chức Thư mục, cấu trúc &amp; Đường dẫn" data-title="Cấu trúc thư mục Dạng cây (Tree-Structured)" data-narr="Thư mục dạng cây cho phép tạo thư mục con lồng nhau tùy ý từ thư mục gốc, giúp tổ chức dữ liệu cực kỳ ngăn nắp và dễ tìm kiếm. Tuy nhiên, cấu trúc cây thuần túy chưa hỗ trợ chia sẻ trực tiếp cùng một file nằm ở hai nhánh khác nhau.">
+<span class="kicker">Cấu trúc 3 • Phổ biến nhất</span>
+<h2>Thư mục Dạng cây (Tree-Structured Directory)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Tổ chức</b><span class="sub">Mở rộng tổng quát: một thư mục có thể chứa cả file lẫn các thư mục con với độ sâu tùy ý, bắt đầu từ thư mục gốc (Root: / trên Linux, C:\ trên Windows).</span></span></li><li><span class="idx">2</span><span class="txt"><b>Ưu điểm</b><span class="sub">Phân nhóm file cực kỳ tự nhiên, khoa học; tìm kiếm hiệu quả; không bao giờ lo trùng tên ở nhánh khác nhau.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Khái niệm Thư mục hiện hành (Current Directory)</b><span class="sub">Mỗi tiến trình có một thư mục làm việc hiện tại để truy cập file ngắn gọn hơn.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Hạn chế</b><span class="sub">Cây thuần túy không cho phép chia sẻ chung một file hoặc thư mục con giữa hai nhánh khác nhau mà không sao chép.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Tổ chức Thư mục, cấu trúc &amp; Đường dẫn" data-title="Cấu trúc thư mục Đồ thị không chu trình (Acyclic Graph)" data-narr="Để chia sẻ file giữa nhiều thư mục mà không sao chép tốn đĩa, hệ điều hành mở rộng cây thành đồ thị không chu trình nhờ cơ chế liên kết cứng Hard Link hoặc liên kết mềm Symbolic Link. Hệ thống cần bộ đếm tham chiếu để xóa an toàn và ngăn chu trình gây lặp vô hạn.">
+<span class="kicker">Cấu trúc 4 • Hỗ trợ chia sẻ</span>
+<h2>Thư mục dạng Đồ thị không chu trình (Acyclic-Graph Directory)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Tổ chức</b><span class="sub">Cho phép một file hoặc thư mục con xuất hiện đồng thời trong nhiều thư mục cha thông qua Liên kết (Link) mà KHÔNG cần nhân bản dữ liệu.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Hai cách cài đặt Link</b><span class="sub">Hard Link (nhiều tên thư mục cùng trỏ 1 i-node, dùng bộ đếm tham chiếu link count) và Symbolic/Soft Link (tạo file nhỏ chứa đường dẫn tới file đích).</span></span></li><li><span class="idx">3</span><span class="txt"><b>Ưu điểm</b><span class="sub">Chia sẻ tài liệu, thư viện giữa nhiều dự án cực kỳ linh hoạt; sửa 1 nơi mọi nơi cùng thấy bản mới nhất.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Vấn đề cần xử lý</b><span class="sub">Con trỏ treo (dangling pointer) khi xóa file gốc (giải quyết bằng bộ đếm tham chiếu của hard link); phải cấm tạo chu trình để tránh vòng lặp vô hạn khi duyệt/sao lưu.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Tổ chức Thư mục, cấu trúc &amp; Đường dẫn" data-title="Đường dẫn Tuyệt đối và Đường dẫn Tương đối" data-narr="Đường dẫn tuyệt đối luôn xuất phát từ thư mục gốc và chỉ rõ toàn bộ lộ trình tới file, nên luôn đúng ở mọi vị trí. Còn đường dẫn tương đối tính từ thư mục làm việc hiện tại, kết hợp ký hiệu một chấm và hai chấm để viết ngắn gọn hơn nhiều.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>So sánh Đường dẫn Tuyệt đối và Đường dẫn Tương đối</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Absolute Path</span><h3>Đường dẫn Tuyệt đối</h3><ul><li>Bắt đầu từ thư mục gốc (Root) đi qua từng thư mục con cho đến tên file đích.</li><li>Ví dụ Linux: /home/sv/os/baigiang.pdf</li><li>Ví dụ Windows: D:\OS\Video\chapter4.html</li><li>Luôn xác định duy nhất một vị trí bất kể đang đứng ở thư mục nào.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Relative Path</span><h3>Đường dẫn Tương đối</h3><ul><li>Tính từ Thư mục làm việc hiện hành (Current Working Directory).</li><li>Dùng ký hiệu đặc biệt: dấu chấm (.) là thư mục hiện tại, hai chấm (..) là thư mục cha.</li><li>Ví dụ đang ở /home/sv thì chỉ cần ghi: os/baigiang.pdf hoặc ../other/note.txt</li><li>Ngắn gọn, linh hoạt khi di chuyển cả thư mục dự án.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Tổ chức Thư mục, cấu trúc &amp; Đường dẫn" data-title="Gắn kết hệ thống file (Mounting)" data-narr="Để truy cập dữ liệu trên một ổ đĩa mới hoặc USB, hệ điều hành phải thực hiện thao tác gắn kết Mount vào một điểm gắn kết trên cây thư mục. Linux hợp nhất mọi thiết bị vào chung một cây gốc duy nhất, còn Windows gán các chữ cái ổ đĩa riêng biệt.">
+<span class="kicker">Mở rộng cây thư mục</span>
+<h2>Cơ chế gắn kết (Mount) phân vùng/ổ đĩa vào cây thư mục</h2>
+<div class="callout-box"><div class="main-point">Trước khi sử dụng một phân vùng đĩa hay USB, hệ điều hành phải gắn kết (mount) hệ thống file của nó vào một thư mục trống gọi là Điểm gắn kết (Mount Point) trên cây thư mục hiện tại.</div><p>Trên UNIX/Linux, mọi ổ đĩa đều hợp nhất vào một cây duy nhất bắt đầu từ / (ví dụ gắn USB vào /mnt/usb). Trên Windows, mỗi phân vùng thường được gắn thành một chữ cái ổ đĩa riêng (C:, D:, E:).</p></div>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 3 • Cấp phát không gian cho File (Liên tiếp, Liên kết, FAT, i-node)" data-title="Phần 3: Cấp phát không gian đĩa cho File" data-narr="Phần ba là trọng tâm kỹ thuật lớn nhất của Chương bốn: tìm hiểu bốn phương pháp cấp phát các khối đĩa cho file là khối liên tiếp, danh sách liên kết, bảng FAT và khối chỉ số i-node.">
+<div class="sec-num">03</div>
+<span class="kicker">Phần 3</span>
+<h1>Các phương pháp Cấp phát không gian cho File trên đĩa</h1>
+<div class="divider"></div>
+<p class="lead">Đi sâu vào 4 kỹ thuật cốt lõi trong Đề cương: Khối liên tiếp, Danh sách liên kết, Bảng FAT và Khối chỉ số / i-node, kèm bảng so sánh toàn diện.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Cấp phát không gian cho File (Liên tiếp, Liên kết, FAT, i-node)" data-title="Đơn vị cấp phát: Khối đĩa (Block / Cluster)" data-narr="Hệ thống file không cấp phát từng byte lẻ mà cấp theo từng khối đĩa gọi là block hay cluster. Khối lớn đọc ghi nhanh nhưng gây phân mảnh trong với các file nhỏ; khối nhỏ tiết kiệm không gian hơn nhưng tăng số lần truy cập đĩa.">
+<span class="kicker">Cơ sở lưu trữ</span>
+<h2>Đơn vị cấp phát trên đĩa: Khối đĩa (Block / Cluster)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Đơn vị đọc ghi cơ bản</b><span class="sub">Đĩa chia thành các sector (thường 512 byte hoặc 4 KB); hệ thống file gom thành các khối (block/cluster, thường 4 KB) để cấp phát cho file.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Đánh đổi kích thước khối</b><span class="sub">Khối lớn → tốc độ truyền nhanh, bảng quản lý nhỏ, NHƯNG gây phân mảnh trong đĩa lớn (file 1 KB vẫn chiếm nguyên khối 4 KB). Khối nhỏ → tiết kiệm đĩa hơn nhưng chậm hơn và tốn bảng quản lý.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Bài toán cấp phát</b><span class="sub">Làm sao ánh xạ các khối logic 0, 1, 2... của một file xuống các khối vật lý trên đĩa vừa nhanh, vừa dễ mở rộng file, vừa ít phân mảnh?</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Cấp phát không gian cho File (Liên tiếp, Liên kết, FAT, i-node)" data-title="Phương pháp 1: Cấp phát khối liên tiếp (Contiguous)" data-narr="Phương pháp đầu tiên là cấp phát khối liên tiếp: mỗi file chiếm một đoạn khối liền kề nhau trên đĩa nên thư mục chỉ cần lưu khối đầu và độ dài. Nhờ vậy cả truy cập tuần tự lẫn nhảy thẳng tới khối thứ i đều cực kỳ nhanh." data-anim="bars">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>1. Cấp phát khối liên tiếp (Contiguous Allocation)</h2>
+<div class="bar-strip"><div class="bar-seg tone-a" style="flex:4"><span class="bar-lbl">File A</span><span class="bar-sub">Khối 0–3 (len=4)</span></div><div class="bar-seg tone-free" style="flex:2"><span class="bar-lbl">Trống</span><span class="bar-sub">4–5</span></div><div class="bar-seg tone-b" style="flex:3"><span class="bar-lbl">File B</span><span class="bar-sub">Khối 6–8 (len=3)</span></div><div class="bar-seg tone-free" style="flex:2"><span class="bar-lbl">Trống</span><span class="bar-sub">9–10</span></div><div class="bar-seg tone-c" style="flex:4"><span class="bar-lbl">File C</span><span class="bar-sub">Khối 11–14 (len=4)</span></div></div>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Mỗi file chiếm một dãy khối vật lý NẰM LIỀN KỀ NHAU trên đĩa. Thư mục chỉ cần lưu: (Khối bắt đầu, Độ dài).</span></li><li><span class="idx">•</span><span class="txt">Truy cập tuần tự và trực tiếp đều cực nhanh: khối thứ i của file nằm ngay tại (Start + i), đầu đọc đĩa hầu như không phải di chuyển!</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Cấp phát không gian cho File (Liên tiếp, Liên kết, FAT, i-node)" data-title="Ưu và nhược điểm của Cấp phát liên tiếp" data-narr="Dù đạt tốc độ đọc tối đa và rất hợp cho đĩa chỉ đọc như CD hay DVD, cấp phát liên tiếp gặp hai rào cản lớn trên ổ đĩa ghi xóa thường xuyên: gây phân mảnh ngoài nặng và cực kỳ khó khăn khi file cần mở rộng kích thước.">
+<span class="kicker">Đánh giá Contiguous</span>
+<h2>Ưu điểm và Nhược điểm của Cấp phát khối liên tiếp</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Ưu điểm</span><h3>Đơn giản &amp; Tốc độ đọc tối đa</h3><ul><li>Cài đặt cực đơn giản: chỉ cần lưu 2 số (Start, Length).</li><li>Tốc độ đọc tuần tự và truy cập trực tiếp (random access) nhanh nhất trong mọi phương pháp.</li><li>Rất phù hợp cho phương tiện chỉ ghi một lần như đĩa CD-ROM, DVD.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Nhược điểm</span><h3>Phân mảnh ngoài &amp; Khó mở rộng file</h3><ul><li>Gây phân mảnh ngoài nặng trên đĩa sau nhiều lần tạo/xóa file (phải chống phân mảnh — defragment tốn thời gian).</li><li>Phải biết trước kích thước tối đa của file lúc tạo.</li><li>Khi file phình to vượt chỗ trống liền kề phía sau, bắt buộc phải sao chép toàn bộ file sang vùng trống mới lớn hơn!</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Cấp phát không gian cho File (Liên tiếp, Liên kết, FAT, i-node)" data-title="Phương pháp 2: Cấp phát danh sách liên kết (Linked Allocation)" data-narr="Cấp phát bằng danh sách liên kết cho phép các khối của file nằm rải rác ở bất kỳ chỗ trống nào trên đĩa. Mỗi khối chứa dữ liệu kèm con trỏ trỏ tới khối tiếp theo, còn khối cuối ghi dấu kết thúc file." data-anim="flow">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>2. Cấp phát theo Danh sách liên kết (Linked Allocation)</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>Thư mục</h3><p>Chỉ lưu địa chỉ Khối đầu (và có thể thêm Khối cuối) của file.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>Khối 9</h3><p>[ Dữ liệu | Con trỏ → 16 ] — các khối nằm rải rác bất kỳ đâu trên đĩa.</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>Khối 16</h3><p>[ Dữ liệu | Con trỏ → 1 ] — không cần nằm liền kề nhau.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>Khối 1</h3><p>[ Dữ liệu | Con trỏ → 25 ] — thêm khối mới chỉ cần móc nối vào cuối.</p></div><div class="f-step"><span class="f-num">Bước 5</span><h3>Khối 25</h3><p>[ Dữ liệu | EOF (-1) ] — đánh dấu kết thúc file.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Cấp phát không gian cho File (Liên tiếp, Liên kết, FAT, i-node)" data-title="Ưu và nhược điểm của Danh sách liên kết" data-narr="Danh sách liên kết xóa bỏ hoàn toàn phân mảnh ngoài và mở rộng file rất dễ. Nhưng nó có nhược điểm chí mạng: muốn nhảy tới khối thứ k phải lần mò đọc tuần tự từ khối đầu trên đĩa, tốn chỗ cho con trỏ và chỉ một khối lỗi là đứt cả chuỗi.">
+<span class="kicker">Đánh giá Linked List</span>
+<h2>Ưu điểm và Nhược điểm của Danh sách liên kết</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Ưu điểm</span><h3>Không phân mảnh ngoài &amp; Dễ mở rộng</h3><ul><li>Triệt tiêu hoàn toàn phân mảnh ngoài trên đĩa.</li><li>Không cần biết trước kích thước file; mở rộng file dễ dàng bằng cách móc thêm bất kỳ khối trống nào.</li><li>Thư mục chỉ cần lưu đúng con trỏ tới khối đầu tiên.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Nhược điểm</span><h3>Truy cập trực tiếp cực chậm &amp; Kém tin cậy</h3><ul><li>KHÔNG hỗ trợ truy cập trực tiếp hiệu quả: muốn đọc khối thứ k phải đọc tuần tự từ đĩa suốt k−1 khối trước đó!</li><li>Tốn dung lượng trong mỗi khối cho con trỏ → phần dữ liệu không còn là lũy thừa đẹp của 2.</li><li>Độ tin cậy thấp: chỉ cần hỏng 1 con trỏ trên đĩa là đứt gãy mất toàn bộ phần sau của file.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Cấp phát không gian cho File (Liên tiếp, Liên kết, FAT, i-node)" data-title="Phương pháp 3: Bảng FAT (File Allocation Table)" data-narr="Bảng FAT cải tiến danh sách liên kết bằng cách tách toàn bộ các con trỏ ra khỏi khối dữ liệu và gom vào một bảng tập trung gọi là FAT. Khi nạp bảng FAT vào RAM, việc dò tìm chuỗi khối diễn ra siêu nhanh trong bộ nhớ thay vì phải đọc từng khối trên đĩa.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>3. Bảng FAT — Đưa toàn bộ con trỏ liên kết ra bảng riêng trong RAM</h2>
+<p class="lead">Ví dụ File A bắt đầu ở khối 4 (4 → 7 → 2 → 10 → EOF):</p>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Chỉ số khối</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4 (Đầu A)</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td>Giá trị FAT</td><td>Trống</td><td>Trống</td><td>10</td><td>Trống</td><td>7</td><td>Trống</td><td>Trống</td><td>2</td><td>Trống</td><td>Trống</td><td>EOF</td></tr></tbody></table></div>
+<div class="takeaway"><b>Nhận xét:</b> Nhờ gom toàn bộ con trỏ vào bảng FAT (nạp sẵn vào RAM), phần dữ liệu mỗi khối trọn vẹn 2^n byte và truy cập trực tiếp nhanh hơn hẳn Linked List vì chỉ duyệt chuỗi trên RAM!</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Cấp phát không gian cho File (Liên tiếp, Liên kết, FAT, i-node)" data-title="Ưu và nhược điểm của Bảng FAT" data-narr="FAT rất phổ biến trên USB và thẻ nhớ vì đơn giản, không phân mảnh ngoài và duyệt chuỗi nhanh trong RAM. Nhược điểm lớn nhất là kích thước bảng FAT tỷ lệ thuận với toàn bộ dung lượng ổ đĩa, nên với ổ cứng hàng terabyte sẽ ngốn quá nhiều bộ nhớ RAM.">
+<span class="kicker">Đánh giá FAT</span>
+<h2>Ưu điểm và Nhược điểm của phương pháp Bảng FAT</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Ưu điểm</span><h3>Truy cập ngẫu nhiên nhanh hơn &amp; Khối dữ liệu trọn vẹn</h3><ul><li>Không có phân mảnh ngoài; toàn bộ kích thước khối đĩa (512B/4KB) dành trọn cho dữ liệu.</li><li>Duyệt chuỗi con trỏ hoàn toàn trong RAM (nếu cache bảng FAT) nên truy cập ngẫu nhiên nhanh hơn rất nhiều so với danh sách liên kết trên đĩa.</li><li>Đơn giản, tương thích rộng rãi (FAT16, FAT32 trên USB, thẻ nhớ).</li></ul></div><div class="cmp-col alt"><span class="card-tag">Nhược điểm</span><h3>Bảng FAT phình rất lớn khi ổ đĩa lớn</h3><ul><li>Toàn bộ bảng FAT phải có mục nhập cho MỌI khối của cả ổ đĩa (dù file có đang mở hay không).</li><li>Ví dụ: Đĩa 1 TB với khối 4 KB cần 256 triệu mục × 4 byte = 1 GB RAM chỉ để giữ nguyên bảng FAT!</li><li>Không thích hợp cho ổ đĩa dung lượng rất lớn (đã thay bằng NTFS, Ext4).</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Cấp phát không gian cho File (Liên tiếp, Liên kết, FAT, i-node)" data-title="Phương pháp 4: Cấp phát theo Khối chỉ số (Indexed)" data-narr="Cấp phát theo khối chỉ số gom toàn bộ con trỏ các khối của một file vào riêng một khối chỉ số. Cách này vừa xóa phân mảnh ngoài, vừa cho phép truy cập trực tiếp tức thì vào khối thứ i, và chỉ cần nạp khối chỉ số của các file đang mở vào RAM thay vì cả ổ đĩa như FAT." data-anim="flow">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>4. Cấp phát theo Khối chỉ số (Indexed Allocation)</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>Thư mục</h3><p>Lưu địa chỉ của Khối chỉ số (Index Block) riêng cho từng file.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>Khối chỉ số (Mảng con trỏ)</h3><p>Entry[0]→9, Entry[1]→16, Entry[2]→1, Entry[3]→25, Entry[4]→-1...</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>Truy cập trực tiếp O(1)</h3><p>Muốn đọc khối thứ i của file? Chỉ cần lấy thẳng địa chỉ tại IndexBlock[i]!</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>Chỉ nạp khi file mở</h3><p>Không cần giữ bảng của cả đĩa như FAT; chỉ cần nạp khối chỉ số của những file ĐANG MỞ vào RAM.</p></div></div>
+<div class="takeaway"><b>Điểm cốt lõi:</b> Hạn chế duy nhất của 1 khối chỉ số đơn: file nhỏ (10 byte) vẫn tốn trọn 1 khối chỉ số, còn file quá lớn lại vượt sức chứa của 1 khối chỉ số → giải quyết bằng i-node nhiều mức!</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Cấp phát không gian cho File (Liên tiếp, Liên kết, FAT, i-node)" data-title="Cấu trúc i-node nhiều mức của UNIX / Linux" data-narr="Để vừa tiết kiệm cho file nhỏ vừa chứa được file hàng terabyte, UNIX và Linux dùng cấu trúc i-node nhiều mức. Mười hai con trỏ đầu trỏ thẳng dữ liệu giúp đọc file nhỏ siêu nhanh, sau đó mở rộng dần qua con trỏ gián tiếp một mức, hai mức và ba mức khi file lớn dần.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Cấu trúc i-node nhiều mức — Giải pháp hoàn hảo cho cả file nhỏ và cực lớn</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Con trỏ trực tiếp (ví dụ 12 Direct Pointers)</b><span class="sub">Trỏ thẳng tới 12 khối dữ liệu đầu tiên → File nhỏ (≤ 48 KB với khối 4 KB) đọc ngay không tốn thêm khối chỉ số nào!</span></span></li><li><span class="idx">2</span><span class="txt"><b>Con trỏ gián tiếp 1 mức (Single Indirect)</b><span class="sub">Trỏ tới 1 khối chỉ số chứa N con trỏ (ví dụ 1024 con trỏ × 4 KB = thêm 4 MB).</span></span></li><li><span class="idx">3</span><span class="txt"><b>Con trỏ gián tiếp 2 mức (Double Indirect)</b><span class="sub">Trỏ tới khối chỉ số cấp 1 → trỏ tới N khối chỉ số cấp 2 → mở rộng thêm N² khối (hàng GB).</span></span></li><li><span class="idx">4</span><span class="txt"><b>Con trỏ gián tiếp 3 mức (Triple Indirect)</b><span class="sub">Mở rộng thêm N³ khối → hỗ trợ file siêu lớn lên tới hàng Terabyte!</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Cấp phát không gian cho File (Liên tiếp, Liên kết, FAT, i-node)" data-title="Ví dụ tính dung lượng file tối đa với i-node" data-narr="Hãy xem sức mạnh của i-node qua một phép tính nhỏ. Với khối bốn kilobyte và con trỏ bốn byte, mỗi khối chỉ số chứa được một nghìn không trăm hai mươi bốn con trỏ. Cộng mười hai con trỏ trực tiếp với ba mức gián tiếp, một file có thể đạt dung lượng tối đa vượt bốn terabyte.">
+<span class="kicker">Công thức tính nhanh</span>
+<h2>Ví dụ tính dung lượng tối đa của một file dùng i-node</h2>
+<pre class="code-box">Giả sử: Kích thước khối B = 4 KB (4096 B), mỗi con trỏ đĩa P = 4 B
+⇒ Số con trỏ trong 1 khối chỉ số: N = B / P = 4096 / 4 = 1024 = 2^10
+
+• 12 con trỏ trực tiếp   : 12 × 4 KB          = 48 KB
+• 1 gián tiếp cấp 1      : 1024 × 4 KB        = 4 MB
+• 1 gián tiếp cấp 2      : 1024^2 × 4 KB      = 4 GB
+• 1 gián tiếp cấp 3      : 1024^3 × 4 KB      = 4 TB
+⇒ Tổng kích thước file tối đa ≈ 4 TB + 4 GB + 4 MB + 48 KB!</pre>
+<div class="takeaway"><b>Ghi nhớ:</b> Công thức: N = Kích_thước_khối / Kích_thước_con_trỏ. Tổng khối tối đa = Direct + N + N² + N³.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Cấp phát không gian cho File (Liên tiếp, Liên kết, FAT, i-node)" data-title="Bảng so sánh 4 phương pháp cấp phát đĩa" data-narr="Bảng tổng hợp này so sánh trọn vẹn bốn phương pháp. Liên tiếp nhanh nhất nhưng phân mảnh ngoài và khó mở rộng; danh sách liên kết dễ mở rộng nhưng truy cập ngẫu nhiên quá chậm; FAT cải thiện tốc độ nhưng ngốn RAM khi đĩa lớn; còn i-node nhiều mức cân bằng xuất sắc nhất.">
+<span class="kicker">Tổng hợp thi tự luận</span>
+<h2>So sánh toàn diện 4 phương pháp cấp phát không gian cho File</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Tiêu chí</th><th>Khối liên tiếp</th><th>Danh sách liên kết</th><th>Bảng FAT</th><th>Khối chỉ số / i-node</th></tr></thead><tbody><tr><td>Phân mảnh ngoài</td><td>CÓ (nặng)</td><td>Không</td><td>Không</td><td>Không</td></tr><tr><td>Truy cập tuần tự</td><td>Cực nhanh</td><td>Nhanh</td><td>Nhanh</td><td>Nhanh</td></tr><tr><td>Truy cập trực tiếp</td><td>Cực nhanh O(1)</td><td>Rất chậm O(n)</td><td>Khá nhanh (trên RAM)</td><td>Rất nhanh O(1)–O(3)</td></tr><tr><td>Mở rộng file</td><td>Rất khó</td><td>Rất dễ</td><td>Rất dễ</td><td>Dễ (mở rộng nhiều mức)</td></tr><tr><td>Chi phí bộ nhớ RAM</td><td>Rất thấp</td><td>Rất thấp</td><td>Rất cao (tỷ lệ dung lượng đĩa)</td><td>Thấp (chỉ nạp file đang mở)</td></tr></tbody></table></div>
+<div class="takeaway"><b>Nhận xét:</b> Bảng so sánh này là câu hỏi kinh điển của Chương 4 — nắm vững ưu nhược từng cột để đạt điểm tuyệt đối.</div>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 4 • Quản lý không gian trống trên đĩa" data-title="Phần 4: Quản lý không gian trống trên đĩa" data-narr="Sang Phần bốn, chúng ta tìm hiểu ba kỹ thuật quản lý các khối đĩa còn trống: bảng bit, danh sách liên kết các khối trống và danh sách vùng trống liên tiếp.">
+<div class="sec-num">04</div>
+<span class="kicker">Phần 4</span>
+<h1>Quản lý Không gian trống trên đĩa</h1>
+<div class="divider"></div>
+<p class="lead">Khi tạo hoặc mở rộng file, hệ điều hành làm sao biết ngay những khối đĩa nào đang rảnh để cấp phát nhanh nhất.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Quản lý không gian trống trên đĩa" data-title="Quản lý không gian trống bằng Bảng bit (Bitmap)" data-narr="Phương pháp bảng bit dùng đúng một bit cho mỗi khối đĩa để đánh dấu trống hay đã dùng. Ưu điểm lớn nhất của bảng bit là rất dễ và rất nhanh khi cần tìm các khối trống nằm liền kề nhau nhờ các lệnh thao tác bit của CPU; nhược điểm là bảng sẽ lớn dần theo dung lượng đĩa.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>1. Bảng bit (Bitmap / Bit Vector)</h2>
+<pre class="code-box">Mỗi khối đĩa ứng với ĐÚNG 1 BIT trong mảng:
+  Bit = 1 : Khối đang trống (hoặc quy ước 0 = trống, 1 = đã dùng)
+  Bit = 0 : Khối đã cấp phát
+
+Ví dụ đĩa 16 khối, trống ở khối 2, 3, 4, 8, 9, 13:
+  Bitmap = [ 0 0 1 1 1 0 0 0 1 1 0 0 0 1 0 0 ]
+
+Tính dung lượng bảng bit:
+  Đĩa 1 TB, khối 4 KB ⇒ 2^28 khối ⇒ Bitmap = 2^28 bit = 32 MB</pre>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Ưu điểm: Cực kỳ dễ tìm một khối trống đầu tiên hoặc tìm N khối trống LIÊN TIẾP (nhờ lệnh phần cứng tìm bit đầu tiên khác 0).</span></li><li><span class="idx">•</span><span class="txt">Nhược điểm: Đĩa càng lớn bảng bit càng chiếm nhiều RAM; nếu không nạp hết vào RAM thì tốc độ tìm chậm đi.</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Quản lý không gian trống trên đĩa" data-title="Quản lý không gian trống bằng Danh sách liên kết" data-narr="Danh sách liên kết móc nối trực tiếp các khối đang trống lại với nhau nên không tốn thêm không gian lưu trữ riêng. Tuy nhiên, nếu nối từng khối một thì duyệt đĩa rất chậm. Biến thể gom nhóm khắc phục bằng cách để mỗi khối trống lưu danh sách địa chỉ của hàng trăm khối trống khác." data-anim="flow">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>2. Danh sách liên kết các khối trống (Linked Free List)</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>Con trỏ đầu (Head)</h3><p>Hệ thống chỉ cần lưu duy nhất địa chỉ khối trống đầu tiên (ví dụ khối 2).</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>Khối trống 2</h3><p>Chứa con trỏ trỏ tới khối trống kế tiếp (khối 3).</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>Khối trống 3</h3><p>Chứa con trỏ trỏ tới khối trống kế tiếp (khối 8)...</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>Cải tiến — Gom nhóm (Grouping)</h3><p>Khối trống đầu lưu địa chỉ của (N−1) khối trống khác và 1 con trỏ sang khối chỉ mục trống tiếp theo!</p></div></div>
+<div class="takeaway"><b>Điểm cốt lõi:</b> Ưu: Không tốn không gian riêng trên đĩa (tận dụng chính khối trống). Nhược: Bản cơ bản khó tìm khối liên tiếp và duyệt danh sách phải đọc đĩa nhiều; bản Gom nhóm (Grouping) khắc phục mạnh tốc độ cấp phát hàng loạt.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Quản lý không gian trống trên đĩa" data-title="Quản lý không gian trống bằng Danh sách vùng trống" data-narr="Danh sách vùng trống lợi dụng thực tế các khối trống thường đứng liền kề nhau. Thay vì liệt kê từng khối, hệ thống chỉ lưu cặp gồm địa chỉ khối bắt đầu và số lượng khối trống liên tiếp. Cách này cực kỳ gọn nhẹ khi ổ đĩa ít phân mảnh và hỗ trợ cấp phát vùng liên tiếp rất nhanh.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>3. Danh sách vùng trống (Counting / Free Extent List)</h2>
+<p class="lead">Tận dụng thực tế các khối trống thường nằm liền kề nhau thành từng dải (extent):</p>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Vùng trống</th><th>Khối bắt đầu (Start)</th><th>Số khối liên tiếp (Count)</th><th>Các khối thuộc vùng</th></tr></thead><tbody><tr><td>Vùng 1</td><td>2</td><td>3</td><td>Khối 2, 3, 4</td></tr><tr><td>Vùng 2</td><td>8</td><td>2</td><td>Khối 8, 9</td></tr><tr><td>Vùng 3</td><td>13</td><td>1</td><td>Khối 13</td></tr><tr><td>Vùng 4</td><td>20</td><td>150</td><td>Khối 20 .. 169</td></tr></tbody></table></div>
+<div class="takeaway"><b>Nhận xét:</b> Ưu: Rất gọn khi đĩa ít phân mảnh (1 dòng mô tả cả nghìn khối trống), tìm vùng liên tiếp cực nhanh. Nhược: Khi đĩa bị phân mảnh lẻ tẻ nhiều thì danh sách dài ra.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Quản lý không gian trống trên đĩa" data-title="Bảng so sánh 3 phương pháp quản lý không gian trống" data-narr="So sánh ba kỹ thuật: bảng bit có kích thước cố định và tìm khối liên tiếp rất nhanh; danh sách liên kết không tốn không gian riêng nhưng kém khi cần khối liên tiếp; còn danh sách vùng trống cực gọn và nhanh khi ổ đĩa chưa bị phân mảnh mạnh.">
+<span class="kicker">Tổng hợp so sánh</span>
+<h2>So sánh Bảng bit, Danh sách liên kết và Danh sách vùng trống</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Tiêu chí</th><th>Bảng bit (Bitmap)</th><th>Danh sách liên kết</th><th>Danh sách vùng trống</th></tr></thead><tbody><tr><td>Không gian lưu trữ</td><td>Cố định theo dung lượng đĩa</td><td>0 (dùng chính khối trống)</td><td>Rất nhỏ nếu đĩa ít phân mảnh</td></tr><tr><td>Tìm 1 khối trống</td><td>Rất nhanh (trong RAM)</td><td>Cực nhanh O(1) lấy đầu DS</td><td>Nhanh</td></tr><tr><td>Tìm N khối liên tiếp</td><td>Rất nhanh</td><td>Rất khó (phải duyệt đĩa)</td><td>Cực nhanh (so sánh Count ≥ N)</td></tr><tr><td>Độ nhạy phân mảnh</td><td>Không bị ảnh hưởng</td><td>Không bị ảnh hưởng</td><td>Tăng kích thước bảng khi phân mảnh nhiều</td></tr></tbody></table></div>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Phần 5: Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-narr="Chúng ta bước vào Phần năm, phần cuối của Chương bốn: các cơ chế kiểm soát truy cập file, đảm bảo tính toàn vẹn của hệ thống file khi có sự cố và tổng kết ôn thi.">
+<div class="sec-num">05</div>
+<span class="kicker">Phần 5</span>
+<h1>Kiểm soát truy cập, Đảm bảo tính toàn vẹn và Tổng kết Chương 4</h1>
+<div class="divider"></div>
+<p class="lead">Bảo vệ dữ liệu khỏi truy cập trái phép bằng mật khẩu và ACL, đồng thời bảo vệ hệ thống file khỏi mất điện và hỏng đĩa.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Các quyền truy cập cơ bản đối với File" data-narr="Kiểm soát truy cập quy định chính xác ai được làm gì với từng tệp và thư mục. Ba quyền cốt lõi nhất là đọc, ghi và thực thi, bên cạnh các quyền mở rộng như nối thêm, xóa bỏ hay thay đổi quyền sở hữu.">
+<span class="kicker">Bảo vệ dữ liệu</span>
+<h2>Các loại quyền truy cập (Access Rights) trên File và Thư mục</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Đọc (Read — r)</b><span class="sub">Đọc dữ liệu từ file; với thư mục là quyền liệt kê danh sách tên file bên trong.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Ghi (Write — w)</b><span class="sub">Sửa đổi, ghi đè nội dung file; với thư mục là quyền tạo mới hoặc xóa file trong thư mục đó.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Thực thi (Execute — x)</b><span class="sub">Nạp và chạy file chương trình; với thư mục là quyền đi xuyên qua (cd vào) thư mục đó.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Các quyền mở rộng khác</b><span class="sub">Nối thêm (Append), Xóa (Delete), Thay đổi quyền sở hữu và phân quyền (Control/Admin).</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Kiểm soát truy cập bằng Mật khẩu" data-narr="Bảo vệ bằng mật khẩu gắn mật mã trực tiếp vào từng file nên dễ cài đặt. Tuy nhiên, trên hệ thống nhiều người dùng nó rất bất tiện: đặt nhiều mật khẩu thì không nhớ nổi, đặt chung một mật khẩu thì kém an toàn và không thể phân quyền đọc ghi chi tiết cho từng người.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Cơ chế bảo vệ File bằng Mật khẩu (Password Protection)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Cách hoạt động &amp; Ưu điểm</span><h3>Gắn mật khẩu cho từng file hoặc nhóm file</h3><ul><li>Mỗi file (hoặc thư mục) được gắn một mật khẩu riêng; ai nhập đúng mật khẩu mới được truy cập.</li><li>Cài đặt đơn giản, không cần lưu danh sách người dùng dài cho mỗi file.</li><li>Phù hợp để bảo vệ riêng lẻ một số tài liệu nhạy cảm (ví dụ mã hóa tệp nén, tệp văn bản).</li></ul></div><div class="cmp-col alt"><span class="card-tag">Nhược điểm nghiêm trọng</span><h3>Khó quản lý trên hệ thống nhiều người dùng</h3><ul><li>Nếu mỗi file 1 mật khẩu → người dùng có hàng trăm file không thể nhớ nổi!</li><li>Nếu dùng chung 1 mật khẩu cho tất cả → lộ mật khẩu là mất toàn bộ dữ liệu.</li><li>Rất khó phân quyền chi tiết (ví dụ: cho User A chỉ đọc, User B được đọc-ghi trên cùng 1 file) hoặc thu hồi quyền của 1 người.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Danh sách quản lý truy cập (ACL — Access Control List)" data-narr="Danh sách quản lý truy cập ACL khắc phục hoàn toàn nhược điểm của mật khẩu bằng cách gắn kèm mỗi file một danh sách ghi rõ từng người dùng hay nhóm được hưởng quyền nào. ACL phân quyền cực kỳ linh hoạt và dễ thu hồi, chỉ tốn thêm không gian và công sức quản lý khi số người dùng quá lớn.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Danh sách quản lý truy cập ACL — Phân quyền chi tiết theo từng File</h2>
+<p class="lead">Mỗi file gắn kèm một danh sách liệt kê (Người dùng / Nhóm : Quyền được phép):</p>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Tên File</th><th>Danh sách quản lý truy cập (ACL)</th></tr></thead><tbody><tr><td>baocao.pdf</td><td>(Admin: rwx), (An: rw-), (Binh: r--), (Nhom_OS: r--)</td></tr><tr><td>diemthi.xlsx</td><td>(GiangVien: rwx), (GiaoVu: r--), (SinhVien: ---)</td></tr><tr><td>run.sh</td><td>(Owner: rwx), (DevGroup: r-x), (Others: ---)</td></tr></tbody></table></div>
+<div class="takeaway"><b>Nhận xét:</b> Ưu điểm: Phân quyền cực kỳ linh hoạt, chi tiết đến từng người dùng và dễ thu hồi quyền. Nhược điểm: Danh sách ACL có độ dài thay đổi, tốn không gian lưu trữ và tốn thời gian duyệt khi có hàng nghìn người dùng.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="ACL rút gọn trong UNIX/Linux: Owner – Group – Others" data-narr="Để giữ sự gọn nhẹ của bảng phân quyền, UNIX và Linux rút gọn ACL thành ba nhóm cố định là chủ sở hữu, nhóm và người khác, mỗi nhóm gồm ba bit đọc ghi thực thi. Toàn bộ thông tin phân quyền chỉ tốn đúng chín bit và rất dễ chỉnh bằng lệnh chmod.">
+<span class="kicker">Ứng dụng thực tế</span>
+<h2>Rút gọn ACL thành 9 bit cố định trên UNIX/Linux (chmod)</h2>
+<pre class="code-box">Chia mọi người dùng thành ĐÚNG 3 NHÓM: Owner (u), Group (g), Others (o)
+Mỗi nhóm cần đúng 3 bit: r (4), w (2), x (1)  ⇒  Tổng chỉ tốn 9 bit!
+
+Ví dụ:  -rwxr-xr--   (chmod 754 script.sh)
+  • Owner  (rwx = 4+2+1 = 7): Đọc, Ghi, Thực thi
+  • Group  (r-x = 4+0+1 = 5): Đọc, Thực thi
+  • Others (r-- = 4+0+0 = 4): Chỉ Đọc</pre>
+<div class="takeaway"><b>Ghi nhớ:</b> Kết hợp thực tế: Linux/Windows hiện đại dùng cả 9 bit cơ bản (nhanh, gọn) lẫn ACL mở rộng khi cần phân quyền phức tạp.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="So sánh Mật khẩu, ACL đầy đủ và ACL rút gọn" data-narr="So sánh ba cơ chế kiểm soát truy cập: mật khẩu chỉ hợp bảo vệ tệp đơn lẻ; ACL đầy đủ trên NTFS cho phép phân quyền chi tiết và thu hồi tức thì; còn ACL rút gọn chín bit trên UNIX đạt tốc độ kiểm tra và tiết kiệm lưu trữ tối ưu.">
+<span class="kicker">Tổng hợp bảo mật</span>
+<h2>So sánh các cơ chế kiểm soát truy cập File</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Tiêu chí</th><th>Mật khẩu</th><th>ACL đầy đủ</th><th>ACL rút gọn (u/g/o)</th></tr></thead><tbody><tr><td>Độ chi tiết phân quyền</td><td>Kém</td><td>Rất cao (tới từng user)</td><td>Trung bình (3 lớp)</td></tr><tr><td>Chi phí lưu trữ</td><td>Thấp</td><td>Cao, độ dài biến đổi</td><td>Cực thấp (chỉ 9 bit)</td></tr><tr><td>Thu hồi quyền 1 người</td><td>Phải đổi mật khẩu chung</td><td>Rất dễ (xóa 1 dòng)</td><td>Khó nếu chung nhóm</td></tr><tr><td>Ứng dụng tiêu biểu</td><td>Tệp nén, file mã hóa lẻ</td><td>Windows NTFS, Linux ACL</td><td>UNIX / Linux tiêu chuẩn</td></tr></tbody></table></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Nguyên nhân gây mất tính toàn vẹn hệ thống file" data-narr="Hệ thống file có thể rơi vào trạng thái không nhất quán vì nhiều nguyên nhân: mất điện hay treo máy khi dữ liệu còn nằm trong bộ đệm RAM chưa kịp ghi hết xuống đĩa, xuất hiện khối đĩa vật lý bị hỏng, hoặc lỗi phần mềm và thao tác nhầm của người dùng." data-anim="pillars">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Vì sao Hệ thống file có thể bị mất tính toàn vẹn (Inconsistency)?</h2>
+<div class="grid"><div class="card"><span class="card-tag">Nguyên nhân 1</span><h3>Mất điện / Treo máy đột ngột</h3><p>Dữ liệu đang nằm trong bộ đệm RAM (disk cache) chưa kịp ghi xuống đĩa, hoặc thao tác cập nhật nhiều khối bị cắt ngang giữa chừng.</p></div><div class="card"><span class="card-tag">Nguyên nhân 2</span><h3>Hỏng khối vật lý (Bad Blocks)</h3><p>Bề mặt đĩa bị xước hoặc chip nhớ flash lão hóa làm hỏng khối dữ liệu hay khối chứa bảng FAT / i-node.</p></div><div class="card"><span class="card-tag">Nguyên nhân 3</span><h3>Lỗi phần mềm / Người dùng</h3><p>Lỗi trình điều khiển, virus hoặc thao tác xóa nhầm tệp hệ thống quan trọng.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Xử lý khối đĩa hỏng (Bad Blocks)" data-narr="Biện pháp đầu tiên để bảo vệ tính toàn vẹn là xử lý các khối đĩa hỏng. Ở tầng phần cứng, ổ đĩa tự ánh xạ khối hỏng sang các cung dự phòng; còn ở tầng phần mềm, hệ thống file gom mọi khối hỏng vào một tệp ẩn đánh dấu đã dùng để không bao giờ cấp phát cho dữ liệu mới.">
+<span class="kicker">Toàn vẹn phần cứng</span>
+<h2>Biện pháp 1: Phát hiện và cô lập Khối hỏng (Bad Blocks)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Xử lý ở mức phần cứng (Controller)</b><span class="sub">Ổ đĩa hiện đại dự phòng sẵn các sector thay thế (spare sectors); khi phát hiện sector hỏng, bộ điều khiển tự động ánh xạ lại sang sector dự phòng.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Xử lý ở mức phần mềm (Hệ thống file)</b><span class="sub">Gom tất cả các khối hỏng vào một file ẩn đặc biệt (Bad Block File) và đánh dấu là đã dùng trong bảng bit/FAT để hệ thống không bao giờ cấp phát chúng cho file mới.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Kiểm tra tính nhất quán khối và thư mục (fsck / chkdsk)" data-narr="Khi máy tính tắt đột ngột, công cụ như fsck hay chkdsk kiểm tra tính nhất quán ở hai mức. Ở mức khối, nó kiểm tra xem có khối nào bị mất tích hay bị hai file dùng trùng không. Ở mức thư mục, nó đối chiếu bộ đếm liên kết của từng i-node để sửa sai và cứu các tệp mồ côi.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Biện pháp 2: Chương trình kiểm tra nhất quán (fsck trên Linux, chkdsk trên Windows)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Kiểm tra mức Khối (Block Consistency)</span><h3>Lập 2 bảng đếm cho mọi khối đĩa</h3><ul><li>Bảng 1: Đếm số lần khối xuất hiện trong các file (qua i-node). Bảng 2: Đếm số lần khối xuất hiện trong danh sách trống.</li><li>Trạng thái chuẩn: mỗi khối có (Dùng = 1, Trống = 0) hoặc (Dùng = 0, Trống = 1).</li><li>Khối mất tích (0, 0) → Đưa lại vào danh sách trống. Khối trùng lặp (2, 0) → Sao chép dữ liệu sang khối mới và cảnh báo!</li></ul></div><div class="cmp-col alt"><span class="card-tag">Kiểm tra mức File / Thư mục</span><h3>Đối chiếu số liên kết (Link Count)</h3><ul><li>Duyệt toàn bộ cây thư mục từ gốc, đếm số mục nhập trỏ tới từng i-node.</li><li>So sánh số đếm thực tế với trường link count lưu trong i-node.</li><li>Nếu lệch nhau → cập nhật lại link count; nếu có file mồ côi không thư mục nào trỏ tới → đưa vào thư mục /lost+found.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Bốn trường hợp kiểm tra tính nhất quán khối đĩa" data-narr="Khi kiểm tra tính toàn vẹn mức khối, một khối hợp lệ phải xuất hiện đúng một lần ở bảng đang dùng hoặc bảng trống. Nếu đều bằng không là khối mất tích, chỉ cần trả về danh sách trống; nghiêm trọng nhất là khối bị hai file cùng trỏ tới, cần sao chép tách riêng và báo người dùng.">
+<span class="kicker">Minh họa Hình 4.29 Bài giảng</span>
+<h2>Bốn trạng thái của một khối đĩa khi chạy kiểm tra nhất quán</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Trạng thái</th><th>Đếm trong File</th><th>Đếm trong DS Trống</th><th>Cách hệ thống sửa chữa</th></tr></thead><tbody><tr><td>1. Nhất quán (Chuẩn)</td><td>1 hoặc 0</td><td>0 hoặc 1 (tổng = 1)</td><td>Bình thường, không cần sửa</td></tr><tr><td>2. Khối bị mất tích</td><td>0</td><td>0</td><td>Thêm khối bị sót vào danh sách trống</td></tr><tr><td>3. Trùng trong DS trống</td><td>0</td><td>2 (lớn hơn 1)</td><td>Xây dựng lại danh sách trống loại bỏ bản trùng</td></tr><tr><td>4. Trùng ở 2 file (Nguy hiểm)</td><td>2</td><td>0</td><td>Cấp khối trống mới, chép nội dung cho 1 file, báo người dùng kiểm tra</td></tr></tbody></table></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Hệ thống file ghi nhật ký (Journaling — NTFS, Ext4)" data-narr="Quét toàn bộ ổ đĩa dung lượng lớn bằng fsck mất rất nhiều thời gian. Vì vậy các hệ thống file hiện đại như NTFS và Ext4 dùng kỹ thuật ghi nhật ký Journaling: ghi trước mọi thay đổi vào sổ nhật ký, giúp khi mất điện chỉ cần phát lại các giao dịch hoàn chỉnh và phục hồi trong vài giây." data-anim="flow">
+<span class="kicker">Công nghệ hiện đại</span>
+<h2>Biện pháp 3: Ghi nhật ký (Journaling) — Phục hồi siêu nhanh sau mất điện</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>Vấn đề của fsck</h3><p>Với ổ đĩa nhiều Terabyte, quét toàn bộ đĩa bằng fsck sau khi mất điện có thể mất hàng giờ đồng hồ!</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>1. Ghi trước vào Nhật ký (Log)</h3><p>Mọi thay đổi siêu dữ liệu (tạo/xóa file, sửa thư mục) được ghi thành 1 giao dịch vào vùng Nhật ký (Journal) trước.</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>2. Đánh dấu Commit</h3><p>Sau khi ghi đủ giao dịch vào Journal, ghi cờ xác nhận (Commit) rồi mới áp dụng dần vào cấu trúc đĩa chính.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>3. Phục hồi sau sự cố</h3><p>Khi bật lại máy: chỉ cần đọc Journal! Giao dịch đã Commit thì chạy lại (Redo), giao dịch dở dang thì bỏ qua → phục hồi chỉ trong vài giây!</p></div></div>
+<div class="takeaway"><b>Điểm cốt lõi:</b> Mọi hệ thống file hiện đại (NTFS của Windows, Ext3/Ext4 của Linux, APFS của macOS) đều sử dụng Journaling.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Sao lưu định kỳ (Backup) và Lưu trữ dự phòng RAID" data-narr="Để bảo vệ dữ liệu trước hỏng hóc phần cứng nghiêm trọng hoặc xóa nhầm, người quản trị kết hợp hai lá chắn cuối cùng: sao lưu định kỳ toàn bộ hoặc tăng dần sang thiết bị ngoài, và sử dụng mảng đĩa dự phòng RAID như RAID một hay RAID năm trên máy chủ.">
+<span class="kicker">An toàn dữ liệu dài hạn</span>
+<h2>Sao lưu dữ liệu (Backup) và Công nghệ ổ đĩa dự phòng (RAID)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Sao lưu (Backup)</span><h3>Chống mất dữ liệu do xóa nhầm &amp; thiên tai</h3><ul><li>Sao lưu toàn bộ (Full Backup): chép toàn bộ hệ thống định kỳ (ví dụ cuối tuần).</li><li>Sao lưu tăng dần (Incremental Backup): chỉ chép những file thay đổi kể từ lần sao lưu gần nhất → nhanh và tiết kiệm.</li><li>Phục hồi an toàn ngay cả khi toàn bộ ổ đĩa hỏng vật lý hoặc bị mã độc.</li></ul></div><div class="cmp-col alt"><span class="card-tag">RAID (Redundant Array of Independent Disks)</span><h3>Dư thừa phần cứng nhiều ổ đĩa</h3><ul><li>RAID 0 (Striping): chia dải tăng tốc tối đa nhưng KHÔNG có dự phòng.</li><li>RAID 1 (Mirroring): nhân bản gương 2 ổ đĩa, chịu hỏng 1 ổ an toàn tuyệt đối.</li><li>RAID 5 / RAID 10: kết hợp tốc độ cao và khả năng chịu lỗi ổ đĩa cho máy chủ.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Tối ưu hiệu năng: Bộ đệm khối &amp; Đọc trước" data-narr="Bên cạnh tính toàn vẹn, hệ thống file còn tối ưu tốc độ bằng bộ đệm khối trong RAM, kỹ thuật đọc trước cho truy cập tuần tự và cách bố trí i-node gần khối dữ liệu để giảm tối đa thời gian di chuyển đầu đọc đĩa.">
+<span class="kicker">Hiệu năng I/O đĩa</span>
+<h2>Ba kỹ thuật tăng tốc Hệ thống file trong thực tế</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Bộ nhớ đệm khối (Block / Buffer Cache)</b><span class="sub">Giữ các khối đĩa vừa truy cập trong RAM; nếu tiến trình đọc lại sẽ trả ngay từ RAM không cần chạm đĩa. Dùng chính sách Write-through (an toàn) hoặc Write-back (nhanh, cần định kỳ sync).</span></span></li><li><span class="idx">2</span><span class="txt"><b>Đọc trước khối (Block Read Ahead)</b><span class="sub">Khi phát hiện file đang được đọc tuần tự, hệ điều hành chủ động nạp sẵn các khối kế tiếp vào cache trước khi ứng dụng kịp yêu cầu.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Giảm chuyển động đầu đọc đĩa</b><span class="sub">Đặt i-node nằm gần các khối dữ liệu của cùng nhóm khối (Block Group trong Linux Ext) để rút ngắn thời gian di chuyển đầu từ.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Bảng so sánh Hard Link và Symbolic Link" data-narr="Một điểm rất hay được hỏi kèm trong phần thư mục đồ thị là phân biệt Hard Link và Symbolic Link. Hard Link trỏ thẳng tới cùng i-node nên xóa tên gốc dữ liệu vẫn còn, nhưng không vượt qua phân vùng khác. Còn Symbolic Link chỉ lưu đường dẫn nên trỏ qua phân vùng khác được nhưng sẽ bị gãy nếu file gốc bị xóa.">
+<span class="kicker">Câu hỏi phụ hay gặp</span>
+<h2>So sánh chi tiết Hard Link và Symbolic (Soft) Link</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Tiêu chí</th><th>Hard Link</th><th>Symbolic / Soft Link</th></tr></thead><tbody><tr><td>Bản chất</td><td>Một mục thư mục mới trỏ TỚI CÙNG số i-node</td><td>Một file riêng biệt (i-node riêng) chứa chuỗi đường dẫn tới file đích</td></tr><tr><td>Xóa tên gốc</td><td>Dữ liệu VẪN CÒN cho tới khi link count = 0</td><td>Link bị hỏng (dangling / broken link)!</td></tr><tr><td>Liên kết qua phân vùng khác</td><td>KHÔNG (vì số i-node chỉ có nghĩa trong 1 phân vùng)</td><td>CÓ (vì chỉ lưu đường dẫn)</td></tr><tr><td>Liên kết tới thư mục</td><td>Thường bị cấm (tránh tạo chu trình)</td><td>ĐƯỢC PHÉP</td></tr></tbody></table></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Điều gì thực sự xảy ra khi bạn xóa một File?" data-narr="Khi bạn bấm xóa một file, hệ điều hành không xóa trắng từng byte dữ liệu trên đĩa vì quá chậm. Nó chỉ gỡ tên khỏi thư mục, giảm bộ đếm liên kết, và đánh dấu các khối đó thành trạng thái trống trong bảng bit hoặc FAT. Đó là lý do phần mềm cứu dữ liệu vẫn khôi phục được nếu chưa bị ghi đè." data-anim="flow">
+<span class="kicker">Hiểu sâu bản chất</span>
+<h2>Điều gì thực sự xảy ra trên đĩa khi bạn xóa một File?</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>1. Xóa mục thư mục</h3><p>Hệ điều hành gỡ bỏ tên file khỏi thư mục chứa nó.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>2. Giảm Link Count</h3><p>Giảm bộ đếm liên kết trong i-node đi 1. Nếu vẫn &gt; 0 thì dừng lại (còn tên khác đang dùng).</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>3. Kiểm tra Open Count</h3><p>Nếu đang có tiến trình mở file, chờ tiến trình đóng xong mới giải phóng đĩa.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>4. Đánh dấu khối trống</h3><p>Chỉ đánh dấu các khối của file là TRỐNG trong Bitmap/FAT — dữ liệu cũ trên đĩa chưa bị ghi đè ngay (lý do phần mềm cứu dữ liệu khôi phục được!).</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Ôn thi tự luận Chương 4 (Phần 1): File &amp; Thao tác mở file" data-narr="Hãy điểm lại các câu hỏi tự luận trọng tâm đầu tiên của Chương bốn: nêu rõ ý nghĩa của thao tác mở file, so sánh hai cách tổ chức mục nhập bên trong thư mục, và phân tích ưu nhược điểm của bốn cấu trúc thư mục.">
+<span class="kicker">Câu hỏi ôn thi (1/3)</span>
+<h2>Các câu hỏi trọng tâm về File và Thư mục</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Câu 1: Ý nghĩa của thao tác mở file (open)?</b><span class="sub">Trình bày đủ: duyệt cây thư mục và kiểm tra quyền ĐÚNG 1 lần, nạp FCB vào bảng file mở trong RAM và trả về fd để các thao tác read/write sau chạy cực nhanh và dễ đồng bộ.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Câu 2: Hai cách tổ chức bên trong thư mục?</b><span class="sub">So sánh lưu trực tiếp thuộc tính trong thư mục (FAT) với lưu tên + con trỏ i-node (UNIX/Linux).</span></span></li><li><span class="idx">3</span><span class="txt"><b>Câu 3: Phân biệt 4 cấu trúc thư mục?</b><span class="sub">1 mức (trùng tên), 2 mức (tách user nhưng không có thư mục con), Cây (tổ chức tốt, khó chia sẻ), Đồ thị không chu trình (chia sẻ qua link, cần tránh chu trình).</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Ôn thi tự luận Chương 4 (Phần 2): Cấp phát &amp; Không gian trống" data-narr="Ba câu hỏi trọng tâm tiếp theo là: so sánh bốn phương pháp cấp phát không gian cho file, giải thích cách i-node nhiều mức xử lý tốt cả file nhỏ lẫn file cực lớn, và so sánh ba phương pháp quản lý không gian trống trên đĩa.">
+<span class="kicker">Câu hỏi ôn thi (2/3)</span>
+<h2>Các câu hỏi trọng tâm về Cấp phát đĩa và Không gian trống</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Câu 4: So sánh 4 phương pháp cấp phát đĩa?</b><span class="sub">Kẻ bảng rõ 5 tiêu chí: phân mảnh ngoài, truy cập tuần tự, truy cập trực tiếp, mở rộng file và chi phí bộ nhớ (Liên tiếp, Liên kết, FAT, i-node).</span></span></li><li><span class="idx">2</span><span class="txt"><b>Câu 5: Cấu trúc i-node giải quyết bài toán file nhỏ và lớn ra sao?</b><span class="sub">12 con trỏ trực tiếp cho file nhỏ (truy cập 1 bước), kết hợp gián tiếp cấp 1, 2, 3 để mở rộng tới hàng Terabyte.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Câu 6: So sánh 3 cách quản lý không gian trống?</b><span class="sub">Bảng bit (tìm liên tiếp nhanh, tốn RAM theo dung lượng đĩa), Danh sách liên kết (không tốn chỗ riêng, chậm tìm liên tiếp), Danh sách vùng trống (gọn khi ít phân mảnh).</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Ôn thi tự luận Chương 4 (Phần 3): Truy cập &amp; Toàn vẹn" data-narr="Hai câu hỏi chốt cuối cùng của Chương bốn là so sánh kiểm soát truy cập bằng mật khẩu với danh sách quản lý truy cập ACL, và trình bày bốn cơ chế bảo vệ tính toàn vẹn của hệ thống file.">
+<span class="kicker">Câu hỏi ôn thi (3/3)</span>
+<h2>Các câu hỏi trọng tâm về Bảo mật và Toàn vẹn hệ thống file</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Câu 7: So sánh kiểm soát truy cập bằng Mật khẩu và ACL?</b><span class="sub">Mật khẩu đơn giản nhưng khó nhớ và khó phân quyền chi tiết; ACL linh hoạt đến từng user/group nhưng tốn bộ nhớ hơn (UNIX rút gọn thành 9 bit rwx).</span></span></li><li><span class="idx">2</span><span class="txt"><b>Câu 8: Làm sao đảm bảo tính toàn vẹn của hệ thống file?</b><span class="sub">Trình bày đủ 4 lớp bảo vệ: quản lý khối hỏng (Bad Blocks), kiểm tra nhất quán khối &amp; thư mục (fsck/chkdsk), ghi nhật ký giao dịch (Journaling) và sao lưu định kỳ / RAID.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Bức tranh tổng thể môn Hệ điều hành: Chương 1" data-narr="Trước khi khép lại bộ video, hãy ghép nối bức tranh tổng thể cả bốn chương môn Hệ điều hành. Chương một đặt nền móng về vai trò, lời gọi hệ thống, đa chương trình, hai chế độ bảo vệ và kiến trúc nhân.">
+<span class="kicker">Liên kết 4 Chương</span>
+<h2>Mảnh ghép 1: Tổng quan Hệ điều hành</h2>
+<div class="callout-box"><div class="main-point">Hệ điều hành đóng vai trò Máy mở rộng và Bộ quản lý tài nguyên; bảo vệ hệ thống bằng 2 chế độ CPU (Nhân &amp; Người dùng) và giao tiếp qua Lời gọi hệ thống.</div><div class="note-foot">Kiến trúc tổ chức nhân quyết định sự đánh đổi giữa Hiệu năng (Nguyên khối) và Độ tin cậy (Vi nhân).</div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Bức tranh tổng thể môn Hệ điều hành: Chương 2" data-narr="Chương hai giải quyết bài toán chia sẻ CPU thông qua tiến trình, luồng, năm thuật toán điều độ, cùng các công cụ đồng bộ hóa đoạn nguy hiểm và lý thuyết xử lý bế tắc.">
+<span class="kicker">Liên kết 4 Chương</span>
+<h2>Mảnh ghép 2: Quản lý Tiến trình &amp; Đồng bộ hóa</h2>
+<div class="callout-box"><div class="main-point">Biến CPU vật lý thành nhiều Tiến trình và Dòng thực thi chạy đồng thời nhờ Điều độ CPU (FCFS, SJF, SRTF, Priority, RR), bảo vệ dữ liệu chung bằng Semaphore/Monitor và xử lý Bế tắc bằng Banker.</div><div class="note-foot">Đừng quên phân biệt rạch ròi Bế tắc (Deadlock) với Đói (Starvation)!</div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Bức tranh tổng thể môn Hệ điều hành: Chương 3" data-narr="Chương ba giải quyết bài toán quản lý RAM và mở rộng thành bộ nhớ ảo bằng phân trang, TLB, nạp trang theo nhu cầu và bốn thuật toán thay thế trang, đi kèm ba dạng bài tập tính toán trọng tâm.">
+<span class="kicker">Liên kết 4 Chương</span>
+<h2>Mảnh ghép 3: Quản lý Bộ nhớ &amp; Bộ nhớ ảo</h2>
+<div class="callout-box"><div class="main-point">Biến RAM vật lý hữu hạn thành không gian Bộ nhớ ảo rộng lớn, cô lập nhờ MMU, Phân trang, TLB, Nạp trang theo nhu cầu và các thuật toán thay thế trang (OPT, FIFO, LRU, Clock).</div><div class="note-foot">Chắc tay 3 dạng bài tập: Tính bit &amp; dịch địa chỉ, Mô phỏng thay thế trang, Cấp phát Fit &amp; Buddy!</div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Bức tranh tổng thể môn Hệ điều hành: Chương 4" data-narr="Và Chương bốn hoàn thiện mảnh ghép lưu trữ lâu dài: tổ chức file và thư mục, cấp phát đĩa bằng FAT và i-node, quản lý không gian trống, phân quyền ACL và đảm bảo toàn vẹn bằng Journaling.">
+<span class="kicker">Liên kết 4 Chương</span>
+<h2>Mảnh ghép 4: Hệ thống File</h2>
+<div class="callout-box"><div class="main-point">Biến ổ đĩa vật lý thành cây File và Thư mục bền vững, cấp phát tối ưu bằng i-node/FAT, quản lý vùng trống bằng Bitmap, phân quyền bằng ACL và bảo vệ toàn vẹn bằng Journaling.</div><div class="note-foot">Bốn trụ cột CPU – Bộ nhớ – Đồng bộ – Lưu trữ tạo nên toàn bộ bức tranh một Hệ điều hành hiện đại.</div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Chiến lược ôn thi tự luận đạt điểm cao" data-narr="Để đạt điểm cao bài thi tự luận Hệ điều hành, hãy mở đầu bằng đúng từ khóa định nghĩa, kẻ bảng rõ ràng cho mọi câu hỏi so sánh, vẽ sơ đồ minh họa ngắn gọn cho các cơ chế, và luôn kiểm tra chéo lại mọi bước tính toán trong bài tập.">
+<span class="kicker">Mẹo vào phòng thi</span>
+<h2>Bốn bí quyết trình bày bài thi tự luận Hệ điều hành đạt điểm tối đa</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Luôn mở đầu bằng định nghĩa ngắn gọn, đúng từ khóa</b><span class="sub">Ví dụ: Tiến trình là thực thể tích cực; Bế tắc cần đồng thời 4 điều kiện; Phân mảnh ngoài là vùng trống không liền kề.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Kẻ bảng khi gặp câu hỏi So sánh</b><span class="sub">So sánh Nguyên khối–Phân lớp–Vi nhân, Phân trang–Phân đoạn, hay 4 cách cấp phát đĩa bằng bảng luôn rõ ràng và dễ chấm điểm tối đa.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Vẽ sơ đồ minh họa khi cần</b><span class="sub">Giản đồ 5 trạng thái tiến trình, biểu đồ Gantt, sơ đồ dịch địa chỉ MMU/Bảng trang giúp bài làm nổi bật và thuyết phục.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Kiểm tra chéo mọi phép tính bài tập</b><span class="sub">Kiểm tra tổng độ dài Gantt, tổng Hit + Fault = độ dài chuỗi, và kiểm tra điều kiện gộp anh em trong Buddy.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Kiểm soát truy cập, Tính toàn vẹn &amp; Tổng kết" data-title="Trọn bộ 4 video bài giảng Hệ điều hành" data-narr="Như vậy bạn đã đi qua trọn vẹn cả bốn video bài giảng Hệ điều hành với tổng cộng hơn hai trăm năm mươi slide bám sát đề cương ôn tập. Bạn có thể mở lại bất kỳ chương nào để nghe ôn nhanh trước ngày thi." data-anim="pillars">
+<span class="kicker">Trọn bộ tài liệu</span>
+<h2>Trọn bộ 4 Video bài giảng Ôn tập môn Hệ điều hành</h2>
+<div class="grid"><div class="card"><span class="card-tag">chapter1.html</span><h3>Chương 1 • 62 slide</h3><p>Tổng quan về Hệ điều hành, dịch vụ, lời gọi hệ thống, khởi động, đa chương và kiến trúc nhân.</p></div><div class="card"><span class="card-tag">chapter2.html</span><h3>Chương 2 • 66 slide</h3><p>Tiến trình, luồng, điều độ CPU (Gantt), đoạn nguy hiểm, Peterson, Semaphore, Monitor và Bế tắc.</p></div><div class="card"><span class="card-tag">chapter3.html</span><h3>Chương 3 • 66 slide</h3><p>Quản lý bộ nhớ, Buddy, phân trang, TLB, bộ nhớ ảo, thay thế trang và 3 dạng bài tập giải mẫu.</p></div><div class="card"><span class="card-tag">chapter4.html</span><h3>Chương 4 • 62 slide</h3><p>Hệ thống file, thư mục, cấp phát đĩa (FAT, i-node), quản lý vùng trống, ACL và toàn vẹn dữ liệu.</p></div></div>
+</section>
+<section class="slide slide-hero" data-dur="6500" data-sec="Hoàn thành Chương 4" data-title="Hoàn thành Chương 4 &amp; Toàn bộ môn Hệ điều hành" data-narr="Chúc mừng bạn đã hoàn thành sáu mươi hai slide của Chương bốn và trọn bộ bốn chương môn Hệ điều hành. Chúc bạn ôn thi thật tự tin và đạt kết quả xuất sắc trong kỳ thi sắp tới.">
+<span class="hero-badge">HOÀN THÀNH CHƯƠNG 4 • TRỌN BỘ OS</span>
+<h1>Chúc mừng bạn đã hoàn thành toàn bộ Ôn tập Hệ điều hành!</h1>
+<div class="divider"></div>
+<p class="lead">Bạn có thể mở Mục lục (☰) để xem lại các bảng so sánh FAT/i-node, Bitmap hay ACL bất cứ lúc nào. Chúc bạn ôn tập thật hiệu quả và đạt điểm cao!</p>
+<div class="hero-meta"><span class="pill">62 slide hoàn chỉnh</span><span class="pill">Đủ 5 mục Đề cương Chương 4</span><span class="pill">Hoàn thành cả 4 Chương OS</span></div>
+</section>
+</div>
+<div id="ctrl">
+  <button id="prev" aria-label="Slide trước" title="Slide trước (←)">◀</button>
+  <button id="play" aria-label="Phát hoặc dừng" title="Phát / Tạm dừng (Space)">❚❚</button>
+  <button id="next" aria-label="Slide sau" title="Slide sau (→)">▶</button>
+  <div id="prog-wrap" title="Bấm để chuyển nhanh theo tiến độ">
+    <div id="prog-total"><div id="fill-total"></div></div>
+    <div id="prog"><div id="fill"></div></div>
+  </div>
+  <div id="num"></div>
+  <button id="mute" aria-label="Bật hoặc tắt giọng đọc" title="Bật / Tắt giọng đọc">🔊</button>
+  <button id="toc-btn" aria-label="Danh sách slide" title="Mục lục slide">☰</button>
+</div>
+<div id="drawer" aria-hidden="true">
+  <div id="drawer-head">
+    <span>Mục lục slide (62 slide)</span>
+    <button id="drawer-close" aria-label="Đóng mục lục">✕</button>
+  </div>
+  <div id="drawer-list"></div>
+</div>
+<div id="start">
+  <span class="hero-badge">Chương 4 • HỆ ĐIỀU HÀNH • 62 SLIDE</span>
+  <h1>Chương 4: Hệ thống File</h1>
+  <p>Tổng hợp trọn vẹn theo Đề cương môn Hệ điều hành — Khái niệm file, tổ chức thư mục, 4 phương pháp cấp phát đĩa, quản lý không gian trống, ACL và toàn vẹn dữ liệu.</p>
+  <button id="go">Bắt đầu xem</button>
+  <p class="cap">Video có giọng đọc tiếng Việt dùng giọng có sẵn trên trình duyệt hoặc thiết bị của bạn. Bật loa trước khi xem.</p>
+</div>
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var LANG='vi-VN';
+var PHON={"os": "ô ét", "cpu": "xê pê u", "ram": "ram", "rom": "rom", "bios": "bai ót", "uefi": "u e ép i", "mbr": "em bi a", "bootloader": "bút lốt đơ", "bootstrap": "bút tráp", "post": "pốt", "i/o": "ai ô", "io": "ai ô", "dma": "đê em ây", "api": "ây pi ai", "posix": "pô xích", "win32": "win ba hai", "cli": "xê lờ i", "gui": "gờ u i", "shell": "seo", "bash": "bát", "kernel": "cơ nồ", "microkernel": "mai cờ rô cơ nồ", "monolithic": "mô nô li thíc", "exokernel": "ếch xô cơ nồ", "syscall": "xít côn", "system call": "xít tầm côn", "system calls": "xít tầm côn", "trap": "tráp", "interrupt": "in tơ rắp", "hal": "hát a lờ", "dll": "đê lờ lờ", "unix": "u ních", "linux": "li nức", "minix": "mi ních", "windows": "win đâu", "ms-dos": "em ét đót", "dos": "đót", "mac os x": "mác ô ét mười", "macos": "mác ô ét", "android": "an đờ roi", "ios": "ai ô ét", "symbian": "xim bi ân", "ibm": "ai bi em", "intel": "in theo", "eniac": "e ni ắc", "wimp": "wim", "pc": "pê xê", "pcb": "pê xê bê", "pid": "pê ai đi", "tcb": "tê xê bê", "new": "niu", "ready": "rét đi", "running": "răn ning", "waiting": "uây ting", "blocked": "bờ lốc", "terminated": "tơ mi nây tựt", "context switch": "con tếch xờ uých", "dispatcher": "đít pát chơ", "heap": "híp", "stack": "xờ tắc", "text": "tếch", "data": "đây ta", "fork": "phóc", "exec": "ếch xéc", "wait": "uây", "exit": "ếch xít", "thread": "thờ rét", "threads": "thờ rét", "multithreading": "man ti thờ rét đinh", "pthreads": "pê thờ rét", "rpc": "a pê xê", "smp": "ét em pê", "amdahl": "am đan", "fcfs": "ép xê ép ét", "fifo": "phai phô", "sjf": "ét giây ép", "srtf": "ét a tê ép", "round robin": "rao rô bin", "rr": "a a", "gantt": "gan", "quantum": "quan tâm", "preemptive": "pờ ri em típ", "non-preemptive": "non pờ ri em típ", "multilevel queue": "man ti le vồ kiu", "multilevel feedback queue": "man ti le vồ phít bách kiu", "aging": "ây dinh", "ipc": "ai pê xê", "shared memory": "se me mô ri", "message passing": "mét xít pát xinh", "race condition": "rây con đi sần", "critical section": "cờ ri ti cồ xéc sần", "mutual exclusion": "miu tru ồ ích cờ lu dần", "progress": "pờ rô gờ rét", "bounded waiting": "bao đựt uây ting", "peterson": "pi tơ xơn", "test_and_set": "tét en xét", "test and set": "tét en xét", "compare_and_swap": "com pe en xờ oáp", "atomic": "a tô mích", "busy waiting": "bi di uây ting", "spinlock": "xờ pin lốc", "mutex": "miu tếch", "semaphore": "xê ma pho", "semaphores": "xê ma pho", "signal": "xích nồ", "monitor": "mo ni tơ", "producer": "pờ rô điêu xơ", "consumer": "con xiu mơ", "buffer": "bắp phơ", "deadlock": "đét lốc", "starvation": "xờ ta vây sần", "banker": "banh cơ", "safe state": "xếp xờ tết", "rag": "a ây gi", "mmu": "em em u", "base": "bây", "limit": "li mít", "relocation": "ri lô cây sần", "buddy": "bắt đi", "first fit": "phớt phít", "best fit": "bét phít", "worst fit": "uốt phít", "next fit": "nếch phít", "compaction": "com pắc sần", "paging": "pây dinh", "segmentation": "xéc men tây sần", "page": "pây", "frame": "phờ rêm", "offset": "óp xét", "page table": "pây tây bồ", "ptbr": "pê tê bê a", "tlb": "tê lờ bê", "hit ratio": "hít rây si ô", "hit": "hít", "miss": "mít", "eat": "i ây ti", "dynamic loading": "đai na mích lốt đinh", "dynamic linking": "đai na mích linh kinh", "shared library": "se lai bờ ra ri", "virtual memory": "vơ tru ồ me mô ri", "demand paging": "đi man pây dinh", "page fault": "pây phôn", "valid": "va lít", "invalid": "in va lít", "dirty bit": "đơ ti bít", "modify bit": "mo đi phai bít", "prepaging": "pờ ri pây dinh", "opt": "ô pê tê", "optimal": "óp ti mồ", "lru": "lờ a u", "clock": "cờ lốc", "second chance": "xê cần chan", "belady": "bê la đi", "thrashing": "thờ rát sinh", "working set": "uốc kinh xét", "swap": "xờ oáp", "bit": "bít", "byte": "bai", "kb": "ki lô bai", "mb": "mê ga bai", "gb": "gi ga bai", "file": "phai", "fcb": "ép xê bê", "fat": "phát", "fat16": "phát mười sáu", "fat32": "phát ba hai", "ntfs": "en tê ép ét", "ext4": "ếch xờ tê bốn", "inode": "ai nốt", "i-node": "ai nốt", "bitmap": "bít máp", "bit vector": "bít véc tơ", "free list": "phờ ri lít", "acl": "ây xê lờ", "chmod": "xê hát mốt", "fsck": "ép ét xê ca", "chkdsk": "chếch đít", "journaling": "giơ nơ linh", "raid": "rết", "mount": "mao", "symlink": "xim linh", "hard link": "hát linh", "soft link": "xóp linh", "eof": "i ô ép", "open": "ô pần", "read": "rít", "write": "rai", "close": "cờ lâu", "seek": "xích", "lseek": "eo xích", "metadata": "mê ta đây ta", "cluster": "cờ lát tơ", "sector": "xéc tơ", "block": "bờ lốc", "dijkstra": "đai xờ tra"};
+var ANIMS={
+  timeline:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.t-item');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},450+i*1300)});
+  },
+  flow:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.f-step');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},450+i*1250)});
+  },
+  pillars:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.card');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},400+i*1150)});
+  },
+  bars:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.bar-seg');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},350+i*900)});
+  }
+};
+
+var cur=0,playing=false,started=false,speechDone=true,muted=false,tok=0,t0=0,elapsed=0,timers=[],audio=null;
+var synth=window.speechSynthesis,voice=null,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pickVoice(){
+  if(!synth)return;
+  var v=synth.getVoices();
+  voice=null;
+  for(var i=0;i<v.length;i++){
+    if(v[i].lang&&v[i].lang.toLowerCase().indexOf(LANG.slice(0,2).toLowerCase())===0){voice=v[i];break}
+  }
+}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function dur(i){return +slides[i].dataset.dur||6500}
+var keys=Object.keys(PHON).sort(function(a,b){return b.length-a.length}),re=null;
+if(keys.length)re=new RegExp('(?<![\\p{L}\\p{N}])('+keys.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')(?![\\p{L}\\p{N}])','giu');
+function phonetic(t){return re?t.replace(re,function(w){return PHON[w.toLowerCase()]||w}):t}
+
+var dList=document.getElementById('drawer-list');
+var dItems=[];
+slides.forEach(function(s,i){
+  var btn=document.createElement('button');
+  btn.className='d-item';
+  var title=s.dataset.title||('Slide '+(i+1));
+  btn.innerHTML='<span class="d-n">'+(i+1)+'</span><span>'+title+'</span>';
+  btn.onclick=function(){closeDrawer();show(i)};
+  dList.appendChild(btn);
+  dItems.push(btn);
+});
+function closeDrawer(){
+  var d=document.getElementById('drawer');
+  d.classList.remove('open');
+  d.setAttribute('aria-hidden','true');
+}
+
+function speak(){
+  speechDone=true;tok++;
+  if(audio){audio.pause();audio=null}
+  if(synth)synth.cancel();
+  if(!started||muted)return;
+  var s=slides[cur],mine=tok;
+  function fin(){if(tok===mine)speechDone=true}
+  if(s.dataset.audio){
+    audio=new Audio(s.dataset.audio);speechDone=false;audio.onended=fin;audio.onerror=fin;
+    if(playing)audio.play().catch(fin);
+    return;
+  }
+  if(!synth||!s.dataset.narr)return;
+  var u=new SpeechSynthesisUtterance(phonetic(s.dataset.narr));
+  u.lang=LANG;if(voice)u.voice=voice;u.rate=.98;
+  speechDone=false;u.onend=u.onerror=fin;
+  synth.speak(u);
+  if(!playing)synth.pause();
+}
+function show(n){
+  cur=(n+slides.length)%slides.length;
+  slides.forEach(function(s,i){s.classList.toggle('on',i===cur)});
+  dItems.forEach(function(b,i){b.classList.toggle('active',i===cur)});
+  timers.forEach(clearTimeout);timers=[];
+  elapsed=0;t0=performance.now();
+  document.getElementById('num').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('fill-total').style.width=((cur+1)/slides.length*100)+'%';
+  var sec=slides[cur].dataset.sec;
+  if(sec)document.getElementById('crumb').textContent=sec;
+  var a=slides[cur].dataset.anim;if(a&&ANIMS[a])ANIMS[a](later,reduce);
+  speak();
+}
+function setPlay(){document.getElementById('play').textContent=playing?'❚❚':'▶'}
+function tick(now){
+  if(playing){
+    elapsed+=now-t0;
+    if(elapsed>=dur(cur)&&speechDone){
+      if(cur<slides.length-1)show(cur+1);
+      else{playing=false;setPlay()}
+    }
+  }
+  t0=now;
+  document.getElementById('fill').style.width=Math.min(100,elapsed/dur(cur)*100)+'%';
+  requestAnimationFrame(tick);
+}
+document.getElementById('play').onclick=function(){
+  if(!started)return;
+  if(!playing&&cur===slides.length-1&&elapsed>=dur(cur)&&speechDone){playing=true;setPlay();show(0);return}
+  playing=!playing;setPlay();
+  if(audio){if(playing)audio.play();else audio.pause()}
+  else if(synth&&!muted){if(playing)synth.resume();else synth.pause()}
+};
+document.getElementById('mute').onclick=function(){
+  muted=!muted;this.textContent=muted?'🔇':'🔊';
+  if(muted){if(synth)synth.cancel();if(audio)audio.pause();speechDone=true;tok++}else speak();
+};
+document.getElementById('prev').onclick=function(){show(cur-1)};
+document.getElementById('next').onclick=function(){show(cur+1)};
+document.getElementById('go').onclick=function(){
+  started=true;playing=true;setPlay();
+  document.getElementById('start').style.display='none';show(0);
+};
+document.getElementById('toc-btn').onclick=function(){
+  var d=document.getElementById('drawer');
+  var open=!d.classList.contains('open');
+  d.classList.toggle('open',open);
+  d.setAttribute('aria-hidden',open?'false':'true');
+  if(open&&dItems[cur])dItems[cur].scrollIntoView({block:'center'});
+};
+document.getElementById('drawer-close').onclick=closeDrawer;
+document.getElementById('prog-wrap').onclick=function(e){
+  var r=this.getBoundingClientRect();
+  var idx=Math.floor((e.clientX-r.left)/r.width*slides.length);
+  idx=Math.max(0,Math.min(slides.length-1,idx));
+  show(idx);
+};
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeDrawer();
+  else if(e.key==='ArrowRight')show(cur+1);
+  else if(e.key==='ArrowLeft')show(cur-1);
+  else if(e.key===' '&&started){e.preventDefault();document.getElementById('play').click()}
+});
+show(0);setPlay();t0=performance.now();requestAnimationFrame(tick);
+document.getElementById('go').focus();
+})();
+</script>
+</body>
+</html>

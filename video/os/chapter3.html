@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chương 3: Quản lý Bộ nhớ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F7FA;
+  --panel:#FFFFFF;
+  --panel-alt:#E9EFF6;
+  --ink:#0F172A;
+  --muted:#475569;
+  --accent:#0369A1;
+  --accent-soft:rgba(3,105,161,.11);
+  --teal:#0D9488;
+  --teal-soft:rgba(13,148,136,.12);
+  --amber:#D97706;
+  --amber-soft:rgba(217,119,6,.13);
+  --rose:#BE123C;
+  --rose-soft:rgba(190,18,60,.11);
+  --line:#CBD5E1;
+  --code-bg:#0F172A;
+  --code-ink:#E2E8F0;
+  --shadow:0 8px 28px rgba(15,23,42,.06);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1120;
+    --panel:#111827;
+    --panel-alt:#1E293B;
+    --ink:#F1F5F9;
+    --muted:#94A3B8;
+    --accent:#38BDF8;
+    --accent-soft:rgba(56,189,248,.16);
+    --teal:#2DD4BF;
+    --teal-soft:rgba(45,212,191,.16);
+    --amber:#FBBF24;
+    --amber-soft:rgba(251,191,36,.16);
+    --rose:#FB7185;
+    --rose-soft:rgba(251,113,133,.16);
+    --line:#334155;
+    --code-bg:#020617;
+    --code-ink:#E2E8F0;
+    --shadow:0 10px 32px rgba(0,0,0,.40);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1120;
+  --panel:#111827;
+  --panel-alt:#1E293B;
+  --ink:#F1F5F9;
+  --muted:#94A3B8;
+  --accent:#38BDF8;
+  --accent-soft:rgba(56,189,248,.16);
+  --teal:#2DD4BF;
+  --teal-soft:rgba(45,212,191,.16);
+  --amber:#FBBF24;
+  --amber-soft:rgba(251,191,36,.16);
+  --rose:#FB7185;
+  --rose-soft:rgba(251,113,133,.16);
+  --line:#334155;
+  --code-bg:#020617;
+  --code-ink:#E2E8F0;
+  --shadow:0 10px 32px rgba(0,0,0,.40);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 5vw;
+  border-bottom:1px solid var(--line);
+  background:var(--panel);
+  font-size:13px;
+  color:var(--muted);
+  flex-shrink:0;
+}
+#topbar .ch-tag{
+  font-family:"Space Grotesk","Be Vietnam Pro",sans-serif;
+  font-weight:700;
+  color:var(--accent);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+#topbar .sec-crumb{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-weight:500;
+}
+#stage{
+  flex:1;
+  position:relative;
+  min-height:0;
+  overflow:hidden;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  padding:3.6vh 6vw;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  gap:2vh;
+  max-width:1160px;
+  margin:0 auto;
+  width:100%;
+  overflow-y:auto;
+}
+.slide.on{
+  display:flex;
+  animation:fadeSlide .36s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:clamp(12px,1.25vw,14px);
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.kicker::before{
+  content:"";
+  width:22px;
+  height:2px;
+  background:var(--teal);
+  display:inline-block;
+}
+h1,h2{
+  font-family:"Space Grotesk","Be Vietnam Pro",sans-serif;
+  margin:0;
+  color:var(--ink);
+}
+h1{
+  font-size:clamp(28px,4.8vw,56px);
+  line-height:1.14;
+  font-weight:700;
+  letter-spacing:-.02em;
+}
+h2{
+  font-size:clamp(22px,3.3vw,38px);
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+h3{
+  font-size:clamp(15px,1.85vw,20px);
+  line-height:1.3;
+  margin:0 0 6px;
+  font-weight:700;
+  color:var(--ink);
+}
+p,li{
+  font-size:clamp(14.5px,1.75vw,19.5px);
+  line-height:1.56;
+  margin:0;
+  color:var(--muted);
+}
+p b,li b,strong{color:var(--ink);font-weight:700}
+.lead{
+  font-size:clamp(16px,2vw,22px);
+  line-height:1.5;
+  color:var(--ink);
+  max-width:46em;
+}
+.divider{
+  width:72px;
+  height:4px;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),var(--teal));
+}
+.slide-hero{align-items:flex-start;gap:2.4vh}
+.hero-badge{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:700;
+  font-size:clamp(12px,1.35vw,14px);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.pill{
+  padding:6px 12px;
+  border-radius:8px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  font-size:clamp(12px,1.35vw,14px);
+  color:var(--muted);
+  font-weight:600;
+}
+.slide-section{align-items:flex-start}
+.sec-num{
+  font-family:"Space Grotesk","Be Vietnam Pro",sans-serif;
+  font-size:clamp(54px,9.5vw,116px);
+  font-weight:700;
+  line-height:.9;
+  color:var(--teal-soft);
+  -webkit-text-stroke:1.5px var(--teal);
+  user-select:none;
+}
+.blist{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:1.3vh;
+}
+.blist.compact{gap:.9vh}
+.blist li{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:10px;
+  padding:1.4vh 1.6vw;
+  box-shadow:var(--shadow);
+}
+.blist.compact li{padding:1vh 1.4vw;font-size:clamp(14px,1.55vw,17.5px)}
+.blist li .idx{
+  flex-shrink:0;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:13px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:2px;
+}
+.blist li .txt{flex:1;color:var(--ink)}
+.blist li .sub{display:block;font-size:.88em;color:var(--muted);margin-top:3px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:1.8vh 1.6vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.card.lit{
+  border-color:var(--accent);
+  transform:translateY(-3px);
+  box-shadow:0 12px 26px rgba(3,105,161,.16);
+}
+.card-tag{
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--teal);
+}
+.card p{font-size:clamp(13.5px,1.5vw,17px);line-height:1.5}
+.compare{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+}
+.cmp-col{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-top:4px solid var(--accent);
+  border-radius:12px;
+  padding:2vh 1.8vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.cmp-col.alt{border-top-color:var(--teal)}
+.cmp-col ul{margin:0;padding-left:1.2em;display:grid;gap:7px}
+.cmp-col li{font-size:clamp(13.5px,1.55vw,17.5px);color:var(--ink)}
+.takeaway{
+  background:var(--amber-soft);
+  border:1px solid var(--amber);
+  border-radius:10px;
+  padding:1.2vh 1.6vw;
+  font-size:clamp(13.5px,1.55vw,17px);
+  color:var(--ink);
+}
+.timeline{display:grid;gap:10px}
+.t-item{
+  display:grid;
+  grid-template-columns:minmax(95px,155px) 1fr;
+  gap:14px;
+  align-items:start;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:1.2vh 1.5vw;
+  transition:border-color .35s ease,background .35s ease,transform .35s ease;
+}
+.t-item.lit{
+  border-color:var(--accent);
+  background:var(--panel-alt);
+  transform:translateX(4px);
+}
+.t-date{
+  font-family:"JetBrains Mono",monospace;
+  font-weight:700;
+  font-size:clamp(13px,1.45vw,16.5px);
+  color:var(--accent);
+}
+.t-desc{font-size:clamp(13.5px,1.55vw,17.5px);color:var(--ink)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+.f-step{
+  flex:1 1 170px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:1.6vh 1.4vw;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  transition:border-color .35s ease,transform .35s ease,box-shadow .35s ease;
+}
+.f-step.lit{
+  border-color:var(--teal);
+  transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(13,148,136,.16);
+}
+.f-num{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;
+  font-weight:700;
+  color:var(--teal);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.f-step p{font-size:clamp(13px,1.45vw,16.5px)}
+.callout-box{
+  background:linear-gradient(135deg,var(--panel) 0%,var(--panel-alt) 100%);
+  border:1.5px solid var(--accent);
+  border-radius:14px;
+  padding:2.4vh 2.4vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.callout-box .main-point{
+  font-size:clamp(17px,2.15vw,24px);
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.42;
+}
+.formula-box,.code-box{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  background:var(--code-bg);
+  color:var(--code-ink);
+  border-radius:10px;
+  padding:1.5vh 1.8vw;
+  font-size:clamp(12.5px,1.4vw,16px);
+  line-height:1.55;
+  overflow-x:auto;
+  margin:0;
+  border:1px solid var(--line);
+}
+.note-foot{
+  font-size:clamp(13px,1.45vw,15.5px);
+  color:var(--muted);
+  border-top:1px dashed var(--line);
+  padding-top:10px;
+}
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow)}
+.os-tbl{width:100%;border-collapse:collapse;font-size:clamp(12.5px,1.4vw,16px)}
+.os-tbl th,.os-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.os-tbl th{background:var(--panel-alt);color:var(--ink);font-weight:700;white-space:nowrap}
+.os-tbl td{color:var(--ink)}
+.os-tbl tr:last-child td{border-bottom:none}
+.bar-strip{
+  display:flex;
+  width:100%;
+  border-radius:12px;
+  overflow:hidden;
+  border:1.5px solid var(--line);
+  min-height:66px;
+  box-shadow:var(--shadow);
+}
+.bar-seg{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:8px 6px;
+  border-right:1px solid rgba(255,255,255,.28);
+  text-align:center;
+  transition:transform .3s ease,filter .3s ease;
+}
+.bar-seg:last-child{border-right:none}
+.bar-seg.lit{filter:brightness(1.12);transform:scaleY(1.04)}
+.bar-lbl{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(12px,1.4vw,16px)}
+.bar-sub{font-size:clamp(11px,1.15vw,13px);opacity:.9}
+.tone-a{background:var(--accent);color:#fff}
+.tone-b{background:var(--teal);color:#fff}
+.tone-c{background:var(--amber);color:#0F172A}
+.tone-d{background:var(--rose);color:#fff}
+.tone-free{background:var(--panel-alt);color:var(--muted);border:1px dashed var(--line)}
+.bar-ticks{
+  display:flex;
+  justify-content:space-between;
+  font-family:"JetBrains Mono",monospace;
+  font-size:clamp(11.5px,1.25vw,14px);
+  color:var(--muted);
+  padding:0 2px;
+}
+#ctrl{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 4vw calc(10px + env(safe-area-inset-bottom,0px));
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  flex-shrink:0;
+}
+#ctrl button{
+  background:none;
+  border:1px solid var(--line);
+  color:var(--ink);
+  border-radius:8px;
+  min-width:40px;
+  height:36px;
+  font-size:15px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 8px;
+  transition:background .15s ease,border-color .15s ease;
+}
+#ctrl button:hover{background:var(--panel-alt);border-color:var(--accent)}
+#ctrl button:focus-visible,#start button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#prog-wrap{flex:1;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+#prog-total{height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+#fill-total{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+#prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--teal)}
+#num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);min-width:62px;text-align:right;font-weight:600}
+#drawer{
+  position:fixed;
+  top:0;right:0;bottom:0;
+  width:min(380px,88vw);
+  background:var(--panel);
+  border-left:1px solid var(--line);
+  box-shadow:-12px 0 36px rgba(0,0,0,.18);
+  transform:translateX(100%);
+  transition:transform .28s cubic-bezier(.22,1,.36,1);
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+}
+#drawer.open{transform:translateX(0)}
+#drawer-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  font-weight:700;font-size:15px;color:var(--ink);
+}
+#drawer-close{
+  background:none;border:1px solid var(--line);color:var(--ink);
+  border-radius:6px;width:32px;height:32px;cursor:pointer;font-size:16px;
+}
+#drawer-list{flex:1;overflow-y:auto;padding:8px}
+.d-item{
+  width:100%;text-align:left;background:none;border:none;color:var(--ink);
+  padding:9px 10px;border-radius:8px;cursor:pointer;
+  display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.35;
+}
+.d-item:hover{background:var(--panel-alt)}
+.d-item.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.d-n{
+  flex-shrink:0;min-width:24px;height:22px;border-radius:6px;
+  background:var(--panel-alt);color:var(--muted);
+  font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.d-item.active .d-n{background:var(--accent);color:#fff}
+#start{
+  position:fixed;inset:0;z-index:30;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:6vw;gap:20px;
+}
+#start h1{max-width:22ch;font-size:clamp(26px,4.5vw,50px)}
+#start p{max-width:46ch;font-size:clamp(15px,1.8vw,19px);color:var(--muted)}
+#go{
+  background:var(--accent);color:#fff;border:none;border-radius:12px;
+  padding:14px 32px;font-size:17px;font-weight:700;cursor:pointer;
+  box-shadow:0 8px 24px rgba(3,105,161,.28);
+  transition:transform .15s ease,filter .15s ease;
+}
+#go:hover{transform:translateY(-1px);filter:brightness(1.08)}
+#start .cap{font-size:13px;color:var(--muted);max-width:44ch}
+@media (prefers-reduced-motion:reduce){
+  .slide.on{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <span class="ch-tag">Chương 3</span>
+  <span class="sec-crumb" id="crumb">Chương 3: Quản lý Bộ nhớ</span>
+</div>
+<div id="stage">
+<section class="slide slide-hero" data-dur="6500" data-sec="Chương 3 • Quản lý bộ nhớ" data-title="Mở đầu Chương 3: Quản lý bộ nhớ" data-narr="Chào mừng bạn đến với bài giảng Chương ba, Quản lý bộ nhớ. Video này bao phủ đầy đủ bảy mảng lý thuyết trọng tâm theo đề cương và dành riêng phần năm để hướng dẫn giải mẫu từng bước ba dạng bài tập thi quan trọng nhất.">
+<span class="hero-badge">CHƯƠNG 3 • HỆ ĐIỀU HÀNH • 66 SLIDE</span>
+<h1>Quản lý Bộ nhớ và Bộ nhớ Ảo</h1>
+<div class="divider"></div>
+<p class="lead">Tổng hợp trọn vẹn lý thuyết và 3 dạng bài tập thực hành theo Đề cương môn Hệ điều hành: ánh xạ địa chỉ, phân chương, Buddy, phân trang, TLB, bộ nhớ ảo và thay thế trang.</p>
+<div class="hero-meta"><span class="pill">66 slide trọng tâm</span><span class="pill">Đủ 7 mục lý thuyết + 3 dạng bài tập</span><span class="pill">Giải mẫu chi tiết từng bước</span></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Địa chỉ logic–vật lý, Phân chương &amp; Buddy" data-title="Lộ trình 5 phần của Chương 3" data-narr="Chương ba gồm năm phần: từ địa chỉ và cấp phát liên tục, sang phân đoạn và phân trang cùng TLB, tiếp theo là bộ nhớ ảo và các thuật toán thay thế trang, rồi phân bổ khung trang và Thrashing, kết thúc bằng ba dạng bài tập giải mẫu.">
+<span class="kicker">Lộ trình ôn tập</span>
+<h2>Năm phần nội dung của Chương 3</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Địa chỉ &amp; Cấp phát liên tục</b><span class="sub">Địa chỉ logic–vật lý, MMU, phân chương cố định/động, Buddy, First/Best/Worst Fit.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Phân đoạn, Phân trang &amp; Tối ưu</b><span class="sub">Bảng đoạn, bảng trang, kết hợp phân đoạn–phân trang, TLB, bảng trang nhiều mức, liên kết động.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Bộ nhớ ảo &amp; Thay thế trang</b><span class="sub">Nạp trang theo nhu cầu, xử lý lỗi trang, nạp trước, OPT, FIFO, LRU và Clock.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Phân bổ khung &amp; Hiệu năng</b><span class="sub">Cục bộ vs Toàn cục, hiện tượng Thrashing, Working Set và kỹ thuật đệm trang.</span></span></li><li><span class="idx">5</span><span class="txt"><b>Ba dạng bài tập giải mẫu</b><span class="sub">Tính bit &amp; dịch địa chỉ; mô phỏng thay thế trang; mô phỏng First/Best/Worst Fit và Buddy.</span></span></li></ul>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 1 • Địa chỉ logic–vật lý, Phân chương &amp; Buddy" data-title="Phần 1: Địa chỉ logic–vật lý, Phân chương &amp; Buddy" data-narr="Chúng ta bắt đầu Phần một: phân biệt địa chỉ logic và địa chỉ vật lý, cơ chế bảo vệ của MMU, phân chương cố định, phân chương động và phương pháp kề cận Buddy.">
+<div class="sec-num">01</div>
+<span class="kicker">Phần 1</span>
+<h1>Địa chỉ Logic – Vật lý, Phân chương và Hệ thống Buddy</h1>
+<div class="divider"></div>
+<p class="lead">Nắm vững cơ chế ánh xạ địa chỉ qua MMU, bài toán phân mảnh bộ nhớ và các chiến lược cấp phát vùng nhớ liên tục.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Địa chỉ logic–vật lý, Phân chương &amp; Buddy" data-title="Phân biệt Địa chỉ logic và Địa chỉ vật lý" data-narr="Địa chỉ logic là địa chỉ do CPU sinh ra khi chạy chương trình, luôn tính từ không. Còn địa chỉ vật lý là địa chỉ thật trên các ô nhớ RAM. Tách biệt hai loại địa chỉ này giúp hệ điều hành tự do đặt tiến trình ở bất kỳ đâu trong bộ nhớ và bảo vệ lẫn nhau.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Địa chỉ Logic (Ảo) vs Địa chỉ Vật lý (Thực)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Logical / Virtual Address</span><h3>Địa chỉ Logic (do CPU sinh ra)</h3><ul><li>Là địa chỉ mà chương trình người dùng nhìn thấy và sử dụng trong quá trình chạy.</li><li>Luôn bắt đầu từ 0 đến kích thước không gian địa chỉ của tiến trình.</li><li>Tập hợp tất cả địa chỉ logic tạo nên Không gian địa chỉ logic.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Physical Address</span><h3>Địa chỉ Vật lý (trên thanh RAM)</h3><ul><li>Là địa chỉ thực sự gửi tới bộ nhớ chính (MAR — Memory Address Register).</li><li>Phụ thuộc vào vị trí tiến trình được hệ điều hành nạp vào trong RAM.</li><li>Chương trình người dùng không bao giờ nhìn thấy hay thao tác trực tiếp địa chỉ vật lý.</li></ul></div></div>
+<div class="takeaway"><b>So sánh nhanh:</b> Liên kết địa chỉ (Address Binding) có thể diễn ra lúc biên dịch, lúc nạp hoặc lúc thực thi (linh hoạt nhất, cần phần cứng MMU).</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Địa chỉ logic–vật lý, Phân chương &amp; Buddy" data-title="Ánh xạ địa chỉ và kiểm tra giới hạn bằng MMU" data-narr="Bộ quản lý bộ nhớ MMU thực hiện đồng thời hai việc bằng phần cứng. Trước hết nó kiểm tra địa chỉ logic có nhỏ hơn thanh ghi giới hạn Limit hay không để chống truy cập tràn vùng nhớ; nếu hợp lệ, nó cộng thêm thanh ghi nền Base để ra địa chỉ vật lý trên RAM." data-anim="flow">
+<span class="kicker">Bảo vệ phần cứng</span>
+<h2>Cơ chế ánh xạ địa chỉ và kiểm tra giới hạn bằng MMU</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>1. CPU phát địa chỉ</h3><p>CPU sinh ra địa chỉ logic L của lệnh hoặc dữ liệu cần truy cập.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>2. Kiểm tra Limit</h3><p>MMU so sánh: nếu L &lt; thanh ghi Limit (giới hạn kích thước) thì hợp lệ; nếu L ≥ Limit lập tức phát bẫy lỗi truy cập bộ nhớ!</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>3. Cộng thanh ghi Base</h3><p>MMU cộng L với thanh ghi Base (thanh ghi tái định vị): Địa chỉ vật lý = Base + L.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>4. Truy cập RAM</h3><p>Địa chỉ vật lý hợp lệ được đưa lên bus bộ nhớ để đọc hoặc ghi RAM.</p></div></div>
+<div class="takeaway"><b>Điểm cốt lõi:</b> Ví dụ: Base = 14.000, Limit = 4.000. Địa chỉ logic 346 &lt; 4.000 → Vật lý = 14.346. Địa chỉ logic 4.200 ≥ 4.000 → Lỗi bẫy (Trap)!</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Địa chỉ logic–vật lý, Phân chương &amp; Buddy" data-title="Phân biệt Phân mảnh trong và Phân mảnh ngoài" data-narr="Hãy phân biệt thật chuẩn hai loại phân mảnh. Phân mảnh trong là phần dư thừa nằm ngay bên trong khối đã cấp cho tiến trình. Còn phân mảnh ngoài là khi tổng bộ nhớ trống còn rất nhiều nhưng bị xé lẻ thành nhiều mảnh nhỏ không liền kề nên không nạp được tiến trình mới.">
+<span class="kicker">Khái niệm then chốt</span>
+<h2>Phân mảnh trong (Internal) vs Phân mảnh ngoài (External)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Internal Fragmentation</span><h3>Phân mảnh trong</h3><ul><li>Là phần bộ nhớ bị lãng phí BÊN TRONG khối đã cấp phát cho tiến trình.</li><li>Xảy ra khi cấp phát theo kích thước cố định lớn hơn nhu cầu thực (như phân chương cố định, Buddy, trang cuối của phân trang).</li><li>Tiến trình không dùng tới nhưng tiến trình khác cũng không lấy được.</li></ul></div><div class="cmp-col alt"><span class="card-tag">External Fragmentation</span><h3>Phân mảnh ngoài</h3><ul><li>Là tổng các vùng trống rời rạc BÊN NGOÀI đủ lớn để chứa tiến trình mới, nhưng không nằm liền kề nhau nên không cấp được.</li><li>Xảy ra ở phân chương động và phân đoạn.</li><li>Khắc phục bằng nén bộ nhớ (Compaction) hoặc bỏ yêu cầu liên tục (Phân trang).</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Địa chỉ logic–vật lý, Phân chương &amp; Buddy" data-title="Phân chương cố định (Fixed Partitioning)" data-narr="Phân chương cố định chia sẵn bộ nhớ thành các vùng không đổi kích thước, mỗi vùng chỉ nạp một tiến trình. Kỹ thuật này rất dễ cài đặt nhưng gây phân mảnh trong lớn, giới hạn cứng số lượng tiến trình và không thể nạp tiến trình lớn hơn phân vùng lớn nhất.">
+<span class="kicker">Cấp phát liên tục 1</span>
+<h2>Phân chương cố định (Kích thước bằng nhau hoặc khác nhau)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Cách tổ chức</b><span class="sub">RAM người dùng được chia sẵn thành một số phân vùng (chương) cố định ngay từ lúc khởi động; mỗi chương chứa tối đa 1 tiến trình.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Hai biến thể</b><span class="sub">Các chương bằng nhau (rất đơn giản, nhưng chương trình nhỏ gây phí nhiều) hoặc các chương kích thước khác nhau (giảm lãng phí hơn).</span></span></li><li><span class="idx">3</span><span class="txt"><b>Ưu điểm</b><span class="sub">Cài đặt cực đơn giản, chi phí quản lý hệ điều hành rất thấp.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Nhược điểm</b><span class="sub">Gây phân mảnh trong nặng nề; giới hạn cứng số tiến trình đồng thời (mức độ đa chương) và không chạy được tiến trình lớn hơn chương lớn nhất.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Địa chỉ logic–vật lý, Phân chương &amp; Buddy" data-title="Phân chương động (Dynamic Partitioning)" data-narr="Phân chương động khắc phục phân mảnh trong bằng cách cắt đúng kích thước tiến trình yêu cầu từ các vùng trống và gộp lại khi tiến trình thoát. Tuy nhiên, sau nhiều lần cấp phát và giải phóng, bộ nhớ bị xé lẻ gây phân mảnh ngoài nặng, phải tốn công nén bộ nhớ.">
+<span class="kicker">Cấp phát liên tục 2</span>
+<h2>Phân chương động — Cấp phát vừa khít theo nhu cầu</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Cách tổ chức</b><span class="sub">Không chia sẵn; khi tiến trình yêu cầu kích thước S, OS tìm vùng trống (hole) đủ lớn và cắt đúng S cấp cho tiến trình, phần dư tạo thành vùng trống mới.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Gộp vùng trống (Coalescing)</b><span class="sub">Khi một tiến trình kết thúc, vùng nhớ trả lại sẽ tự động gộp với các vùng trống liền kề phía trên hoặc dưới.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Ưu điểm</b><span class="sub">Loại bỏ hoàn toàn phân mảnh trong; số lượng tiến trình không bị cố định trước.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Nhược điểm</b><span class="sub">Theo thời gian sinh ra nhiều lỗ trống nhỏ gây phân mảnh ngoài nghiêm trọng; phải dùng nén bộ nhớ (Compaction) rất tốn CPU.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Địa chỉ logic–vật lý, Phân chương &amp; Buddy" data-title="Chiến lược First Fit, Best Fit và Worst Fit" data-narr="Để chọn vùng trống cho tiến trình mới, có ba chiến lược quen thuộc. First Fit chọn ngay vùng đầu tiên đủ lớn nên rất nhanh. Best Fit chọn vùng nhỏ nhất đủ chứa nhưng hay để lại mảnh vụn li ti. Worst Fit chọn vùng lớn nhất để phần dư còn đủ lớn cho tiến trình sau." data-anim="pillars">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Ba chiến lược chọn vùng trống trong phân chương động</h2>
+<div class="grid"><div class="card"><span class="card-tag">First Fit</span><h3>Vừa đầu tiên</h3><p>Duyệt từ đầu bộ nhớ, chọn vùng trống ĐẦU TIÊN đủ lớn. Nhanh nhất, thường cho hiệu năng tổng thể tốt nhất.</p></div><div class="card"><span class="card-tag">Best Fit</span><h3>Vừa khít nhất</h3><p>Duyệt toàn bộ danh sách, chọn vùng trống NHỎ NHẤT đủ lớn. Chậm hơn và dễ để lại vô số mảnh thừa li ti khó dùng.</p></div><div class="card"><span class="card-tag">Worst Fit</span><h3>Lớn nhất</h3><p>Duyệt toàn bộ danh sách, chọn vùng trống LỚN NHẤT hiện có với hy vọng phần dư còn lại đủ lớn để dùng tiếp.</p></div></div>
+<div class="takeaway"><b>Ghi nhớ:</b> Ngoài ra còn Next Fit: giống First Fit nhưng bắt đầu tìm tiếp từ vị trí vừa cấp phát lần trước.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 1 • Địa chỉ logic–vật lý, Phân chương &amp; Buddy" data-title="Phương pháp kề cận Buddy (Buddy System)" data-narr="Hệ thống Buddy dung hòa giữa phân chương cố định và động bằng cách chỉ cấp phát theo kích thước lũy thừa của hai. Khi cần khối nhỏ, nó chia đôi khối lớn thành cặp anh em gọi là buddy; khi trả lại, nếu khối anh em bên cạnh cũng rảnh thì lập tức gộp đôi trở lại." data-anim="flow">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Phương pháp kề cận Buddy — Dung hòa cố định và động</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>1. Kích thước 2^k</h3><p>Toàn bộ bộ nhớ có kích thước 2^U; mọi khối cấp phát đều có kích thước là lũy thừa của 2 (2^k).</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>2. Chọn lũy thừa nhỏ nhất</h3><p>Với yêu cầu S, tìm k nhỏ nhất sao cho 2^(k−1) &lt; S ≤ 2^k (ví dụ xin 70 KB → cấp khối 128 KB).</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>3. Chia đôi đệ quy</h3><p>Nếu chưa có khối 2^k rảnh, lấy khối lớn hơn gần nhất chia đôi liên tiếp thành hai khối anh em (buddy) cho tới khi đạt 2^k.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>4. Gộp anh em khi trả</h3><p>Khi giải phóng một khối, nếu khối buddy kề cận của nó cũng đang rảnh, gộp ngay hai khối thành 2^(k+1) và lặp lên trên.</p></div></div>
+<div class="takeaway"><b>Điểm cốt lõi:</b> Buddy cấp phát và gộp khối rất nhanh (dùng trong nhân Linux), nhưng vẫn có phân mảnh trong (ví dụ xin 65 KB phải cấp 128 KB).</div>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 2 • Phân đoạn, Phân trang, TLB &amp; Liên kết động" data-title="Phần 2: Phân đoạn, Phân trang, TLB &amp; Liên kết động" data-narr="Chuyển sang Phần hai, chúng ta nghiên cứu hai kỹ thuật cấp phát không liên tục cực kỳ quan trọng là phân đoạn và phân trang, cách tăng tốc bằng TLB, bảng trang nhiều mức và liên kết động.">
+<div class="sec-num">02</div>
+<span class="kicker">Phần 2</span>
+<h1>Phân đoạn, Phân trang, TLB, Bảng trang nhiều mức và Liên kết động</h1>
+<div class="divider"></div>
+<p class="lead">Bỏ ràng buộc cấp phát liên tục để triệt tiêu phân mảnh ngoài, tăng tốc dịch địa chỉ bằng TLB và tiết kiệm RAM nhờ chia sẻ thư viện.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Phân đoạn, Phân trang, TLB &amp; Liên kết động" data-title="Khái niệm Phân trang (Paging)" data-narr="Phân trang chia bộ nhớ vật lý thành các khung trang và chia chương trình thành các trang có kích thước hoàn toàn bằng nhau, thường là bốn kilobyte. Nhờ các trang có thể đặt ở bất kỳ khung trống nào, phân trang xóa bỏ hoàn toàn phân mảnh ngoài.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Phân trang (Paging) — Loại bỏ hoàn toàn phân mảnh ngoài</h2>
+<div class="callout-box"><div class="main-point">Bộ nhớ vật lý được chia thành các khối cố định bằng nhau gọi là Khung trang (Frame); bộ nhớ logic của tiến trình được chia thành các khối cùng kích thước gọi là Trang (Page).</div><p>Các trang của cùng một tiến trình có thể nạp vào bất kỳ khung trang trống nào trong RAM, KHÔNG cần nằm liền kề nhau. Kích thước trang luôn là lũy thừa của 2 (thường 4 KB = 2^12 byte).</p></div>
+<div class="takeaway"><b>Mẹo ôn thi:</b> Phân trang triệt tiêu 100% phân mảnh ngoài, chỉ còn phân mảnh trong nhỏ ở trang cuối cùng (trung bình nửa trang).</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Phân đoạn, Phân trang, TLB &amp; Liên kết động" data-title="Cấu trúc địa chỉ logic và cơ chế ánh xạ Phân trang" data-narr="Trong phân trang, địa chỉ logic được tách làm hai phần: số hiệu trang p ở các bit cao và độ lệch d ở n bit thấp. MMU dùng p để tra bảng trang lấy ra số khung vật lý f, rồi ghép f với đúng độ lệch d giữ nguyên để tạo thành địa chỉ vật lý.">
+<span class="kicker">Công thức vàng</span>
+<h2>Cấu trúc địa chỉ logic (p, d) và ánh xạ qua Bảng trang</h2>
+<pre class="code-box">Địa chỉ logic (m bit) = [ Số hiệu trang p (m - n bit) | Độ lệch d (n bit) ]
+
+• Kích thước trang = 2^n byte  ⇒  Số bit độ lệch offset = n
+• Số lượng trang tối đa = 2^(m - n)
+• Tra bảng trang: f = PageTable[p]   (số hiệu khung trang vật lý)
+• Địa chỉ vật lý = (f × Kích_thước_trang) + d   (hoặc ghép bit [ f | d ])</pre>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Độ lệch d giữ nguyên không đổi khi dịch từ địa chỉ logic sang địa chỉ vật lý!</span></li><li><span class="idx">•</span><span class="txt">Mỗi tiến trình có một Bảng trang riêng; thanh ghi PTBR trỏ tới địa chỉ bắt đầu của bảng trang trong RAM.</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Phân đoạn, Phân trang, TLB &amp; Liên kết động" data-title="Các bit điều khiển trong Bảng trang (PTE)" data-narr="Mỗi dòng trong bảng trang không chỉ chứa số khung vật lý mà còn có các bit trạng thái quan trọng: bit Valid báo trang có đang ở trong RAM hay không, bit Dirty báo trang đã bị sửa đổi, bit Referenced ghi nhận vừa truy cập, và các bit bảo vệ đọc ghi thực thi." data-anim="bars">
+<span class="kicker">Chi tiết Bảng trang</span>
+<h2>Cấu trúc một mục nhập Bảng trang (Page Table Entry)</h2>
+<div class="bar-strip"><div class="bar-seg tone-a" style="flex:2.2"><span class="bar-lbl">Frame # (f)</span><span class="bar-sub">Số khung vật lý</span></div><div class="bar-seg tone-b" style="flex:1.2"><span class="bar-lbl">Valid/Present</span><span class="bar-sub">Có trong RAM?</span></div><div class="bar-seg tone-c" style="flex:1"><span class="bar-lbl">Dirty (M)</span><span class="bar-sub">Đã bị sửa?</span></div><div class="bar-seg tone-d" style="flex:1.1"><span class="bar-lbl">Referenced (R)</span><span class="bar-sub">Vừa truy cập?</span></div><div class="bar-seg tone-free" style="flex:1.1"><span class="bar-lbl">Protection</span><span class="bar-sub">R / W / X</span></div></div>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Bit Valid/Present = 1: trang đang nằm trong RAM; = 0: trang nằm trên đĩa (truy cập sẽ sinh Page Fault).</span></li><li><span class="idx">•</span><span class="txt">Bit Dirty (Modify) = 1: trang đã bị ghi sửa, khi thay thế phải ghi lại ra đĩa.</span></li><li><span class="idx">•</span><span class="txt">Bit Referenced (Access): hỗ trợ các thuật toán thay thế trang như Clock/LRU.</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Phân đoạn, Phân trang, TLB &amp; Liên kết động" data-title="Phân đoạn (Segmentation) và Bảng đoạn" data-narr="Khác với phân trang chia đều cơ học, phân đoạn chia chương trình theo đúng cấu trúc logic như đoạn mã, đoạn dữ liệu và ngăn xếp có kích thước khác nhau. Địa chỉ gồm số hiệu đoạn s và độ lệch d; MMU kiểm tra d nhỏ hơn Limit rồi cộng với Base trong bảng đoạn để ra địa chỉ vật lý.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Phân đoạn (Segmentation) — Chia bộ nhớ theo góc nhìn logic lập trình</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Ý tưởng</b><span class="sub">Chương trình được chia thành các đoạn (Segment) có ý nghĩa logic riêng và kích thước KHÁC NHAU: đoạn mã chính, hàm, ngăn xếp, mảng, thư viện.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Địa chỉ logic hai chiều</b><span class="sub">Gồm cặp (s, d): s là số hiệu đoạn, d là độ lệch bên trong đoạn đó.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Cấu trúc Bảng đoạn (Segment Table)</b><span class="sub">Mỗi mục gồm 2 trường: Base (địa chỉ vật lý bắt đầu của đoạn trong RAM) và Limit (độ dài tối đa của đoạn).</span></span></li><li><span class="idx">4</span><span class="txt"><b>Cơ chế dịch địa chỉ</b><span class="sub">Kiểm tra d &lt; Limit[s]. Nếu sai → bẫy lỗi tràn đoạn! Nếu đúng → Địa chỉ vật lý = Base[s] + d.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Phân đoạn, Phân trang, TLB &amp; Liên kết động" data-title="Bảng so sánh Phân trang và Phân đoạn" data-narr="Phân trang có kích thước cố định, xóa bỏ phân mảnh ngoài và dịch địa chỉ rất nhanh nhưng khó chia sẻ bảo vệ theo cấu trúc logic. Phân đoạn hỗ trợ bảo vệ và chia sẻ tự nhiên theo từng thành phần chương trình nhưng lại mắc phân mảnh ngoài.">
+<span class="kicker">Tổng hợp thi tự luận</span>
+<h2>So sánh ưu và nhược điểm: Phân trang vs Phân đoạn</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Tiêu chí</th><th>Phân trang (Paging)</th><th>Phân đoạn (Segmentation)</th></tr></thead><tbody><tr><td>Kích thước khối</td><td>Cố định, bằng nhau (2^n)</td><td>Thay đổi linh hoạt theo cấu trúc logic</td></tr><tr><td>Góc nhìn người dùng</td><td>Trong suốt (lập trình viên không thấy)</td><td>Nhìn thấy rõ (mã, dữ liệu, ngăn xếp)</td></tr><tr><td>Loại phân mảnh</td><td>Chỉ có phân mảnh trong (nhỏ)</td><td>Bị phân mảnh ngoài (như phân chương động)</td></tr><tr><td>Bảo vệ &amp; Chia sẻ</td><td>Khó hơn (1 trang có thể chứa lẫn mã và dữ liệu)</td><td>Rất tự nhiên (gán quyền R/W/X theo từng đoạn)</td></tr><tr><td>Dịch địa chỉ</td><td>Nhanh (ghép bit f | d, không cần cộng)</td><td>Cần kiểm tra d &lt; Limit và phép cộng Base + d</td></tr></tbody></table></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Phân đoạn, Phân trang, TLB &amp; Liên kết động" data-title="Kết hợp Phân đoạn với Phân trang" data-narr="Để tận dụng ưu điểm của cả hai, nhiều kiến trúc như x86 kết hợp phân đoạn với phân trang. Chương trình vẫn chia thành các đoạn logic để dễ bảo vệ và chia sẻ, nhưng bản thân mỗi đoạn lại được chia thành các trang nhỏ nên không còn phân mảnh ngoài." data-anim="flow">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Phân đoạn kết hợp Phân trang (Segmented Paging — như x86/Multics)</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>1. Chia thành đoạn</h3><p>Không gian logic của tiến trình chia thành các đoạn (s) để dễ bảo vệ và chia sẻ.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>2. Phân trang mỗi đoạn</h3><p>Thay vì nạp liên tục cả đoạn vào RAM, mỗi đoạn lại được chia thành các trang cố định (p).</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>3. Địa chỉ 3 phần (s, p, d)</h3><p>Tra bảng đoạn bằng s để tìm bảng trang riêng của đoạn đó (kiểm tra giới hạn đoạn).</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>4. Tra khung vật lý</h3><p>Dùng p tra bảng trang của đoạn lấy khung f, ghép với d ra địa chỉ vật lý.</p></div></div>
+<div class="takeaway"><b>Điểm cốt lõi:</b> Kết hợp ưu điểm của cả hai: bảo vệ/chia sẻ theo logic của phân đoạn + xóa bỏ hoàn toàn phân mảnh ngoài nhờ phân trang.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Phân đoạn, Phân trang, TLB &amp; Liên kết động" data-title="Cơ chế tăng tốc bằng TLB (Translation Lookaside Buffer)" data-narr="Vì bảng trang nằm trong RAM, mỗi lần đọc dữ liệu thông thường sẽ tốn tới hai lần truy cập RAM. Để tăng tốc, CPU tích hợp bộ đệm kết hợp cực nhanh gọi là TLB. Nếu trúng TLB, ta có ngay khung vật lý và chỉ cần truy cập RAM đúng một lần." data-anim="flow">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>TLB — Bộ đệm kết hợp cực nhanh cho Bảng trang</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>Vấn đề của Bảng trang</h3><p>Bảng trang nằm trong RAM nên mỗi lần đọc dữ liệu thực tế mất TỚI 2 LẦN truy cập RAM (giảm nửa tốc độ!).</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>1. Tra TLB song song</h3><p>Khi CPU sinh (p, d), MMU tìm p đồng thời trên tất cả các dòng của bộ nhớ kết hợp TLB.</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>2. TLB Hit (Trúng)</h3><p>Tìm thấy ngay số khung f trong TLB → Chỉ mất 1 lần truy cập RAM để lấy dữ liệu!</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>3. TLB Miss (Trượt)</h3><p>Phải tra bảng trang trong RAM (tốn thêm 1 lần RAM), nạp cặp (p, f) vào TLB rồi mới lấy dữ liệu.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Phân đoạn, Phân trang, TLB &amp; Liên kết động" data-title="Công thức tính thời gian truy cập hiệu dụng (EAT) với TLB" data-narr="Thời gian truy cập hiệu dụng EAT bằng tỷ lệ trúng nhân tổng thời gian tra TLB và một lần RAM, cộng với tỷ lệ trượt nhân tổng thời gian tra TLB và hai lần RAM. Khi tỷ lệ trúng đạt chín mươi tám phần trăm, tốc độ truy cập gần như tương đương một lần đọc RAM.">
+<span class="kicker">Công thức bài tập</span>
+<h2>Tính thời gian truy cập bộ nhớ hiệu dụng (EAT) khi có TLB</h2>
+<div class="callout-box"><div class="main-point">Gọi α là tỷ lệ trúng TLB (Hit Ratio), t_TLB là thời gian tra TLB, t_RAM là thời gian truy cập bộ nhớ chính:</div><pre class="formula-box">EAT = α × (t_TLB + t_RAM) + (1 − α) × (t_TLB + 2 × t_RAM)
+    = t_TLB + (2 − α) × t_RAM</pre><p>Ví dụ: t_RAM = 100 ns, t_TLB = 20 ns, α = 98% (0,98) ⇒ EAT = 0,98×120 + 0,02×220 = 122 ns (chỉ chậm hơn RAM gốc 22%, nhanh hơn rất nhiều so với 200 ns khi không có TLB).</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Phân đoạn, Phân trang, TLB &amp; Liên kết động" data-title="Bảng trang nhiều mức (Phân cấp)" data-narr="Nếu dùng bảng trang một mức cho không gian địa chỉ lớn, riêng bảng trang của mỗi tiến trình đã chiếm hàng megabyte RAM liên tục. Bảng trang nhiều mức chia nhỏ bảng trang thành dạng cây phân cấp, chỉ cấp phát những nhánh thực sự sử dụng để tiết kiệm tối đa bộ nhớ.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Vì sao cần Bảng trang nhiều mức (2 mức, 4 mức)?</h2>
+<div class="callout-box"><div class="main-point">Với hệ 32-bit (4 GB) và trang 4 KB, mỗi tiến trình có 2^20 = 1 triệu trang; bảng trang 1 mức tốn tới 4 MB RAM liên tục cho RIÊNG MỖI tiến trình dù nó chỉ dùng vài KB!</div><pre class="formula-box">Địa chỉ 32-bit phân trang 2 mức = [ p1 (10 bit) | p2 (10 bit) | d (12 bit) ]
+• p1 tra Bảng trang ngoài (Page Directory) → trỏ tới Bảng trang trong
+• p2 tra Bảng trang trong → lấy số khung vật lý f</pre><p>Ưu điểm: chỉ cấp phát các bảng trang trong cho những vùng bộ nhớ tiến trình thực sự dùng → tiết kiệm RAM khổng lồ. Nhược điểm: khi TLB Miss sẽ tốn nhiều lần truy cập RAM hơn.</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Phân đoạn, Phân trang, TLB &amp; Liên kết động" data-title="Tải trong quá trình thực hiện (Dynamic Loading)" data-narr="Tải động nghĩa là các hàm hoặc mô đun chương trình chưa được nạp sẵn vào RAM lúc khởi chạy, mà chỉ nạp từ đĩa vào khi nào thực sự được gọi. Nhờ vậy, các đoạn mã xử lý lỗi hiếm gặp không bao giờ chiếm bộ nhớ một cách lãng phí.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Tải trong quá trình thực hiện (Dynamic Loading)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Nguyên lý</b><span class="sub">Một hàm/thủ tục (routine) chỉ được nạp từ đĩa vào RAM KHI NÀO NÓ THỰC SỰ ĐƯỢC GỌI trong lúc chương trình đang chạy.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Cách hoạt động</b><span class="sub">Mọi thủ tục lưu trên đĩa ở dạng có thể tái định vị. Khi gọi hàm chưa nạp, trình nạp liên kết động sẽ nạp nó vào RAM và cập nhật bảng địa chỉ.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Ưu điểm lớn</b><span class="sub">Tiết kiệm đáng kể bộ nhớ cho các đoạn mã ít dùng (như hàm xử lý lỗi hiếm gặp); chương trình tổng thể có thể lớn hơn RAM trống.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Trách nhiệm</b><span class="sub">Không đòi hỏi hỗ trợ đặc biệt từ nhân OS; chủ yếu do lập trình viên thiết kế hoặc thư viện hỗ trợ.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 2 • Phân đoạn, Phân trang, TLB &amp; Liên kết động" data-title="Liên kết tĩnh vs Liên kết động &amp; Thư viện dùng chung" data-narr="Khác với liên kết tĩnh nhúng bản sao thư viện vào từng tệp chương trình, liên kết động chỉ nạp và nối thư viện khi chạy. Nhờ đó nhiều tiến trình dùng chung duy nhất một bản sao thư viện DLL hoặc chấm so trong RAM, tiết kiệm cả đĩa lẫn bộ nhớ và rất dễ cập nhật bản vá.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Liên kết tĩnh vs Liên kết động (Dynamic Linking) &amp; Thư viện dùng chung</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Static Linking</span><h3>Liên kết tĩnh</h3><ul><li>Sao chép toàn bộ mã thư viện hệ thống vào ngay trong tệp thực thi lúc biên dịch.</li><li>Tệp chạy rất nặng, nhiều tiến trình cùng chạy gây trùng lặp bản sao trong RAM.</li><li>Khi thư viện sửa lỗi bảo mật phải biên dịch lại toàn bộ ứng dụng.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Dynamic Linking • DLL / .so</span><h3>Liên kết động &amp; Thư viện dùng chung</h3><ul><li>Trì hoãn liên kết đến lúc chạy; tệp thực thi chỉ chứa đoạn mã nhỏ (stub) chỉ tới thư viện (.dll trên Windows, .so trên Linux).</li><li>Nhiều tiến trình cùng chia sẻ ĐÚNG MỘT bản sao mã thư viện trong RAM (Shared Library).</li><li>Dễ nâng cấp, vá lỗi thư viện mà không cần biên dịch lại ứng dụng (cần quản lý phiên bản).</li></ul></div></div>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 3 • Bộ nhớ ảo, Nạp trang theo nhu cầu &amp; Thay thế trang" data-title="Phần 3: Bộ nhớ ảo, Nạp trang theo nhu cầu &amp; Thay thế trang" data-narr="Tiếp theo là Phần ba, trọng tâm lớn nhất của Chương ba: cơ chế bộ nhớ ảo, nạp trang theo nhu cầu, quy trình xử lý lỗi trang và bốn thuật toán thay thế trang kinh điển.">
+<div class="sec-num">03</div>
+<span class="kicker">Phần 3</span>
+<h1>Bộ nhớ Ảo, Nạp trang theo nhu cầu và Thuật toán Thay thế trang</h1>
+<div class="divider"></div>
+<p class="lead">Chạy chương trình lớn hơn cả dung lượng RAM vật lý, xử lý lỗi trang và nắm vững 4 thuật toán thay thế trang OPT, FIFO, LRU, Clock.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Bộ nhớ ảo, Nạp trang theo nhu cầu &amp; Thay thế trang" data-title="Khái niệm và lợi ích của Bộ nhớ ảo" data-narr="Bộ nhớ ảo tách biệt hoàn toàn không gian địa chỉ logic của chương trình với dung lượng RAM vật lý. Nhờ chỉ giữ các phần đang cần trong RAM và lưu phần còn lại trên đĩa, máy tính chạy được chương trình lớn hơn RAM và tăng mạnh số tiến trình đồng thời.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Bộ nhớ ảo (Virtual Memory) — Tách biệt bộ nhớ logic với RAM vật lý</h2>
+<div class="callout-box"><div class="main-point">Bộ nhớ ảo cho phép thực thi một tiến trình mà KHÔNG cần nạp toàn bộ tiến trình đó vào RAM cùng lúc; chỉ những phần đang thực sự dùng mới nằm trong RAM, phần còn lại nằm trên đĩa (vùng swap).</div><p>Bốn lợi ích lớn: (1) Chạy được chương trình lớn hơn dung lượng RAM vật lý; (2) Nạp được nhiều tiến trình hơn (tăng mức độ đa chương); (3) Giảm I/O lúc khởi chạy chương trình; (4) Dễ dàng chia sẻ bộ nhớ và tạo tiến trình (Copy-on-Write).</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Bộ nhớ ảo, Nạp trang theo nhu cầu &amp; Thay thế trang" data-title="Nạp trang theo nhu cầu (Demand Paging)" data-narr="Nạp trang theo nhu cầu hoạt động theo nguyên tắc chỉ nạp trang vào RAM đúng lúc chương trình chạm tới nó. Nếu trang chưa có trong RAM, bit Valid bằng không sẽ kích hoạt một lỗi trang để hệ điều hành tự động đọc trang đó từ đĩa lên.">
+<span class="kicker">Cơ chế bộ nhớ ảo</span>
+<h2>Nạp trang theo nhu cầu (Demand Paging)</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Nguyên lý &#x27;lười biếng&#x27; (Lazy Swapper / Pager)</b><span class="sub">Không bao giờ nạp một trang vào RAM cho đến khi CPU thực sự tham chiếu đến trang đó.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Vai trò của bit Valid / Invalid</b><span class="sub">Mọi mục bảng trang ban đầu đặt là Invalid (i). Khi trang được nạp vào khung RAM, bit chuyển thành Valid (v).</span></span></li><li><span class="idx">3</span><span class="txt"><b>Lỗi trang (Page Fault)</b><span class="sub">Xảy ra khi CPU truy cập một trang hợp lệ của tiến trình nhưng bit hiện đang là Invalid (chưa có trong RAM).</span></span></li><li><span class="idx">4</span><span class="txt"><b>Tính cục bộ tham chiếu (Locality of Reference)</b><span class="sub">Nhờ chương trình thường chỉ truy cập tập trung một vài trang trong từng giai đoạn, tỷ lệ lỗi trang thực tế rất thấp.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Bộ nhớ ảo, Nạp trang theo nhu cầu &amp; Thay thế trang" data-title="Quy trình 6 bước xử lý lỗi trang (Page Fault)" data-narr="Quy trình xử lý lỗi trang gồm sáu bước chuẩn: phần cứng bẫy vào nhân khi thấy bit không hợp lệ; nhân xác minh địa chỉ hợp lệ; tìm khung trống hoặc chọn trang nạn nhân; đọc trang từ đĩa vào RAM; cập nhật bảng trang sang hợp lệ; và cuối cùng khởi động lại đúng lệnh vừa bị gián đoạn." data-anim="flow">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Quy trình 6 bước xử lý Lỗi trang (Page Fault Handling)</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>1. Phát hiện Invalid</h3><p>Tiến trình tham chiếu trang có bit Valid = 0 → Phần cứng phát bẫy Page Fault vào nhân OS.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>2. Kiểm tra hợp lệ</h3><p>OS kiểm tra bảng nội bộ: nếu truy cập địa chỉ bất hợp pháp → hủy tiến trình; nếu hợp lệ → tiếp tục.</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>3. Tìm khung trống</h3><p>OS tìm 1 khung trang trống trong RAM (nếu hết khung trống phải chạy thuật toán thay thế trang).</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>4. Đọc trang từ đĩa</h3><p>Lập lịch đọc trang cần thiết từ đĩa vào khung RAM vừa chọn (tiến trình tạm chuyển sang Waiting).</p></div><div class="f-step"><span class="f-num">Bước 5</span><h3>5. Cập nhật bảng trang</h3><p>Đọc xong: cập nhật số khung f và đặt bit Valid = 1 trong bảng trang (và TLB).</p></div><div class="f-step"><span class="f-num">Bước 6</span><h3>6. Chạy lại lệnh bị ngắt</h3><p>Đưa tiến trình về Ready; khi được cấp CPU, thực hiện LẠI đúng lệnh từng gây lỗi trang!</p></div></div>
+<div class="takeaway"><b>Điểm cốt lõi:</b> Thuộc lòng 6 bước xử lý Page Fault — câu hỏi tự luận xuất hiện với tần suất cực cao!</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Bộ nhớ ảo, Nạp trang theo nhu cầu &amp; Thay thế trang" data-title="Nạp trước (Prepaging) vs Nạp theo nhu cầu thuần túy" data-narr="Nạp theo nhu cầu thuần túy hay gây bão lỗi trang lúc chương trình mới khởi động. Kỹ thuật nạp trước giải quyết bằng cách đọc sẵn một nhóm trang lân cận trong một lần đọc đĩa, giúp giảm số lỗi trang đầu tiên nhưng cần cân nhắc tránh nạp thừa các trang không dùng đến.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Nạp trước (Prepaging) — Giảm bão lỗi trang lúc mới chạy</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Pure Demand Paging</span><h3>Nạp theo nhu cầu thuần túy</h3><ul><li>Bắt đầu với 0 trang trong RAM → gây ra hàng loạt lỗi trang liên tiếp ngay khi tiến trình mới khởi chạy.</li><li>Không bao giờ nạp thừa trang không dùng.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Prepaging</span><h3>Nạp trước (Prepaging)</h3><ul><li>Nạp sẵn cùng lúc nhiều trang kề cận (hoặc tập làm việc trước đó khi phục hồi tiến trình bị swap).</li><li>Lợi ích: giảm mạnh số lần truy cập đĩa khởi đầu vì đọc liên tiếp rẻ hơn đọc rời rạc.</li><li>Rủi ro: nếu các trang nạp trước không được dùng tới sẽ lãng phí I/O và chiếm khung RAM.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Bộ nhớ ảo, Nạp trang theo nhu cầu &amp; Thay thế trang" data-title="Trường hợp một lệnh máy gây ra nhiều lỗi trang" data-narr="Đề cương có một câu hỏi rất thú vị: một lệnh máy có thể gây nhiều lỗi trang không? Câu trả lời là có! Bản thân mã lệnh có thể nằm vắt qua ranh giới hai trang, cộng thêm các toán hạng nguồn và đích lại nằm ở những trang khác nhau chưa có trong RAM, khiến một lệnh gây nhiều lỗi trang liên tiếp.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Tại sao MỘT lệnh máy duy nhất có thể gây ra NHIỀU lỗi trang?</h2>
+<div class="callout-box"><div class="main-point">Một lệnh máy phức tạp (như ADD A, B, C hoặc lệnh sao chép khối MVC) có thể vừa nằm vắt ngang ranh giới 2 trang mã lệnh, vừa truy cập nhiều toán hạng dữ liệu nằm ở các trang khác nhau chưa có trong RAM.</div><p>Ví dụ: Lệnh ADD A, B → C nằm vắt qua 2 trang mã (2 lỗi) + toán hạng A vắt qua 2 trang (2 lỗi) + B (2 lỗi) + C (2 lỗi) ⇒ Một lệnh duy nhất có thể sinh tối đa 6 đến 8 lỗi trang! Đòi hỏi phần cứng phải hỗ trợ khôi phục trạng thái thanh ghi để chạy lại lệnh an toàn.</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Bộ nhớ ảo, Nạp trang theo nhu cầu &amp; Thay thế trang" data-title="Cơ chế thay thế trang và vai trò của Dirty Bit" data-narr="Khi xảy ra lỗi trang mà không còn khung trống, hệ điều hành phải chọn một trang nạn nhân để thay thế. Nhờ bit Dirty, nếu trang nạn nhân chưa từng bị ghi sửa thì hệ điều hành bỏ qua bước ghi ra đĩa, cắt giảm một nửa thời gian vào ra đĩa chậm chạp." data-anim="flow">
+<span class="kicker">Cơ chế thay thế trang</span>
+<h2>Khi hết khung trống: Thay thế trang và Tối ưu bằng Dirty Bit</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>1. Chọn trang nạn nhân</h3><p>Dùng thuật toán thay thế trang (OPT, FIFO, LRU, Clock) chọn 1 khung đang dùng để đẩy ra.</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>2. Kiểm tra Dirty Bit</h3><p>Nếu Dirty = 1 (đã sửa) → Bắt buộc ghi trang nạn nhân ra đĩa. Nếu Dirty = 0 (chưa sửa) → Bỏ qua bước ghi, tiết kiệm 50% chi phí I/O!</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>3. Nạp trang mới</h3><p>Đọc trang yêu cầu từ đĩa ghi đè vào khung vừa giải phóng.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>4. Cập nhật 2 mục bảng trang</h3><p>Đánh dấu trang nạn nhân là Invalid và trang mới là Valid, rồi chạy lại lệnh.</p></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Bộ nhớ ảo, Nạp trang theo nhu cầu &amp; Thay thế trang" data-title="Thuật toán thay thế trang OPT (Tối ưu)" data-narr="Thuật toán tối ưu OPT chọn đẩy ra trang nào sẽ có thời gian lâu nhất mới được dùng lại trong tương lai. OPT luôn cho số lỗi trang ít nhất có thể, nhưng không thể cài đặt thực tế vì hệ điều hành không biết trước tương lai; nó chủ yếu dùng làm thước đo so sánh.">
+<span class="kicker">Thuật toán 1 • Chuẩn đối chiếu</span>
+<h2>OPT (Optimal / Belady) — Thay trang lâu dùng lại nhất trong tương lai</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Nguyên lý</b><span class="sub">Khi cần thay thế, nhìn về TƯƠNG LAI trong chuỗi tham chiếu và chọn đẩy ra trang nào sẽ KHÔNG được dùng trong khoảng thời gian dài nhất (hoặc không bao giờ dùng nữa).</span></span></li><li><span class="idx">2</span><span class="txt"><b>Ưu điểm</b><span class="sub">Đảm bảo số lỗi trang NHỎ NHẤT có thể với mọi số khung trang; không bao giờ mắc nghịch lý Belady.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Nhược điểm</b><span class="sub">KHÔNG thể cài đặt trong hệ điều hành thực tế vì không biết trước tương lai của tiến trình.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Ứng dụng</b><span class="sub">Dùng làm mốc chuẩn lý thuyết để đánh giá độ tốt của các thuật toán thực tế như FIFO, LRU, Clock.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Bộ nhớ ảo, Nạp trang theo nhu cầu &amp; Thay thế trang" data-title="Thuật toán FIFO và Nghịch lý Belady" data-narr="Thuật toán FIFO đẩy ra trang nào được nạp vào bộ nhớ sớm nhất. Dù rất dễ cài đặt, FIFO bỏ qua tần suất sử dụng và đặc biệt mắc nghịch lý Belady: trong một số chuỗi tham chiếu, tăng số khung trang lại khiến số lỗi trang tăng lên thay vì giảm xuống.">
+<span class="kicker">Thuật toán 2 • Hàng đợi</span>
+<h2>FIFO (First-In, First-Out) và Nghịch lý Belady</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Nguyên lý</b><span class="sub">Quản lý các khung trang bằng hàng đợi FIFO; khi đầy sẽ đẩy ra trang được nạp vào RAM SỚM NHẤT (già nhất).</span></span></li><li><span class="idx">2</span><span class="txt"><b>Ưu điểm</b><span class="sub">Rất đơn giản, chi phí cài đặt thấp, không cần hỗ trợ phần cứng đặc biệt.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Nhược điểm</b><span class="sub">Có thể đẩy nhầm một trang vừa được dùng rất thường xuyên chỉ vì nó vào sớm → tỷ lệ lỗi trang cao.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Nghịch lý Belady (Belady&#x27;s Anomaly)</b><span class="sub">Với FIFO, tăng thêm số khung trang đôi khi lại làm TĂNG số lỗi trang! (Ví dụ chuỗi 1,2,3,4,1,2,5,1,2,3,4,5: 3 khung bị 9 lỗi, nhưng 4 khung lại bị tới 10 lỗi!).</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Bộ nhớ ảo, Nạp trang theo nhu cầu &amp; Thay thế trang" data-title="Thuật toán LRU (Ít dùng gần đây nhất)" data-narr="LRU nhìn về quá khứ gần để dự đoán tương lai, chọn thay thế trang lâu nhất chưa được chạm tới. LRU đạt hiệu năng rất gần tối ưu và không bao giờ mắc nghịch lý Belady, nhưng cài đặt chính xác tốn nhiều chi phí phần cứng vì phải cập nhật ở mỗi lần truy cập nhớ.">
+<span class="kicker">Thuật toán 3 • Phổ biến nhất về lý thuyết</span>
+<h2>LRU (Least Recently Used) — Dựa trên quá khứ gần nhất</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Nguyên lý</b><span class="sub">Dùng quá khứ gần để dự đoán tương lai: chọn đẩy ra trang nào có thời điểm tham chiếu gần nhất XA NHẤT trong quá khứ.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Ưu điểm</b><span class="sub">Hiệu năng rất tốt, tiệm cận OPT trong thực tế; là thuật toán ngăn xếp nên KHÔNG BAO GIỜ mắc nghịch lý Belady.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Cách cài đặt chính xác</b><span class="sub">Dùng bộ đếm thời gian (Counter) ghi dấu mỗi lần truy cập, hoặc dùng ngăn xếp danh sách liên kết kép (Stack) đưa trang vừa dùng lên đỉnh.</span></span></li><li><span class="idx">4</span><span class="txt"><b>Nhược điểm</b><span class="sub">Chi phí phần cứng cao vì phải cập nhật dấu thời gian hoặc ngăn xếp ở MỌI lệnh truy cập bộ nhớ.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Bộ nhớ ảo, Nạp trang theo nhu cầu &amp; Thay thế trang" data-title="Thuật toán Clock (Cơ hội thứ hai)" data-narr="Thuật toán Clock, hay còn gọi là cơ hội thứ hai, xấp xỉ LRU với chi phí cực thấp bằng một bit tham chiếu R và con trỏ quay vòng. Nếu kim gặp trang có bit R bằng một, nó xóa R về không để cho thêm cơ hội rồi bước tiếp; gặp trang có R bằng không thì thay thế ngay." data-anim="flow">
+<span class="kicker">Thuật toán 4 • Xấp xỉ LRU trong thực tế</span>
+<h2>Clock (Second Chance) — Xấp xỉ LRU đơn giản và hiệu quả</h2>
+<div class="flow"><div class="f-step"><span class="f-num">Bước 1</span><h3>1. Hàng đợi vòng &amp; Bit R</h3><p>Các khung trang xếp thành vòng tròn như mặt đồng hồ; mỗi khung có 1 bit tham chiếu R (đặt R = 1 mỗi khi truy cập).</p></div><div class="f-step"><span class="f-num">Bước 2</span><h3>2. Kim đồng hồ quét</h3><p>Khi cần thay thế, kiểm tra khung tại vị trí kim đồng hồ đang chỉ.</p></div><div class="f-step"><span class="f-num">Bước 3</span><h3>3. Nếu R = 1 (Cho cơ hội 2)</h3><p>Đặt lại R = 0 (xóa cơ hội), giữ trang lại trong RAM và dịch kim sang khung kế tiếp.</p></div><div class="f-step"><span class="f-num">Bước 4</span><h3>4. Nếu R = 0 (Thay thế)</h3><p>Chọn ngay khung này làm nạn nhân, nạp trang mới với R = 1 và dịch kim sang vị trí tiếp theo.</p></div></div>
+<div class="takeaway"><b>Điểm cốt lõi:</b> Biến thể Enhanced Clock dùng cặp (R, Dirty) ưu tiên thay trang (0, 0) trước để tránh phải ghi đĩa.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 3 • Bộ nhớ ảo, Nạp trang theo nhu cầu &amp; Thay thế trang" data-title="Bảng so sánh 4 thuật toán thay thế trang" data-narr="Tóm lại, OPT là mốc chuẩn lý thuyết; FIFO rẻ nhất nhưng kém hiệu quả và mắc nghịch lý Belady; LRU rất tốt nhưng đắt phần cứng; còn Clock cân bằng hoàn hảo giữa chi phí và hiệu năng nên được dùng rộng rãi trong hệ điều hành thực tế.">
+<span class="kicker">Tổng hợp so sánh</span>
+<h2>So sánh OPT, FIFO, LRU và Clock</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Thuật toán</th><th>Tiêu chí chọn nạn nhân</th><th>Nghịch lý Belady</th><th>Chi phí &amp; Thực tế</th></tr></thead><tbody><tr><td>OPT</td><td>Lâu dùng lại nhất trong tương lai</td><td>Không</td><td>Không cài được (chỉ làm mốc chuẩn)</td></tr><tr><td>FIFO</td><td>Vào bộ nhớ sớm nhất</td><td>CÓ</td><td>Rất rẻ nhưng hiệu năng kém</td></tr><tr><td>LRU</td><td>Lâu nhất chưa dùng trong quá khứ</td><td>Không</td><td>Hiệu năng rất tốt nhưng đắt phần cứng</td></tr><tr><td>Clock</td><td>Vòng tròn quét bit R = 0</td><td>Không (ổn định)</td><td>Rẻ, gần LRU — dùng rộng rãi trong OS thực</td></tr></tbody></table></div>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 4 • Phân bổ khung trang, Thrashing &amp; Đệm trang" data-title="Phần 4: Phân bổ khung trang, Thrashing &amp; Đệm trang" data-narr="Phần bốn giải quyết bài toán đa tiến trình trong bộ nhớ ảo: phân bổ khung trang, phân biệt phạm vi thay thế cục bộ với toàn cục, hiện tượng Thrashing và kỹ thuật đệm trang.">
+<div class="sec-num">04</div>
+<span class="kicker">Phần 4</span>
+<h1>Phân bổ khung trang, Phạm vi thay thế, Thrashing và Đệm trang</h1>
+<div class="divider"></div>
+<p class="lead">Làm sao chia khung RAM hợp lý cho nhiều tiến trình, tránh sụp đổ hiệu năng do Thrashing và tăng tốc bằng kỹ thuật đệm trang.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Phân bổ khung trang, Thrashing &amp; Đệm trang" data-title="Chiến lược phân bổ khung trang cho các tiến trình" data-narr="Mỗi tiến trình cần một số khung tối thiểu để chạy được lệnh dài nhất. Khi chia tổng số khung RAM cho nhiều tiến trình, hệ điều hành có thể chia đều nhau hoặc chia theo tỷ lệ kích thước và mức độ ưu tiên để tránh lãng phí khung cho các tiến trình quá nhỏ.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Hai chiến lược phân bổ khung trang cố định (m khung cho n tiến trình)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Equal Allocation</span><h3>Phân bổ đều</h3><ul><li>Chia đều m khung cho n tiến trình: mỗi tiến trình nhận m / n khung.</li><li>Ví dụ: 100 khung cho 5 tiến trình → mỗi tiến trình 20 khung.</li><li>Nhược điểm: bất hợp lý khi tiến trình 10 KB lại nhận bằng tiến trình 127 KB.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Proportional Allocation</span><h3>Phân bổ theo tỷ lệ kích thước</h3><ul><li>Cấp khung tỷ lệ với kích thước tiến trình s_i: a_i = (s_i / S) × m (với S = Σ s_i).</li><li>Tiến trình lớn nhận nhiều khung hơn, tiến trình nhỏ nhận ít hơn (nhưng không dưới mức tối thiểu kiến trúc).</li><li>Có thể kết hợp thêm trọng số theo mức độ ưu tiên của tiến trình.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Phân bổ khung trang, Thrashing &amp; Đệm trang" data-title="Phạm vi thay thế Cục bộ (Local) và Toàn cục (Global)" data-narr="Khi thay thế trang, phạm vi cục bộ chỉ cho phép tiến trình tự thay trong tập khung của riêng nó, giúp cô lập hiệu năng ổn định. Ngược lại, phạm vi toàn cục cho phép lấy khung từ tiến trình khác, giúp tăng thông lượng chung nhưng dễ gây ảnh hưởng chéo.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Thay thế Cục bộ (Local) vs Thay thế Toàn cục (Global)</h2>
+<div class="compare"><div class="cmp-col"><span class="card-tag">Local Replacement</span><h3>Phạm vi Cục bộ</h3><ul><li>Tiến trình bị lỗi trang CHỈ được chọn trang nạn nhân trong tập khung trang của CHÍNH NÓ.</li><li>Số khung cấp cho mỗi tiến trình không đổi.</li><li>Ưu: cách ly hiệu năng, tiến trình này không làm chậm tiến trình khác. Nhược: không tận dụng được khung nhàn rỗi của tiến trình khác.</li></ul></div><div class="cmp-col alt"><span class="card-tag">Global Replacement</span><h3>Phạm vi Toàn cục</h3><ul><li>Tiến trình có thể chọn trang nạn nhân từ BẤT KỲ khung nào của hệ thống (kể cả lấy của tiến trình khác).</li><li>Số khung của mỗi tiến trình thay đổi động theo nhu cầu.</li><li>Ưu: thông lượng hệ thống cao hơn, phổ biến hơn. Nhược: tiến trình ưu tiên cao hoặc ăn nhiều RAM có thể cướp khung làm tiến trình khác bị lỗi trang liên tục.</li></ul></div></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Phân bổ khung trang, Thrashing &amp; Đệm trang" data-title="Hiện tượng Thrashing — Nguyên nhân và Cách khắc phục" data-narr="Thrashing là hiện tượng hệ điều hành rơi vào vòng xoáy hoán đổi trang liên tục, khiến hiệu suất CPU lao dốc gần về không vì quá nhiều tiến trình tranh nhau số khung RAM ít ỏi. Để khắc phục, hệ điều hành dùng mô hình tập làm việc Working Set hoặc kiểm soát tần suất lỗi trang và tạm đình chỉ bớt tiến trình.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Thrashing — Khi hệ thống tốn thời gian hoán đổi trang nhiều hơn chạy lệnh</h2>
+<div class="callout-box"><div class="main-point">Thrashing xảy ra khi mức độ đa chương quá cao khiến mỗi tiến trình không có đủ số khung trang cần thiết cho tập làm việc của nó → Lỗi trang xảy ra dồn dập, đĩa quá tải còn hiệu suất CPU sụp đổ gần về 0%.</div><p>Vòng xoáy nguy hiểm: CPU rảnh (vì tiến trình chờ đọc trang) → OS tưởng rảnh nên nạp thêm tiến trình mới → mỗi tiến trình càng thiếu khung → lỗi trang càng bùng nổ → CPU càng tụt dốc!</p></div>
+<div class="takeaway"><b>Mẹo ôn thi:</b> Cách chống Thrashing: (1) Mô hình Working Set (tập làm việc Δ) đảm bảo tổng khung yêu cầu ≤ tổng RAM, nếu vượt thì tạm treo (swap out) bớt tiến trình; (2) Kiểm soát tần suất lỗi trang (PFF) theo ngưỡng trên/dưới.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 4 • Phân bổ khung trang, Thrashing &amp; Đệm trang" data-title="Kỹ thuật Đệm trang (Page Buffering)" data-narr="Kỹ thuật đệm trang giúp giảm mạnh độ trễ lỗi trang bằng cách luôn giữ sẵn một bể khung trống. Khi cần nạp trang mới, hệ điều hành dùng ngay khung trống mà không chờ ghi trang bẩn, đồng thời giữ lại dữ liệu trang cũ để khôi phục tức thì nếu tiến trình sớm gọi lại.">
+<span class="kicker">Trọng tâm đề cương</span>
+<h2>Đệm trang (Page Buffering) — Tăng tốc phục hồi lỗi trang</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Duy trì bể khung trống (Free Frame Pool)</b><span class="sub">OS luôn giữ sẵn một tập nhỏ khung trang trống. Khi có lỗi trang, nạp ngay trang mới vào khung trống trước khi phải chờ ghi trang nạn nhân ra đĩa.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Ghi trang bẩn theo lô khi đĩa rảnh</b><span class="sub">Các trang nạn nhân có Dirty = 1 được đưa vào danh sách trang đã sửa và ghi ra đĩa khi thiết bị I/O rảnh rỗi.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Tái sử dụng nhanh (Soft Page Fault)</b><span class="sub">Giữ nguyên nội dung trang vừa bị đẩy ra trong bể khung trống; nếu tiến trình đột ngột gọi lại trang đó trước khi bị ghi đè, chỉ cần khôi phục liên kết mà không cần đọc đĩa!</span></span></li></ul>
+</section>
+<section class="slide slide-section" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Phần 5: Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-narr="Phần năm dành trọn để luyện giải mẫu từng bước cả ba dạng bài tập quan trọng nhất trong đề cương Chương ba: tính bit và dịch địa chỉ bảng trang, mô phỏng thay thế trang, và mô phỏng cấp phát bộ nhớ cùng hệ thống Buddy.">
+<div class="sec-num">05</div>
+<span class="kicker">Phần 5 • Luyện thi</span>
+<h1>Thực hành 3 Dạng bài tập trọng tâm Chương 3</h1>
+<div class="divider"></div>
+<p class="lead">Giải chi tiết từng bước cả 3 dạng bài tập được nêu đích danh trong Đề cương ôn tập môn Hệ điều hành.</p>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Dạng 1: Bộ công thức tính bit &amp; dịch địa chỉ phân trang" data-narr="Với dạng bài tập một, hãy thuộc năm công thức cốt lõi: số bit địa chỉ là log cơ số hai của dung lượng; số bit độ lệch là log cơ số hai của kích thước trang; số trang p bằng địa chỉ chia nguyên cho kích thước trang, độ lệch d là phần dư, và địa chỉ vật lý bằng số khung nhân kích thước trang cộng d.">
+<span class="kicker">Dạng bài tập 1</span>
+<h2>Bộ công thức chuẩn cho bài tập Phân trang &amp; Địa chỉ</h2>
+<pre class="code-box">1. Không gian logic = 2^m byte  ⇒  Địa chỉ logic có m bit
+2. Kích thước trang = 2^n byte  ⇒  Độ lệch offset d có n bit
+3. Số trang logic   = 2^(m − n) ⇒  Số hiệu trang p có (m − n) bit
+4. RAM vật lý       = 2^k byte  ⇒  Số khung = 2^(k − n) (f có k − n bit)
+5. Từ địa chỉ logic thập phân L:
+   • p = L div Kích_thước_trang   (phần nguyên)
+   • d = L mod Kích_thước_trang   (phần dư)
+   • Tra f = PageTable[p]  ⇒  Địa chỉ vật lý = f × Kích_thước_trang + d</pre>
+<div class="takeaway"><b>Ghi nhớ:</b> Thuộc nhanh bảng lũy thừa của 2: 1 KB = 2^10, 4 KB = 2^12, 1 MB = 2^20, 1 GB = 2^30.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Bài tập mẫu 1A: Tính số bit địa chỉ, trang, khung" data-narr="Xét bài mẫu một A: không gian logic có sáu mươi bốn trang, mỗi trang một kilobyte, RAM có ba mươi hai khung. Ta đổi ngay một kilobyte bằng hai mũ mười nên offset dài mười bit; sáu mươi bốn bằng hai mũ sáu nên số trang dài sáu bit, suy ra địa chỉ logic mười sáu bit. Ba mươi hai khung là năm bit, nên địa chỉ vật lý dài mười lăm bit.">
+<span class="kicker">Giải mẫu 1A</span>
+<h2>Bài mẫu 1A: Không gian logic 64 trang, mỗi trang 1 KB, RAM có 32 khung</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Đại lượng cần tìm</th><th>Cách tính</th><th>Kết quả</th></tr></thead><tbody><tr><td>Kích thước trang (2^n)</td><td>1 KB = 1024 byte = 2^10 byte</td><td>n = 10 bit cho offset d</td></tr><tr><td>Số trang logic (2^p)</td><td>64 trang = 2^6 trang</td><td>p = 6 bit cho số hiệu trang</td></tr><tr><td>Số bit địa chỉ logic</td><td>p + n = 6 + 10</td><td>16 bit (không gian 64 KB)</td></tr><tr><td>Số khung vật lý (2^f)</td><td>32 khung = 2^5 khung</td><td>f = 5 bit cho số hiệu khung</td></tr><tr><td>Số bit địa chỉ vật lý</td><td>f + n = 5 + 10</td><td>15 bit (RAM = 32 KB)</td></tr></tbody></table></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Bài tập mẫu 1B: Dịch địa chỉ logic sang vật lý từ bảng trang" data-narr="Sang bài mẫu một B với trang một nghìn không trăm hai mươi bốn byte. Với địa chỉ hai nghìn một trăm năm mươi, chia nguyên được trang hai, dư một trăm linh hai. Tra bảng trang thấy trang hai nằm ở khung bảy, vậy địa chỉ vật lý là bảy nhân một nghìn không trăm hai mươi bốn cộng một trăm linh hai bằng bảy nghìn hai trăm bảy mươi.">
+<span class="kicker">Giải mẫu 1B</span>
+<h2>Bài mẫu 1B: Trang 1024 byte; Bảng trang: P0→F5, P1→F2, P2→F7, P3→F1</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Địa chỉ logic L</th><th>p = L div 1024</th><th>d = L mod 1024</th><th>Khung f = PT[p]</th><th>Địa chỉ vật lý = f×1024 + d</th></tr></thead><tbody><tr><td>L = 500</td><td>0</td><td>500</td><td>5</td><td>5 × 1024 + 500 = 5620</td></tr><tr><td>L = 2150</td><td>2</td><td>102</td><td>7</td><td>7 × 1024 + 102 = 7270</td></tr><tr><td>L = 3072</td><td>3</td><td>0</td><td>1</td><td>1 × 1024 + 0 = 1024</td></tr><tr><td>L = 4200</td><td>4 (vượt bảng!)</td><td>—</td><td>Không hợp lệ</td><td>Lỗi truy cập (Trap)!</td></tr></tbody></table></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Bài tập mẫu 1C: Dịch nhanh địa chỉ hệ 16 (Hexa)" data-narr="Khi đề bài cho địa chỉ hệ mười sáu và trang bốn kilobyte, hãy nhớ mẹo cực nhanh: bốn kilobyte là mười hai bit, ứng với đúng ba chữ số thập lục phân cuối cùng. Bạn chỉ cần giữ nguyên ba chữ số cuối và thay chữ số đầu bằng số khung tra được trong bảng trang.">
+<span class="kicker">Giải mẫu 1C • Mẹo làm cực nhanh</span>
+<h2>Bài mẫu 1C: Hệ 16-bit, trang 4 KB (0x1000); P2→F9, P5→F3</h2>
+<pre class="code-box">• Kích thước trang = 4 KB = 2^12 byte ⇒ 12 bit cuối = ĐÚNG 3 chữ số Hexa!
+• Vậy chữ số Hexa đầu tiên chính là số trang p, 3 chữ số sau là offset d!
+
+Ví dụ 1: L = 0x2A3F  ⇒  p = 2, d = 0xA3F
+         Tra PT[2] = 9  ⇒  Địa chỉ vật lý = 0x9A3F
+
+Ví dụ 2: L = 0x5014  ⇒  p = 5, d = 0x014
+         Tra PT[5] = 3  ⇒  Địa chỉ vật lý = 0x3014</pre>
+<div class="takeaway"><b>Ghi nhớ:</b> Mẹo vàng: Mỗi 1 chữ số Hexa = đúng 4 bit! Trang 4 KB (12 bit) = 3 chữ số Hexa cuối giữ nguyên.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Dạng 2: Đề bài mẫu mô phỏng thay thế trang" data-narr="Chuyển sang dạng bài tập hai: mô phỏng nạp và thay thế trang. Ta sẽ dùng chung một chuỗi tham chiếu gồm mười hai bước với ba khung trang ban đầu rỗng để giải mẫu lần lượt bằng cả bốn thuật toán FIFO, OPT, LRU và Clock.">
+<span class="kicker">Dạng bài tập 2</span>
+<h2>Đề mẫu chung cho FIFO, OPT, LRU và Clock (3 khung trang ban đầu rỗng)</h2>
+<div class="callout-box"><div class="main-point">Chuỗi tham chiếu 12 bước:  7,  0,  1,  2,  0,  3,  0,  4,  2,  3,  0,  3</div><p>Ta sẽ lần lượt mô phỏng cả 4 thuật toán trên cùng chuỗi tham chiếu kinh điển này để thấy rõ cách theo dõi từng khung trang và so sánh tổng số lỗi trang (Page Faults).</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Giải mẫu 2A: Mô phỏng thay thế trang FIFO" data-narr="Với thuật toán FIFO trên ba khung trang, ba bước đầu nạp bảy, không, một đều gây lỗi trang. Bước bốn nạp hai thay bảy vào sớm nhất. Bước năm gọi không thì trúng. Tiếp tục xoay vòng đều theo thứ tự vào trước ra trước, tổng cộng FIFO bị mười lỗi trang trên mười hai bước.">
+<span class="kicker">Giải mẫu 2A • FIFO</span>
+<h2>Mô phỏng FIFO (3 khung) — Đẩy trang vào SỚM nhất</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Bước</th><th>1(7)</th><th>2(0)</th><th>3(1)</th><th>4(2)</th><th>5(0)</th><th>6(3)</th><th>7(0)</th><th>8(4)</th><th>9(2)</th><th>10(3)</th><th>11(0)</th><th>12(3)</th></tr></thead><tbody><tr><td>Khung 1</td><td>7</td><td>7</td><td>7</td><td>2*</td><td>2</td><td>2</td><td>2</td><td>4*</td><td>4</td><td>4</td><td>4</td><td>4</td></tr><tr><td>Khung 2</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3*</td><td>3</td><td>3</td><td>2*</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Khung 3</td><td>—</td><td>—</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0*</td><td>0</td><td>0</td><td>3*</td><td>3</td><td>3</td></tr><tr><td>Kết quả</td><td>Lỗi</td><td>Lỗi</td><td>Lỗi</td><td>Lỗi</td><td>Hit</td><td>Lỗi</td><td>Lỗi</td><td>Lỗi</td><td>Lỗi</td><td>Lỗi</td><td>Lỗi→0*</td><td>Hit</td></tr></tbody></table></div>
+<div class="takeaway"><b>Nhận xét:</b> Bước 11 (trang 0): thay khung 1 (chứa 4 vào sớm nhất trong {4,2,3}) → Tổng FIFO = 10 lỗi trang (2 lần Hit ở bước 5 và 12).</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Giải mẫu 2B: Mô phỏng thay thế trang OPT" data-narr="Cùng chuỗi đó nhưng dùng OPT: ở bước bốn, trong bảy, không và một thì số bảy không còn xuất hiện nữa nên thay ngay bảy. Ở bước sáu, số một không dùng nữa nên thay một. Nhờ nhìn trước tương lai, OPT chỉ gặp bảy lỗi trang, ít hơn FIFO tới ba lỗi.">
+<span class="kicker">Giải mẫu 2B • OPT</span>
+<h2>Mô phỏng OPT (3 khung) — Đẩy trang LÂU DÙNG LẠI nhất ở tương lai</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Bước</th><th>1(7)</th><th>2(0)</th><th>3(1)</th><th>4(2)</th><th>5(0)</th><th>6(3)</th><th>7(0)</th><th>8(4)</th><th>9(2)</th><th>10(3)</th><th>11(0)</th><th>12(3)</th></tr></thead><tbody><tr><td>Khung 1</td><td>7</td><td>7</td><td>7</td><td>2*</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Khung 2</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>4*</td><td>4</td><td>4</td><td>0*</td><td>0</td></tr><tr><td>Khung 3</td><td>—</td><td>—</td><td>1</td><td>1</td><td>1</td><td>3*</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td>Kết quả</td><td>Lỗi</td><td>Lỗi</td><td>Lỗi</td><td>Lỗi</td><td>Hit</td><td>Lỗi</td><td>Hit</td><td>Lỗi</td><td>Hit</td><td>Hit</td><td>Lỗi</td><td>Hit</td></tr></tbody></table></div>
+<div class="takeaway"><b>Nhận xét:</b> Giải thích bước 4: trong {7,0,1}, 7 không xuất hiện nữa → thay 7! Bước 6: trong {2,0,1}, 1 không xuất hiện nữa → thay 1! Tổng OPT chỉ có 7 lỗi trang.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Giải mẫu 2C: Mô phỏng thay thế trang LRU" data-narr="Với LRU, mỗi khi cần thay trang ta nhìn ngược về quá khứ. Ở bước sáu cần nạp ba, trong hai, không và một thì không vừa dùng ở bước năm, hai ở bước bốn, còn một xa nhất ở bước ba nên thay một. Tổng kết LRU gặp chín lỗi trang trên chuỗi này.">
+<span class="kicker">Giải mẫu 2C • LRU</span>
+<h2>Mô phỏng LRU (3 khung) — Đẩy trang LÂU NHẤT CHƯA DÙNG ở quá khứ</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Bước</th><th>1(7)</th><th>2(0)</th><th>3(1)</th><th>4(2)</th><th>5(0)</th><th>6(3)</th><th>7(0)</th><th>8(4)</th><th>9(2)</th><th>10(3)</th><th>11(0)</th><th>12(3)</th></tr></thead><tbody><tr><td>Khung 1</td><td>7</td><td>7</td><td>7</td><td>2*</td><td>2</td><td>2</td><td>2</td><td>4*</td><td>4</td><td>4</td><td>0*</td><td>0</td></tr><tr><td>Khung 2</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3*</td><td>3</td><td>3</td></tr><tr><td>Khung 3</td><td>—</td><td>—</td><td>1</td><td>1</td><td>1</td><td>3*</td><td>3</td><td>3</td><td>2*</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Kết quả</td><td>Lỗi</td><td>Lỗi</td><td>Lỗi</td><td>Lỗi</td><td>Hit</td><td>Lỗi</td><td>Hit</td><td>Lỗi</td><td>Lỗi</td><td>Lỗi</td><td>Lỗi</td><td>Hit</td></tr></tbody></table></div>
+<div class="takeaway"><b>Nhận xét:</b> Bước 6 (gọi 3): trong {2,0,1}, 0 vừa dùng ở bước 5, 2 ở bước 4, 1 xa nhất ở bước 3 → thay 1! Tổng LRU = 9 lỗi trang (tốt hơn FIFO).</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Giải mẫu 2D: Mô phỏng thuật toán Clock" data-narr="Khi giải bài tập thuật toán Clock, hãy nhớ một quy tắc vàng: mỗi khi trúng trang Hit, ta chỉ bật bit R của trang đó lên một chứ tuyệt đối không dịch kim đồng hồ. Kim đồng hồ chỉ quay khi xảy ra lỗi trang cần quét tìm khung có bit R bằng không để thay thế." data-anim="timeline">
+<span class="kicker">Giải mẫu 2D • Clock</span>
+<h2>Theo dõi kim đồng hồ &amp; bit R của Clock (3 khung, đầu chuỗi 7,0,1,2,0,3,0,4)</h2>
+<div class="timeline"><div class="t-item"><div class="t-date">B1–B3: 7, 0, 1</div><div class="t-desc">Nạp đủ 3 khung: [7(1), 0(1), 1(1)], kim chỉ lại vị trí 0 (trang 7). 3 lỗi.</div></div><div class="t-item"><div class="t-date">B4: gọi 2 (Lỗi)</div><div class="t-desc">Quét 7(1→0), 0(1→0), 1(1→0), quay về 7(0) → Thay 7 bằng 2(1)! Khung: [2(1), 0(0), 1(0)], kim→0.</div></div><div class="t-item"><div class="t-date">B5: gọi 0 (Hit)</div><div class="t-desc">0 đã có trong RAM → bật R của 0 lên 1! Khung: [2(1), 0(1), 1(0)], kim giữ nguyên ở 0.</div></div><div class="t-item"><div class="t-date">B6: gọi 3 (Lỗi)</div><div class="t-desc">Kim ở 0(1→0), bước sang 1(0) → Thay 1 bằng 3(1)! Khung: [2(1), 0(0), 3(1)], kim→2.</div></div><div class="t-item"><div class="t-date">B7: gọi 0 (Hit)</div><div class="t-desc">0 có trong RAM → bật R của 0 lên 1! Khung: [2(1), 0(1), 3(1)], kim giữ nguyên ở 2.</div></div><div class="t-item"><div class="t-date">B8: gọi 4 (Lỗi)</div><div class="t-desc">Quét 2(1→0), 0(1→0), 3(1→0), quay lại 2(0) → Thay 2 bằng 4(1)! Khung: [4(1), 0(0), 3(0)], kim→0.</div></div></div>
+<div class="takeaway"><b>Kết luận:</b> Quy tắc bất di bất dịch của Clock: khi Hit chỉ bật R = 1, KHÔNG dịch kim; chỉ dịch kim khi quét tìm trang thay thế!</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Dạng 3A: Đề bài mẫu First Fit, Best Fit, Worst Fit" data-narr="Bây giờ ta sang dạng bài tập ba: mô phỏng cấp phát bộ nhớ động. Với năm vùng trống một trăm, năm trăm, hai trăm, ba trăm và sáu trăm kilobyte, ta hãy cấp phát lần lượt bốn tiến trình hai trăm mười hai, bốn trăm mười bảy, một trăm mười hai và bốn trăm hai mươi sáu kilobyte.">
+<span class="kicker">Dạng bài tập 3A</span>
+<h2>Đề mẫu cấp phát vùng trống: First Fit, Best Fit, Worst Fit</h2>
+<div class="callout-box"><div class="main-point">Cho 5 vùng trống theo thứ tự:  100 KB,  500 KB,  200 KB,  300 KB,  600 KB.
+Cần cấp phát lần lượt 4 tiến trình:  P1 = 212 KB,  P2 = 417 KB,  P3 = 112 KB,  P4 = 426 KB.</div><p>Yêu cầu: Mô phỏng quá trình cấp phát, xác định vị trí từng tiến trình và các vùng trống còn lại sau mỗi chiến lược.</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Giải mẫu 3A-1: Mô phỏng First Fit" data-narr="Với First Fit, P một vào vùng năm trăm còn dư hai trăm tám mươi tám; P hai vào vùng sáu trăm còn dư một trăm tám mươi ba; P ba vào phần dư hai trăm tám mươi tám của vùng hai còn một trăm bảy mươi sáu. Tới P bốn cần bốn trăm hai mươi sáu kilobyte thì không còn vùng nào đủ lớn nên phải chờ, dù tổng bộ nhớ trống còn tới chín trăm năm mươi chín kilobyte.">
+<span class="kicker">Giải mẫu First Fit</span>
+<h2>Kết quả First Fit (Chọn vùng ĐẦU TIÊN đủ lớn)</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Tiến trình</th><th>Yêu cầu</th><th>Vùng được chọn</th><th>Phần trống còn lại ở vùng đó</th></tr></thead><tbody><tr><td>P1</td><td>212 KB</td><td>Vùng 2 (500 KB)</td><td>500 − 212 = 288 KB</td></tr><tr><td>P2</td><td>417 KB</td><td>Vùng 5 (600 KB)</td><td>600 − 417 = 183 KB</td></tr><tr><td>P3</td><td>112 KB</td><td>Vùng 2 còn lại (288 KB)</td><td>288 − 112 = 176 KB</td></tr><tr><td>P4</td><td>426 KB</td><td>KHÔNG CẤP ĐƯỢC (phải chờ!)</td><td>Lớn nhất còn lại chỉ là 300 KB</td></tr></tbody></table></div>
+<div class="takeaway"><b>Nhận xét:</b> Các vùng trống cuối cùng của First Fit: 100 KB, 176 KB, 200 KB, 300 KB, 183 KB (Tổng trống = 959 KB nhưng P4 vẫn không vào được — ví dụ điển hình của phân mảnh ngoài!).</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Giải mẫu 3A-2: Mô phỏng Best Fit" data-narr="Với Best Fit, P một vào vùng ba trăm, P hai vào vùng năm trăm, P ba vào vùng hai trăm, và P bốn vừa đẹp vào vùng sáu trăm còn dư một trăm bảy mươi bốn kilobyte. Trong ví dụ này, Best Fit là chiến lược duy nhất cấp phát thành công cho cả bốn tiến trình.">
+<span class="kicker">Giải mẫu Best Fit</span>
+<h2>Kết quả Best Fit (Chọn vùng NHỎ NHẤT đủ lớn)</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Tiến trình</th><th>Yêu cầu</th><th>Vùng được chọn</th><th>Phần trống còn lại ở vùng đó</th></tr></thead><tbody><tr><td>P1</td><td>212 KB</td><td>Vùng 4 (300 KB)</td><td>300 − 212 = 88 KB</td></tr><tr><td>P2</td><td>417 KB</td><td>Vùng 2 (500 KB)</td><td>500 − 417 = 83 KB</td></tr><tr><td>P3</td><td>112 KB</td><td>Vùng 3 (200 KB)</td><td>200 − 112 = 88 KB</td></tr><tr><td>P4</td><td>426 KB</td><td>Vùng 5 (600 KB)</td><td>600 − 426 = 174 KB</td></tr></tbody></table></div>
+<div class="takeaway"><b>Nhận xét:</b> Best Fit cấp phát thành công CẢ 4 tiến trình! Các vùng trống còn lại: 100 KB, 83 KB, 88 KB, 88 KB, 174 KB.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Giải mẫu 3A-3: Mô phỏng Worst Fit" data-narr="Với Worst Fit, P một lấy vùng lớn nhất là sáu trăm còn dư ba trăm tám mươi tám; P hai lấy vùng lớn nhất tiếp theo là năm trăm còn dư tám mươi ba; P ba lấy vùng ba trăm tám mươi tám còn dư hai trăm bảy mươi sáu. Đến P bốn cũng không đủ vùng liên tiếp nên phải chờ.">
+<span class="kicker">Giải mẫu Worst Fit</span>
+<h2>Kết quả Worst Fit (Chọn vùng LỚN NHẤT hiện có)</h2>
+<div class="tbl-wrap"><table class="os-tbl"><thead><tr><th>Tiến trình</th><th>Yêu cầu</th><th>Vùng được chọn</th><th>Phần trống còn lại ở vùng đó</th></tr></thead><tbody><tr><td>P1</td><td>212 KB</td><td>Vùng 5 (600 KB)</td><td>600 − 212 = 388 KB</td></tr><tr><td>P2</td><td>417 KB</td><td>Vùng 2 (500 KB)</td><td>500 − 417 = 83 KB</td></tr><tr><td>P3</td><td>112 KB</td><td>Vùng 5 còn lại (388 KB)</td><td>388 − 112 = 276 KB</td></tr><tr><td>P4</td><td>426 KB</td><td>KHÔNG CẤP ĐƯỢC (phải chờ!)</td><td>Lớn nhất còn lại chỉ là 300 KB</td></tr></tbody></table></div>
+<div class="takeaway"><b>Nhận xét:</b> Các vùng trống cuối cùng của Worst Fit: 100 KB, 83 KB, 200 KB, 300 KB, 276 KB.</div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Dạng 3B: Đề bài mẫu cấp phát Buddy System" data-narr="Tiếp theo là bài tập mẫu về hệ thống Buddy với bộ nhớ một nghìn không trăm hai mươi bốn kilobyte. Ta sẽ lần lượt cấp phát A một trăm, B hai trăm bốn mươi, C sáu mươi bốn kilobyte, sau đó giải phóng A rồi giải phóng C để thấy rõ cách chia đôi và gộp khối anh em.">
+<span class="kicker">Dạng bài tập 3B</span>
+<h2>Bài mẫu Hệ thống Buddy: Bộ nhớ 1024 KB (1 MB)</h2>
+<div class="callout-box"><div class="main-point">Thực hiện chuỗi yêu cầu tuần tự:
+(1) Cấp A = 100 KB  →  (2) Cấp B = 240 KB  →  (3) Cấp C = 64 KB  →  (4) Trả A  →  (5) Trả C</div><p>Lưu ý: Mọi khối cấp phát phải làm tròn lên lũy thừa nhỏ nhất của 2: A(100)→128 KB; B(240)→256 KB; C(64)→64 KB.</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Giải mẫu Buddy: Bước 1 &amp; 2 (Cấp A và B)" data-narr="Ở bước một, để cấp một trăm hai mươi tám kilobyte cho A, hệ thống chia đôi một nghìn không trăm hai mươi bốn thành năm trăm mười hai, rồi hai trăm năm mươi sáu, rồi một trăm hai mươi tám và cấp khối đầu cho A. Ở bước hai, B cần hai trăm năm mươi sáu kilobyte, vừa đúng khối trống bên cạnh nên cấp ngay." data-anim="bars">
+<span class="kicker">Giải mẫu Buddy (1/3)</span>
+<h2>Sau khi cấp A = 100 KB (khối 128) và B = 240 KB (khối 256)</h2>
+<div class="bar-strip"><div class="bar-seg tone-a" style="flex:1"><span class="bar-lbl">A (100/128)</span><span class="bar-sub">0–127</span></div><div class="bar-seg tone-free" style="flex:1"><span class="bar-lbl">Trống 128</span><span class="bar-sub">128–255</span></div><div class="bar-seg tone-b" style="flex:2"><span class="bar-lbl">B (240/256)</span><span class="bar-sub">256–511</span></div><div class="bar-seg tone-free" style="flex:4"><span class="bar-lbl">Trống 512 KB</span><span class="bar-sub">512–1023</span></div></div>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Bước 1 (A = 100 → cần 128): Chia 1024 → (512, 512) → (256, 256, 512) → (128, 128, 256, 512). Cấp khối 128 đầu cho A.</span></li><li><span class="idx">•</span><span class="txt">Bước 2 (B = 240 → cần 256): Đã có sẵn khối trống 256 KB (256–511) → Cấp ngay cho B không cần chia thêm!</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Giải mẫu Buddy: Bước 3 &amp; 4 (Cấp C và Trả A)" data-narr="Bước ba, C cần sáu mươi bốn kilobyte nên hệ thống chia đôi khối trống một trăm hai mươi tám bên cạnh A. Bước bốn, khi giải phóng A, khối một trăm hai mươi tám đầu trở nên trống nhưng chưa thể gộp ngay vì khối anh em bên cạnh vẫn đang có C sử dụng." data-anim="bars">
+<span class="kicker">Giải mẫu Buddy (2/3)</span>
+<h2>Sau khi cấp C = 64 KB (chia khối 128) và giải phóng A</h2>
+<div class="bar-strip"><div class="bar-seg tone-free" style="flex:1"><span class="bar-lbl">Trống 128</span><span class="bar-sub">A vừa trả</span></div><div class="bar-seg tone-c" style="flex:0.5"><span class="bar-lbl">C (64/64)</span><span class="bar-sub">128–191</span></div><div class="bar-seg tone-free" style="flex:0.5"><span class="bar-lbl">Trống 64</span><span class="bar-sub">192–255</span></div><div class="bar-seg tone-b" style="flex:2"><span class="bar-lbl">B (240/256)</span><span class="bar-sub">256–511</span></div><div class="bar-seg tone-free" style="flex:4"><span class="bar-lbl">Trống 512 KB</span><span class="bar-sub">512–1023</span></div></div>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Bước 3 (C = 64 → cần 64): Chia đôi khối trống 128 (128–255) thành hai khối 64, cấp khối đầu cho C.</span></li><li><span class="idx">•</span><span class="txt">Bước 4 (Trả A): Khối 128 đầu rảnh, NHƯNG buddy của nó (128–255) đang có C chiếm một nửa nên CHƯA gộp được!</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Giải mẫu Buddy: Bước 5 (Trả C và gộp khối dây chuyền)" data-narr="Đến bước năm khi giải phóng C, phép gộp dây chuyền diễn ra ngay lập tức: khối sáu mươi bốn của C gộp với anh em bên cạnh thành một trăm hai mươi tám, rồi gộp tiếp với khối một trăm hai mươi tám của A cũ thành khối trống hai trăm năm mươi sáu kilobyte." data-anim="bars">
+<span class="kicker">Giải mẫu Buddy (3/3)</span>
+<h2>Bước 5 (Trả C): Gộp dây chuyền 64+64 → 128, rồi 128+128 → 256!</h2>
+<div class="bar-strip"><div class="bar-seg tone-free" style="flex:2"><span class="bar-lbl">Trống 256 KB</span><span class="bar-sub">0–255 (đã gộp!)</span></div><div class="bar-seg tone-b" style="flex:2"><span class="bar-lbl">B (240/256)</span><span class="bar-sub">256–511</span></div><div class="bar-seg tone-free" style="flex:4"><span class="bar-lbl">Trống 512 KB</span><span class="bar-sub">512–1023</span></div></div>
+<ul class="blist compact"><li><span class="idx">•</span><span class="txt">Khi C (128–191) trả lại: gộp với buddy trống 64 (192–255) thành khối trống 128 (128–255).</span></li><li><span class="idx">•</span><span class="txt">Khối 128 mới lại thấy buddy 128 đầu (0–127) đang rảnh → Gộp tiếp thành khối trống 256 (0–255)!</span></li><li><span class="idx">•</span><span class="txt">Dừng lại vì buddy 256 kế bên (256–511) đang bị B giữ. Kết quả cuối: Trống 256, B(256), Trống 512.</span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Ba lỗi hay gặp khi làm bài tập hệ thống Buddy" data-narr="Khi giải bài tập Buddy, hãy nhớ ba lưu ý tránh mất điểm: chỉ gộp hai khối sinh ra từ cùng một khối cha, luôn kiểm tra gộp dây chuyền lên các cấp cao hơn, và phân mảnh trong chính là kích thước khối lũy thừa hai trừ đi nhu cầu thực của tiến trình.">
+<span class="kicker">Lưu ý tránh mất điểm</span>
+<h2>Ba lỗi cần tránh khi mô phỏng hệ thống Buddy</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Gộp nhầm 2 khối trống KHÔNG phải anh em</b><span class="sub">Chỉ được gộp hai khối cùng kích thước sinh ra từ CÙNG một khối cha (ví dụ 128–255 và 256–383 nằm khác nhánh cha thì KHÔNG gộp được!).</span></span></li><li><span class="idx">2</span><span class="txt"><b>Quên gộp dây chuyền lên cấp trên</b><span class="sub">Sau khi gộp thành khối 2^(k+1), phải kiểm tra tiếp xem buddy ở cấp (k+1) có rảnh không để gộp tiếp.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Tính sai phân mảnh trong</b><span class="sub">Phân mảnh trong của một khối Buddy = Kích_thước_khối_cấp − Nhu_cầu_thực (ví dụ A: 128 − 100 = 28 KB).</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Ba lỗi hay gặp khi mô phỏng thay thế trang" data-narr="Với bài tập thay thế trang, hãy nhớ ba điểm: nạp trang vào khung trống ban đầu vẫn tính là lỗi trang; khi trúng trang, FIFO không đổi thứ tự còn LRU phải cập nhật lại vị trí mới dùng; và cuối bài luôn kiểm tra tổng số trúng cộng số lỗi phải bằng độ dài chuỗi.">
+<span class="kicker">Lưu ý tránh mất điểm</span>
+<h2>Ba mẹo tránh nhầm lẫn khi giải bài tập Thay thế trang</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Các khung ban đầu rỗng luôn tính là Lỗi trang</b><span class="sub">3 bước nạp trang khác nhau đầu tiên vào 3 khung trống (Cold Miss) đều là Page Fault.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Đừng nhầm FIFO với LRU khi có Hit</b><span class="sub">Với FIFO, một lần Hit KHÔNG làm mới thứ tự hàng đợi; nhưng với LRU, một lần Hit cập nhật ngay thời điểm vừa dùng của trang đó!</span></span></li><li><span class="idx">3</span><span class="txt"><b>Kiểm tra lại bằng phép đếm</b><span class="sub">Tổng số lần Hit + Tổng số Lỗi trang phải bằng đúng độ dài chuỗi tham chiếu.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Công thức thời gian truy cập hiệu dụng bộ nhớ ảo" data-narr="Công thức thời gian truy cập hiệu dụng trong bộ nhớ ảo cho thấy sự chênh lệch khổng lồ giữa RAM và đĩa. Vì xử lý một lỗi trang mất hàng triệu nano giây, chỉ cần tỷ lệ lỗi trang ở mức một phần nghìn thôi là máy tính đã chậm đi bốn mươi lần.">
+<span class="kicker">Công thức mở rộng</span>
+<h2>Tác động của tỷ lệ lỗi trang p lên tốc độ hệ thống</h2>
+<div class="callout-box"><div class="main-point">Gọi p là xác suất xảy ra lỗi trang (0 ≤ p ≤ 1), ma là thời gian truy cập RAM, pft là thời gian xử lý 1 lỗi trang:</div><pre class="formula-box">EAT = (1 − p) × ma  +  p × pft</pre><p>Ví dụ: ma = 200 ns, pft = 8 ms = 8.000.000 ns. Chỉ cần p = 0,001 (1 lỗi / 1.000 truy cập) thì EAT đã vọt lên ~8.200 ns (chậm đi 40 lần!). Do đó phải giữ p cực nhỏ (dưới 10^-6).</p></div>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Ôn nhanh Phần 1: Địa chỉ &amp; Cấp phát liên tục" data-narr="Tổng kết lại Phần một: MMU bảo vệ bộ nhớ bằng thanh ghi Limit và dịch địa chỉ bằng thanh ghi Base; phân chương cố định gây phân mảnh trong, phân chương động gây phân mảnh ngoài; còn hệ thống Buddy chia và gộp khối theo lũy thừa của hai.">
+<span class="kicker">Tổng kết Chương 3 (1/4)</span>
+<h2>Điểm chốt Phần 1: Địa chỉ &amp; Phân chương</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>MMU &amp; Base/Limit</b><span class="sub">Kiểm tra L &lt; Limit trước khi cộng Base + L để bảo vệ bộ nhớ.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Phân chương cố định vs động</b><span class="sub">Cố định gây phân mảnh trong; Động gây phân mảnh ngoài (dùng First/Best/Worst Fit và nén).</span></span></li><li><span class="idx">3</span><span class="txt"><b>Buddy System</b><span class="sub">Cấp theo 2^k, chia đôi và gộp anh em cực nhanh, còn phân mảnh trong.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Ôn nhanh Phần 2: Phân trang, Phân đoạn &amp; TLB" data-narr="Ở Phần hai, nhớ rõ phân trang xóa phân mảnh ngoài, phân đoạn hỗ trợ bảo vệ logic, TLB tăng tốc tra bảng trang, bảng trang nhiều mức tiết kiệm bộ nhớ, còn tải động và liên kết động giúp giảm dung lượng chương trình trong RAM.">
+<span class="kicker">Tổng kết Chương 3 (2/4)</span>
+<h2>Điểm chốt Phần 2: Phân trang, Phân đoạn, TLB &amp; Liên kết động</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Phân trang &amp; Phân đoạn</b><span class="sub">Phân trang xóa phân mảnh ngoài; Phân đoạn dễ bảo vệ/chia sẻ; kết hợp cả hai lấy ưu điểm tối đa.</span></span></li><li><span class="idx">2</span><span class="txt"><b>TLB &amp; Bảng trang nhiều mức</b><span class="sub">TLB tăng tốc dịch địa chỉ; bảng trang nhiều mức giảm mạnh RAM cho bảng trang.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Tải động &amp; Liên kết động</b><span class="sub">Tải động nạp hàm khi gọi; liên kết động chia sẻ chung 1 bản thư viện DLL/.so trong RAM.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Ôn nhanh Phần 3: Bộ nhớ ảo &amp; Thay thế trang" data-narr="Ở Phần ba, cần thuộc sáu bước xử lý lỗi trang, vai trò của nạp trước, lý do một lệnh có thể gây nhiều lỗi trang, và nguyên lý hoạt động cùng ưu nhược điểm của bốn thuật toán OPT, FIFO, LRU và Clock.">
+<span class="kicker">Tổng kết Chương 3 (3/4)</span>
+<h2>Điểm chốt Phần 3: Bộ nhớ ảo &amp; 4 Thuật toán thay thế</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Nạp theo nhu cầu &amp; 6 bước Page Fault</b><span class="sub">Bit Valid = 0 gây bẫy, đọc từ đĩa vào khung trống/nạn nhân, bật Valid = 1 và chạy lại lệnh.</span></span></li><li><span class="idx">2</span><span class="txt"><b>Prepaging &amp; Nhiều lỗi trang</b><span class="sub">Nạp trước giảm lỗi ban đầu; 1 lệnh vắt trang + nhiều toán hạng có thể gây nhiều lỗi trang.</span></span></li><li><span class="idx">3</span><span class="txt"><b>4 thuật toán thay thế</b><span class="sub">OPT (tối ưu lý thuyết), FIFO (rẻ, có Belady), LRU (tốt, đắt), Clock (bit R vòng tròn, dùng thực tế).</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Ôn nhanh Phần 4: Phân bổ khung, Thrashing &amp; Đệm trang" data-narr="Phần bốn chốt lại ba ý: phân biệt thay thế cục bộ với toàn cục, hiểu nguyên nhân sụp đổ hiệu năng của hiện tượng Thrashing cùng cách chống bằng Working Set, và cơ chế tăng tốc của kỹ thuật đệm trang.">
+<span class="kicker">Tổng kết Chương 3 (4/4)</span>
+<h2>Điểm chốt Phần 4: Hiệu năng bộ nhớ ảo</h2>
+<ul class="blist"><li><span class="idx">1</span><span class="txt"><b>Phân bổ khung &amp; Phạm vi</b><span class="sub">Phân bổ đều hoặc theo tỷ lệ; thay thế Cục bộ (cô lập) vs Toàn cục (thông lượng cao).</span></span></li><li><span class="idx">2</span><span class="txt"><b>Thrashing</b><span class="sub">Lỗi trang liên tục làm sụp đổ CPU do thiếu khung; khắc phục bằng Working Set và PFF.</span></span></li><li><span class="idx">3</span><span class="txt"><b>Đệm trang (Page Buffering)</b><span class="sub">Giữ bể khung trống để nạp ngay, ghi trang bẩn khi đĩa rảnh và khôi phục nhanh Soft Fault.</span></span></li></ul>
+</section>
+<section class="slide" data-dur="6500" data-sec="Phần 5 • Ba dạng bài tập trọng tâm Chương 3 (Giải mẫu)" data-title="Kiểm tra nhanh 3 dạng bài tập Chương 3" data-narr="Với ba dạng bài tập đã giải mẫu trọn vẹn, bạn đã sẵn sàng xử lý mọi câu hỏi tính toán của Chương ba: từ đổi bit và dịch địa chỉ bảng trang, lập bảng thay thế trang đến mô phỏng cấp phát bộ nhớ và hệ thống Buddy." data-anim="pillars">
+<span class="kicker">Sẵn sàng vào phòng thi</span>
+<h2>Ba kỹ năng bài tập Chương 3 bạn đã làm chủ</h2>
+<div class="grid"><div class="card"><span class="card-tag">Dạng 1</span><h3>Bit &amp; Bảng trang</h3><p>Đổi 2^n nhanh, chia lấy p và d (hoặc tách 3 số Hexa với trang 4 KB), tính địa chỉ vật lý.</p></div><div class="card"><span class="card-tag">Dạng 2</span><h3>Mô phỏng thay thế trang</h3><p>Lập bảng khung trang rõ ràng cho OPT, FIFO, LRU, Clock; đếm chính xác số lỗi trang.</p></div><div class="card"><span class="card-tag">Dạng 3</span><h3>Cấp phát &amp; Buddy</h3><p>Mô phỏng First/Best/Worst Fit, chia đôi và gộp dây chuyền khối anh em Buddy chuẩn xác.</p></div></div>
+</section>
+<section class="slide slide-hero" data-dur="6500" data-sec="Hoàn thành Chương 3" data-title="Hoàn thành Chương 3" data-narr="Chúc mừng bạn đã hoàn thành sáu mươi sáu slide của Chương ba, Quản lý bộ nhớ. Hãy chuyển sang video cuối cùng, Chương bốn về Hệ thống file, để khép lại trọn bộ đề cương ôn tập môn Hệ điều hành.">
+<span class="hero-badge">HOÀN THÀNH CHƯƠNG 3</span>
+<h1>Bạn đã hoàn thành Chương 3: Quản lý Bộ nhớ!</h1>
+<div class="divider"></div>
+<p class="lead">Mở Mục lục (☰) để xem lại bất kỳ bài giải mẫu nào, hoặc chuyển sang Chương 4: Hệ thống file để hoàn tất toàn bộ đề cương môn Hệ điều hành.</p>
+<div class="hero-meta"><span class="pill">66 slide hoàn chỉnh</span><span class="pill">Đủ lý thuyết + 3 dạng bài tập</span><span class="pill">Tiếp theo: Chương 4</span></div>
+</section>
+</div>
+<div id="ctrl">
+  <button id="prev" aria-label="Slide trước" title="Slide trước (←)">◀</button>
+  <button id="play" aria-label="Phát hoặc dừng" title="Phát / Tạm dừng (Space)">❚❚</button>
+  <button id="next" aria-label="Slide sau" title="Slide sau (→)">▶</button>
+  <div id="prog-wrap" title="Bấm để chuyển nhanh theo tiến độ">
+    <div id="prog-total"><div id="fill-total"></div></div>
+    <div id="prog"><div id="fill"></div></div>
+  </div>
+  <div id="num"></div>
+  <button id="mute" aria-label="Bật hoặc tắt giọng đọc" title="Bật / Tắt giọng đọc">🔊</button>
+  <button id="toc-btn" aria-label="Danh sách slide" title="Mục lục slide">☰</button>
+</div>
+<div id="drawer" aria-hidden="true">
+  <div id="drawer-head">
+    <span>Mục lục slide (66 slide)</span>
+    <button id="drawer-close" aria-label="Đóng mục lục">✕</button>
+  </div>
+  <div id="drawer-list"></div>
+</div>
+<div id="start">
+  <span class="hero-badge">Chương 3 • HỆ ĐIỀU HÀNH • 66 SLIDE</span>
+  <h1>Chương 3: Quản lý Bộ nhớ</h1>
+  <p>Tổng hợp trọn vẹn theo Đề cương môn Hệ điều hành — Địa chỉ logic–vật lý, phân chương, Buddy, phân trang, TLB, bộ nhớ ảo, thay thế trang và 3 dạng bài tập giải mẫu.</p>
+  <button id="go">Bắt đầu xem</button>
+  <p class="cap">Video có giọng đọc tiếng Việt dùng giọng có sẵn trên trình duyệt hoặc thiết bị của bạn. Bật loa trước khi xem.</p>
+</div>
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var LANG='vi-VN';
+var PHON={"os": "ô ét", "cpu": "xê pê u", "ram": "ram", "rom": "rom", "bios": "bai ót", "uefi": "u e ép i", "mbr": "em bi a", "bootloader": "bút lốt đơ", "bootstrap": "bút tráp", "post": "pốt", "i/o": "ai ô", "io": "ai ô", "dma": "đê em ây", "api": "ây pi ai", "posix": "pô xích", "win32": "win ba hai", "cli": "xê lờ i", "gui": "gờ u i", "shell": "seo", "bash": "bát", "kernel": "cơ nồ", "microkernel": "mai cờ rô cơ nồ", "monolithic": "mô nô li thíc", "exokernel": "ếch xô cơ nồ", "syscall": "xít côn", "system call": "xít tầm côn", "system calls": "xít tầm côn", "trap": "tráp", "interrupt": "in tơ rắp", "hal": "hát a lờ", "dll": "đê lờ lờ", "unix": "u ních", "linux": "li nức", "minix": "mi ních", "windows": "win đâu", "ms-dos": "em ét đót", "dos": "đót", "mac os x": "mác ô ét mười", "macos": "mác ô ét", "android": "an đờ roi", "ios": "ai ô ét", "symbian": "xim bi ân", "ibm": "ai bi em", "intel": "in theo", "eniac": "e ni ắc", "wimp": "wim", "pc": "pê xê", "pcb": "pê xê bê", "pid": "pê ai đi", "tcb": "tê xê bê", "new": "niu", "ready": "rét đi", "running": "răn ning", "waiting": "uây ting", "blocked": "bờ lốc", "terminated": "tơ mi nây tựt", "context switch": "con tếch xờ uých", "dispatcher": "đít pát chơ", "heap": "híp", "stack": "xờ tắc", "text": "tếch", "data": "đây ta", "fork": "phóc", "exec": "ếch xéc", "wait": "uây", "exit": "ếch xít", "thread": "thờ rét", "threads": "thờ rét", "multithreading": "man ti thờ rét đinh", "pthreads": "pê thờ rét", "rpc": "a pê xê", "smp": "ét em pê", "amdahl": "am đan", "fcfs": "ép xê ép ét", "fifo": "phai phô", "sjf": "ét giây ép", "srtf": "ét a tê ép", "round robin": "rao rô bin", "rr": "a a", "gantt": "gan", "quantum": "quan tâm", "preemptive": "pờ ri em típ", "non-preemptive": "non pờ ri em típ", "multilevel queue": "man ti le vồ kiu", "multilevel feedback queue": "man ti le vồ phít bách kiu", "aging": "ây dinh", "ipc": "ai pê xê", "shared memory": "se me mô ri", "message passing": "mét xít pát xinh", "race condition": "rây con đi sần", "critical section": "cờ ri ti cồ xéc sần", "mutual exclusion": "miu tru ồ ích cờ lu dần", "progress": "pờ rô gờ rét", "bounded waiting": "bao đựt uây ting", "peterson": "pi tơ xơn", "test_and_set": "tét en xét", "test and set": "tét en xét", "compare_and_swap": "com pe en xờ oáp", "atomic": "a tô mích", "busy waiting": "bi di uây ting", "spinlock": "xờ pin lốc", "mutex": "miu tếch", "semaphore": "xê ma pho", "semaphores": "xê ma pho", "signal": "xích nồ", "monitor": "mo ni tơ", "producer": "pờ rô điêu xơ", "consumer": "con xiu mơ", "buffer": "bắp phơ", "deadlock": "đét lốc", "starvation": "xờ ta vây sần", "banker": "banh cơ", "safe state": "xếp xờ tết", "rag": "a ây gi", "mmu": "em em u", "base": "bây", "limit": "li mít", "relocation": "ri lô cây sần", "buddy": "bắt đi", "first fit": "phớt phít", "best fit": "bét phít", "worst fit": "uốt phít", "next fit": "nếch phít", "compaction": "com pắc sần", "paging": "pây dinh", "segmentation": "xéc men tây sần", "page": "pây", "frame": "phờ rêm", "offset": "óp xét", "page table": "pây tây bồ", "ptbr": "pê tê bê a", "tlb": "tê lờ bê", "hit ratio": "hít rây si ô", "hit": "hít", "miss": "mít", "eat": "i ây ti", "dynamic loading": "đai na mích lốt đinh", "dynamic linking": "đai na mích linh kinh", "shared library": "se lai bờ ra ri", "virtual memory": "vơ tru ồ me mô ri", "demand paging": "đi man pây dinh", "page fault": "pây phôn", "valid": "va lít", "invalid": "in va lít", "dirty bit": "đơ ti bít", "modify bit": "mo đi phai bít", "prepaging": "pờ ri pây dinh", "opt": "ô pê tê", "optimal": "óp ti mồ", "lru": "lờ a u", "clock": "cờ lốc", "second chance": "xê cần chan", "belady": "bê la đi", "thrashing": "thờ rát sinh", "working set": "uốc kinh xét", "swap": "xờ oáp", "bit": "bít", "byte": "bai", "kb": "ki lô bai", "mb": "mê ga bai", "gb": "gi ga bai", "file": "phai", "fcb": "ép xê bê", "fat": "phát", "fat16": "phát mười sáu", "fat32": "phát ba hai", "ntfs": "en tê ép ét", "ext4": "ếch xờ tê bốn", "inode": "ai nốt", "i-node": "ai nốt", "bitmap": "bít máp", "bit vector": "bít véc tơ", "free list": "phờ ri lít", "acl": "ây xê lờ", "chmod": "xê hát mốt", "fsck": "ép ét xê ca", "chkdsk": "chếch đít", "journaling": "giơ nơ linh", "raid": "rết", "mount": "mao", "symlink": "xim linh", "hard link": "hát linh", "soft link": "xóp linh", "eof": "i ô ép", "open": "ô pần", "read": "rít", "write": "rai", "close": "cờ lâu", "seek": "xích", "lseek": "eo xích", "metadata": "mê ta đây ta", "cluster": "cờ lát tơ", "sector": "xéc tơ", "block": "bờ lốc", "dijkstra": "đai xờ tra"};
+var ANIMS={
+  timeline:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.t-item');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},450+i*1300)});
+  },
+  flow:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.f-step');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},450+i*1250)});
+  },
+  pillars:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.card');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},400+i*1150)});
+  },
+  bars:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.bar-seg');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},350+i*900)});
+  }
+};
+
+var cur=0,playing=false,started=false,speechDone=true,muted=false,tok=0,t0=0,elapsed=0,timers=[],audio=null;
+var synth=window.speechSynthesis,voice=null,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pickVoice(){
+  if(!synth)return;
+  var v=synth.getVoices();
+  voice=null;
+  for(var i=0;i<v.length;i++){
+    if(v[i].lang&&v[i].lang.toLowerCase().indexOf(LANG.slice(0,2).toLowerCase())===0){voice=v[i];break}
+  }
+}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function dur(i){return +slides[i].dataset.dur||6500}
+var keys=Object.keys(PHON).sort(function(a,b){return b.length-a.length}),re=null;
+if(keys.length)re=new RegExp('(?<![\\p{L}\\p{N}])('+keys.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')(?![\\p{L}\\p{N}])','giu');
+function phonetic(t){return re?t.replace(re,function(w){return PHON[w.toLowerCase()]||w}):t}
+
+var dList=document.getElementById('drawer-list');
+var dItems=[];
+slides.forEach(function(s,i){
+  var btn=document.createElement('button');
+  btn.className='d-item';
+  var title=s.dataset.title||('Slide '+(i+1));
+  btn.innerHTML='<span class="d-n">'+(i+1)+'</span><span>'+title+'</span>';
+  btn.onclick=function(){closeDrawer();show(i)};
+  dList.appendChild(btn);
+  dItems.push(btn);
+});
+function closeDrawer(){
+  var d=document.getElementById('drawer');
+  d.classList.remove('open');
+  d.setAttribute('aria-hidden','true');
+}
+
+function speak(){
+  speechDone=true;tok++;
+  if(audio){audio.pause();audio=null}
+  if(synth)synth.cancel();
+  if(!started||muted)return;
+  var s=slides[cur],mine=tok;
+  function fin(){if(tok===mine)speechDone=true}
+  if(s.dataset.audio){
+    audio=new Audio(s.dataset.audio);speechDone=false;audio.onended=fin;audio.onerror=fin;
+    if(playing)audio.play().catch(fin);
+    return;
+  }
+  if(!synth||!s.dataset.narr)return;
+  var u=new SpeechSynthesisUtterance(phonetic(s.dataset.narr));
+  u.lang=LANG;if(voice)u.voice=voice;u.rate=.98;
+  speechDone=false;u.onend=u.onerror=fin;
+  synth.speak(u);
+  if(!playing)synth.pause();
+}
+function show(n){
+  cur=(n+slides.length)%slides.length;
+  slides.forEach(function(s,i){s.classList.toggle('on',i===cur)});
+  dItems.forEach(function(b,i){b.classList.toggle('active',i===cur)});
+  timers.forEach(clearTimeout);timers=[];
+  elapsed=0;t0=performance.now();
+  document.getElementById('num').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('fill-total').style.width=((cur+1)/slides.length*100)+'%';
+  var sec=slides[cur].dataset.sec;
+  if(sec)document.getElementById('crumb').textContent=sec;
+  var a=slides[cur].dataset.anim;if(a&&ANIMS[a])ANIMS[a](later,reduce);
+  speak();
+}
+function setPlay(){document.getElementById('play').textContent=playing?'❚❚':'▶'}
+function tick(now){
+  if(playing){
+    elapsed+=now-t0;
+    if(elapsed>=dur(cur)&&speechDone){
+      if(cur<slides.length-1)show(cur+1);
+      else{playing=false;setPlay()}
+    }
+  }
+  t0=now;
+  document.getElementById('fill').style.width=Math.min(100,elapsed/dur(cur)*100)+'%';
+  requestAnimationFrame(tick);
+}
+document.getElementById('play').onclick=function(){
+  if(!started)return;
+  if(!playing&&cur===slides.length-1&&elapsed>=dur(cur)&&speechDone){playing=true;setPlay();show(0);return}
+  playing=!playing;setPlay();
+  if(audio){if(playing)audio.play();else audio.pause()}
+  else if(synth&&!muted){if(playing)synth.resume();else synth.pause()}
+};
+document.getElementById('mute').onclick=function(){
+  muted=!muted;this.textContent=muted?'🔇':'🔊';
+  if(muted){if(synth)synth.cancel();if(audio)audio.pause();speechDone=true;tok++}else speak();
+};
+document.getElementById('prev').onclick=function(){show(cur-1)};
+document.getElementById('next').onclick=function(){show(cur+1)};
+document.getElementById('go').onclick=function(){
+  started=true;playing=true;setPlay();
+  document.getElementById('start').style.display='none';show(0);
+};
+document.getElementById('toc-btn').onclick=function(){
+  var d=document.getElementById('drawer');
+  var open=!d.classList.contains('open');
+  d.classList.toggle('open',open);
+  d.setAttribute('aria-hidden',open?'false':'true');
+  if(open&&dItems[cur])dItems[cur].scrollIntoView({block:'center'});
+};
+document.getElementById('drawer-close').onclick=closeDrawer;
+document.getElementById('prog-wrap').onclick=function(e){
+  var r=this.getBoundingClientRect();
+  var idx=Math.floor((e.clientX-r.left)/r.width*slides.length);
+  idx=Math.max(0,Math.min(slides.length-1,idx));
+  show(idx);
+};
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeDrawer();
+  else if(e.key==='ArrowRight')show(cur+1);
+  else if(e.key==='ArrowLeft')show(cur-1);
+  else if(e.key===' '&&started){e.preventDefault();document.getElementById('play').click()}
+});
+show(0);setPlay();t0=performance.now();requestAnimationFrame(tick);
+document.getElementById('go').focus();
+})();
+</script>
+</body>
+</html>
