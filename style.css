@@ -149,6 +149,102 @@ h2 {
   font-size: 13px;
 }
 
+.subject-badge.video-badge--mp4 {
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 12px;
+}
+
+.video-group + .video-group {
+  margin-top: 20px;
+}
+
+.video-group-title {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.video-modal[hidden] {
+  display: none;
+}
+
+.video-modal-dialog {
+  width: min(920px, 100%);
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+}
+
+.video-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.video-modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.video-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.video-modal-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.video-modal-link:hover {
+  text-decoration: underline;
+}
+
+.video-modal-close {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.video-modal-close:hover {
+  background: #f1f5f9;
+}
+
+.video-modal-player {
+  display: block;
+  width: 100%;
+  max-height: 75vh;
+  background: #000000;
+}
+
 .category-card--muted {
   opacity: 0.78;
 }
@@ -263,7 +359,8 @@ h2 {
 .secondary-btn,
 #nextBtn,
 #restartBtn,
-#retryWrongBtn {
+#retryWrongBtn,
+#viewWrongVideoBtn {
   min-height: 44px;
   padding: 12px 18px;
   border-radius: 8px;
@@ -423,7 +520,8 @@ h2 {
 
 #nextBtn,
 #restartBtn,
-#retryWrongBtn {
+#retryWrongBtn,
+#viewWrongVideoBtn {
   margin-top: 18px;
   border: none;
   background: #2563eb;
@@ -434,9 +532,18 @@ h2 {
   background: #16a34a;
 }
 
+#viewWrongVideoBtn {
+  background: #b91c1c;
+}
+
+#viewWrongVideoBtn:hover {
+  background: #991b1b;
+}
+
 #nextBtn,
 #restartBtn,
 #retryWrongBtn,
+#viewWrongVideoBtn,
 #resultBox {
   display: none;
 }
@@ -462,7 +569,8 @@ h2 {
 }
 
 .result-actions #restartBtn,
-.result-actions #retryWrongBtn {
+.result-actions #retryWrongBtn,
+.result-actions #viewWrongVideoBtn {
   margin-top: 0;
 }
 
@@ -521,6 +629,218 @@ h2 {
 .review-number {
   color: #334155;
   font-weight: bold;
+}
+
+.stickman-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.stickman-modal.open {
+  display: flex;
+}
+
+.stickman-modal-card {
+  width: min(920px, 100%);
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.stickman-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stickman-modal-head h3 {
+  margin: 0;
+  color: #111827;
+  font-size: 20px;
+}
+
+#closeStickmanModal {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.stickman-progress-wrap {
+  padding: 16px 0;
+}
+
+#stickmanStatusText {
+  margin: 0 0 10px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.stickman-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+#stickmanBarFill {
+  height: 100%;
+  width: 0%;
+  background: #b91c1c;
+  transition: width 0.35s ease;
+}
+
+.stickman-error-box {
+  display: none;
+  padding: 14px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  line-height: 1.5;
+  font-size: 14.5px;
+}
+
+.stickman-video-wrap {
+  display: none;
+}
+
+#stickmanVideoPlayer {
+  width: 100%;
+  max-height: 70vh;
+  border-radius: 10px;
+  background: #000000;
+}
+
+.stickman-video-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  color: #475569;
+  font-size: 14px;
+}
+
+.playlist-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.playlist-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.playlist-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.playlist-nav-btn {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.playlist-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.playlist-question {
+  margin: 10px 0 8px;
+  font-weight: 700;
+  color: #111827;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.playlist-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 640px) {
+  .playlist-detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+.playlist-ans {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.playlist-ans.wrong {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.playlist-ans.right {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.playlist-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  max-height: 86px;
+  overflow-y: auto;
+}
+
+.playlist-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.playlist-chip.active {
+  border-color: #b91c1c;
+  background: #b91c1c;
+  color: #ffffff;
 }
 
 .review-status {

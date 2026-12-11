@@ -33,6 +33,7 @@ const finalScoreEl = document.getElementById('finalScore');
 const resultMessageEl = document.getElementById('resultMessage');
 const restartBtn = document.getElementById('restartBtn');
 const retryWrongBtn = document.getElementById('retryWrongBtn');
+const viewWrongVideoBtn = document.getElementById('viewWrongVideoBtn');
 const reviewBoxEl = document.getElementById('reviewBox');
 const reviewListEl = document.getElementById('reviewList');
 const changeSubjectLink = document.querySelector('.secondary-btn');
@@ -577,7 +578,102 @@ function showResult(teacherName) {
 
   const wrongRecords = getWrongRecords();
   retryWrongBtn.style.display = wrongRecords.length ? 'inline-block' : 'none';
+  if (viewWrongVideoBtn) {
+    viewWrongVideoBtn.style.display = wrongRecords.length ? 'inline-block' : 'none';
+  }
+  saveWrongVideoPayload(wrongRecords);
   reviewBoxEl.style.display = answerRecords.length ? 'block' : 'none';
+}
+
+function buildWrongVideoPayload(wrongRecords) {
+  const subject = getActiveSubject();
+  return {
+    subjectId: subject.id,
+    subjectName: subject.name,
+    shortName: subject.shortName,
+    teacherName: subject.teacherName,
+    categoryPath: subject.categoryPath,
+    score: score,
+    totalQuestions: activeQuestions.length,
+    wrongRecords: wrongRecords.map(function(rec) {
+      return {
+        question: rec.question,
+        answers: rec.answers,
+        selected: rec.selected,
+        correct: rec.correct,
+        explanation: rec.explanation
+      };
+    })
+  };
+}
+
+function saveWrongVideoPayload(wrongRecords) {
+  if (!wrongRecords || !wrongRecords.length) {
+    return null;
+  }
+
+  const payload = buildWrongVideoPayload(wrongRecords);
+  const serialized = JSON.stringify(payload);
+
+  try {
+    sessionStorage.setItem('quizApp_wrongVideoPayload', serialized);
+    localStorage.setItem('quizApp_wrongVideoPayload', serialized);
+    if (payload.subjectId && payload.subjectId.indexOf('tthcm') === 0) {
+      sessionStorage.setItem('quizApp_wrongVideoPayload_tthcm', serialized);
+      localStorage.setItem('quizApp_wrongVideoPayload_tthcm', serialized);
+    }
+  } catch (error) {
+    // Ignore storage quota / privacy mode errors; URL hash fallback handles it.
+  }
+
+  return payload;
+}
+
+let stickmanController = null;
+
+function ensureStickmanController() {
+  if (stickmanController || typeof StickmanPlaylist === 'undefined') {
+    return stickmanController;
+  }
+  const videoEl = document.getElementById('stickmanVideoPlayer');
+  if (!videoEl) return null;
+
+  stickmanController = StickmanPlaylist.createController({
+    modal: document.getElementById('stickmanModal'),
+    title: document.getElementById('stickmanModalTitle'),
+    errorBox: document.getElementById('stickmanErrorBox'),
+    videoWrap: document.getElementById('stickmanVideoWrap'),
+    video: videoEl,
+    badge: document.getElementById('stickmanBadge'),
+    status: document.getElementById('stickmanStatusText'),
+    detail: document.getElementById('stickmanDetailBox'),
+    selectedText: document.getElementById('stickmanSelectedText'),
+    correctText: document.getElementById('stickmanCorrectText'),
+    chips: document.getElementById('stickmanChips'),
+    prevBtn: document.getElementById('stickmanPrevBtn'),
+    nextBtn: document.getElementById('stickmanNextBtn'),
+    downloadLink: document.getElementById('stickmanDownloadLink')
+  });
+  return stickmanController;
+}
+
+function openWrongVideoReview() {
+  const wrongRecords = getWrongRecords();
+  if (!wrongRecords.length) {
+    return;
+  }
+  const subject = getActiveSubject();
+  const controller = ensureStickmanController();
+  if (controller) {
+    controller.start(subject.id, subject.name, wrongRecords);
+  }
+}
+
+const closeStickmanBtn = document.getElementById('closeStickmanModal');
+if (closeStickmanBtn) {
+  closeStickmanBtn.addEventListener('click', function() {
+    if (stickmanController) stickmanController.close();
+  });
 }
 
 function restartQuiz() {
@@ -590,5 +686,8 @@ nextBtn.addEventListener('click', function() {
 document.addEventListener('keydown', handleQuizShortcut);
 restartBtn.addEventListener('click', restartQuiz);
 retryWrongBtn.addEventListener('click', startWrongRound);
+if (viewWrongVideoBtn) {
+  viewWrongVideoBtn.addEventListener('click', openWrongVideoReview);
+}
 
 startRound();

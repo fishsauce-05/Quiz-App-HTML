@@ -1,0 +1,5647 @@
+{
+  "timestamp": "2026-12-11T21:49:53",
+  "summary": {
+    "total_questions": 536,
+    "old_counts": {
+      "chapter1": 69,
+      "chapter2": 65,
+      "chapter3": 154,
+      "chapter4": 102,
+      "chapter5": 88,
+      "chapter6": 58
+    },
+    "new_counts": {
+      "chapter1": 23,
+      "chapter2": 63,
+      "chapter3": 164,
+      "chapter4": 116,
+      "chapter5": 57,
+      "chapter6": 113
+    },
+    "placed_mp4": 512,
+    "placed_mp3": 512,
+    "missing_mp4_total": 24,
+    "kept_in_place_video": 34,
+    "moved_or_renumbered_video": 478,
+    "archived_orphans_count": 93
+  },
+  "missing_videos": {
+    "chapter1": [],
+    "chapter2": [],
+    "chapter3": [],
+    "chapter4": [
+      {
+        "new_q": 110,
+        "old_ch": 5,
+        "old_q": 73,
+        "question": "“Đoàn kết là một truyền thống cực kỳ quý báu của Đảng và của dân ta. Các đồng chí từ Trung ương đến các chi bộ cần phải giữ gìn sự đoàn kết nhất trí của Đảng như giữ gìn con ngươi của mắt mình”. Câu viết trên ở trong tác phẩm nào của Hồ Chí Minh?"
+      },
+      {
+        "new_q": 111,
+        "old_ch": 5,
+        "old_q": 82,
+        "question": "Chọn cụm từ điền vào chỗ trống theo tư tưởng Hồ Chí Minh: “Cần phải giữ gìn sự đoàn kết nhất trí của Đảng như giữ gìn ...”."
+      }
+    ],
+    "chapter5": [
+      {
+        "new_q": 7,
+        "old_ch": 5,
+        "old_q": 64,
+        "question": "Theo Hồ Chí Minh, Mặt trận dân tộc thống nhất phải dựa trên cơ sở:"
+      },
+      {
+        "new_q": 9,
+        "old_ch": 5,
+        "old_q": 66,
+        "question": "Luận điểm “Chủ nghĩa dân tộc là một động lực lớn của đất nước” của Hồ Chí Minh được trích từ tác phẩm nào?"
+      },
+      {
+        "new_q": 10,
+        "old_ch": 5,
+        "old_q": 67,
+        "question": "Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh) được thành lập vào thời gian nào?"
+      },
+      {
+        "new_q": 11,
+        "old_ch": 5,
+        "old_q": 68,
+        "question": "Theo Hồ Chí Minh, đoàn kết quốc tế có vai trò như thế nào đối với thắng lợi của cách mạng?"
+      },
+      {
+        "new_q": 12,
+        "old_ch": 5,
+        "old_q": 69,
+        "question": "Chọn phương án trả lời đúng theo tư tưởng Hồ Chí Minh về nguyên tắc ngoại giao:"
+      },
+      {
+        "new_q": 13,
+        "old_ch": 5,
+        "old_q": 70,
+        "question": "Mối quan hệ giữa nội lực và ngoại lực trong phát triển kinh tế theo tư tưởng Hồ Chí Minh là:"
+      },
+      {
+        "new_q": 14,
+        "old_ch": 5,
+        "old_q": 71,
+        "question": "Trong tư tưởng Hồ Chí Minh, lực lượng chủ yếu của khối đại đoàn kết dân tộc là:"
+      },
+      {
+        "new_q": 15,
+        "old_ch": 5,
+        "old_q": 72,
+        "question": "Tìm yếu tố KHÔNG nằm trong Mặt trận Dân tộc thống nhất:"
+      },
+      {
+        "new_q": 16,
+        "old_ch": 5,
+        "old_q": 74,
+        "question": "Tên khối đoàn kết dân tộc do Hội nghị Trung ương Đảng lần thứ 6 (11/1939) xác định là mặt trận nào?"
+      },
+      {
+        "new_q": 17,
+        "old_ch": 5,
+        "old_q": 75,
+        "question": "Theo tư tưởng Hồ Chí Minh, một trong những nguyên tắc của đoàn kết quốc tế là:"
+      },
+      {
+        "new_q": 18,
+        "old_ch": 5,
+        "old_q": 76,
+        "question": "Hồ Chí Minh cho rằng những lực lượng cần đoàn kết quốc tế gồm:"
+      },
+      {
+        "new_q": 19,
+        "old_ch": 5,
+        "old_q": 77,
+        "question": "Trong các luận điểm sau, luận điểm nào của Hồ Chí Minh?"
+      },
+      {
+        "new_q": 20,
+        "old_ch": 5,
+        "old_q": 78,
+        "question": "Theo tư tưởng Hồ Chí Minh, yếu tố nào được xác định là mục tiêu, nhiệm vụ hàng đầu của Đảng, của dân tộc?"
+      },
+      {
+        "new_q": 21,
+        "old_ch": 5,
+        "old_q": 79,
+        "question": "Chọn cụm từ điền vào chỗ trống để hoàn thành câu thơ của Hồ Chí Minh: “Rằng đây bốn bể một nhà, ... đều là anh em”."
+      },
+      {
+        "new_q": 22,
+        "old_ch": 5,
+        "old_q": 80,
+        "question": "Điền từ vào chỗ trống trong câu nói của Hồ Chí Minh: “Bây giờ còn một điểm rất quan trọng, cũng là điểm mẹ. Điểm này mà thực hiện tốt thì đẻ ra con cháu đều tốt: Đó là ...”."
+      },
+      {
+        "new_q": 23,
+        "old_ch": 5,
+        "old_q": 81,
+        "question": "Trong tư tưởng Hồ Chí Minh, nền tảng của khối đại đoàn kết dân tộc là:"
+      },
+      {
+        "new_q": 24,
+        "old_ch": 5,
+        "old_q": 83,
+        "question": "Chọn phương án đúng nhất: Sức mạnh dân tộc trong tư tưởng Hồ Chí Minh bao gồm:"
+      },
+      {
+        "new_q": 25,
+        "old_ch": 5,
+        "old_q": 84,
+        "question": "Chọn phương án đúng nhất: Luận điểm “Đoàn kết, đoàn kết, đại đoàn kết. Thành công, thành công, đại thành công” của Hồ Chí Minh được trích từ tác phẩm nào?"
+      },
+      {
+        "new_q": 26,
+        "old_ch": 5,
+        "old_q": 85,
+        "question": "Tư tưởng đại đoàn kết dân tộc của Hồ Chí Minh hình thành trên cơ sở:"
+      },
+      {
+        "new_q": 27,
+        "old_ch": 5,
+        "old_q": 86,
+        "question": "Hồ Chí Minh đã nêu lên nguyên tắc đoàn kết quốc tế là:"
+      },
+      {
+        "new_q": 28,
+        "old_ch": 5,
+        "old_q": 87,
+        "question": "Trong kháng chiến chống Mỹ, Hồ Chí Minh đã thành công trong việc xây dựng loại mặt trận nào?"
+      },
+      {
+        "new_q": 29,
+        "old_ch": 5,
+        "old_q": 88,
+        "question": "Chọn cụm từ thích hợp điền vào chỗ trống theo tư tưởng Hồ Chí Minh: “Muốn người ta giúp cho thì trước hết mình phải ...”."
+      }
+    ],
+    "chapter6": []
+  },
+  "renumbered_videos_count": {
+    "chapter1": 7,
+    "chapter2": 59,
+    "chapter3": 164,
+    "chapter4": 101,
+    "chapter5": 35,
+    "chapter6": 112
+  },
+  "archived_orphans": [
+    "chapter1/audio/ch1_q70.mp3",
+    "chapter1/audio/intro.mp3",
+    "chapter1/audio/outro.mp3",
+    "chapter2/audio/ch2_q66.mp3",
+    "chapter2/audio/ch2_q67.mp3",
+    "chapter2/audio/ch2_q68.mp3",
+    "chapter2/audio/ch2_q69.mp3",
+    "chapter2/audio/ch2_q70.mp3",
+    "chapter3/q155.mp4",
+    "chapter3/q156.mp4",
+    "chapter3/q157.mp4",
+    "chapter3/q159.mp4",
+    "chapter3/q160.mp4",
+    "chapter3/q161.mp4",
+    "chapter3/q163.mp4",
+    "chapter3/q164.mp4",
+    "chapter3/q165.mp4",
+    "chapter3/q167.mp4",
+    "chapter3/q168.mp4",
+    "chapter3/q169.mp4",
+    "chapter3/q171.mp4",
+    "chapter3/q172.mp4",
+    "chapter3/q173.mp4",
+    "chapter3/q175.mp4",
+    "chapter3/q176.mp4",
+    "chapter3/audio/ch3_q155.mp3",
+    "chapter3/audio/ch3_q156.mp3",
+    "chapter3/audio/ch3_q157.mp3",
+    "chapter3/audio/ch3_q158.mp3",
+    "chapter3/audio/ch3_q159.mp3",
+    "chapter3/audio/ch3_q160.mp3",
+    "chapter3/audio/ch3_q161.mp3",
+    "chapter3/audio/ch3_q162.mp3",
+    "chapter3/audio/ch3_q163.mp3",
+    "chapter3/audio/ch3_q164.mp3",
+    "chapter3/audio/ch3_q165.mp3",
+    "chapter3/audio/ch3_q166.mp3",
+    "chapter3/audio/ch3_q167.mp3",
+    "chapter3/audio/ch3_q168.mp3",
+    "chapter3/audio/ch3_q169.mp3",
+    "chapter3/audio/ch3_q170.mp3",
+    "chapter3/audio/ch3_q171.mp3",
+    "chapter3/audio/ch3_q172.mp3",
+    "chapter3/audio/ch3_q173.mp3",
+    "chapter3/audio/ch3_q174.mp3",
+    "chapter3/audio/ch3_q175.mp3",
+    "chapter3/audio/ch3_q176.mp3",
+    "chapter5/q64.tmp.mp4",
+    "chapter5/q66.tmp.mp4",
+    "chapter5/q67.tmp.mp4",
+    "chapter5/q69.tmp.mp4",
+    "chapter5/audio/ch5_q64.mp3",
+    "chapter5/audio/ch5_q66.mp3",
+    "chapter5/audio/ch5_q67.mp3",
+    "chapter5/audio/ch5_q68.mp3",
+    "chapter5/audio/ch5_q69.mp3",
+    "chapter5/audio/ch5_q70.mp3",
+    "chapter5/audio/ch5_q71.mp3",
+    "chapter5/audio/ch5_q72.mp3",
+    "chapter5/audio/ch5_q73.mp3",
+    "chapter5/audio/ch5_q74.mp3",
+    "chapter5/audio/ch5_q75.mp3",
+    "chapter5/audio/ch5_q76.mp3",
+    "chapter5/audio/ch5_q77.mp3",
+    "chapter5/audio/ch5_q78.mp3",
+    "chapter5/audio/ch5_q79.mp3",
+    "chapter5/audio/ch5_q80.mp3",
+    "chapter5/audio/ch5_q81.mp3",
+    "chapter5/audio/ch5_q82.mp3",
+    "chapter5/audio/ch5_q83.mp3",
+    "chapter5/audio/ch5_q84.mp3",
+    "chapter5/audio/ch5_q85.mp3",
+    "chapter5/audio/ch5_q86.mp3",
+    "chapter5/audio/ch5_q87.mp3",
+    "chapter5/audio/ch5_q88.mp3",
+    "chapter6/audio/ch6_q59.mp3",
+    "chapter6/audio/ch6_q60.mp3",
+    "chapter6/audio/ch6_q61.mp3",
+    "chapter6/audio/ch6_q62.mp3",
+    "chapter6/audio/ch6_q63.mp3",
+    "chapter6/audio/ch6_q64.mp3",
+    "chapter6/audio/ch6_q65.mp3",
+    "chapter6/audio/ch6_q66.mp3",
+    "chapter6/audio/ch6_q67.mp3",
+    "chapter6/audio/ch6_q68.mp3",
+    "chapter6/audio/ch6_q69.mp3",
+    "chapter6/audio/ch6_q70.mp3",
+    "chapter6/audio/ch6_q71.mp3",
+    "chapter6/audio/ch6_q72.mp3",
+    "chapter6/audio/ch6_q73.mp3",
+    "chapter6/audio/ch6_q74.mp3",
+    "chapter6/audio/ch6_q75.mp3",
+    "chapter6/audio/ch6_q76.mp3"
+  ],
+  "mapping": [
+    {
+      "old_ch": 1,
+      "old_q": 1,
+      "new_ch": 1,
+      "new_q": 1,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q01.mp4",
+      "new_mp4": "chapter1/q01.mp4",
+      "question_preview": "Khái niệm “Tư tưởng Hồ Chí Minh” không bao gồm nội dung nào sau đây?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 2,
+      "new_ch": 1,
+      "new_q": 2,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q02.mp4",
+      "new_mp4": "chapter1/q02.mp4",
+      "question_preview": "Điền vào chỗ trống trong Văn kiện Đại hội lần thứ VI của Đảng Cộng sản Việt Nam (1986): “Muốn đổi mớ"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 3,
+      "new_ch": 1,
+      "new_q": 3,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q03.mp4",
+      "new_mp4": "chapter1/q03.mp4",
+      "question_preview": "Khái niệm “Tư tưởng Hồ Chí Minh” lần đầu tiên được Đảng Cộng sản Việt Nam đưa ra tại đại hội lần thứ"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 4,
+      "new_ch": 1,
+      "new_q": 4,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q04.mp4",
+      "new_mp4": "chapter1/q04.mp4",
+      "question_preview": "Đảng Cộng sản Việt Nam khẳng định: Tư tưởng Hồ Chí Minh “là tài sản tinh thần vô cùng to lớn và quý "
+    },
+    {
+      "old_ch": 1,
+      "old_q": 5,
+      "new_ch": 1,
+      "new_q": 5,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q05.mp4",
+      "new_mp4": "chapter1/q05.mp4",
+      "question_preview": "Đối tượng nghiên cứu của môn học tư tưởng Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 6,
+      "new_ch": 1,
+      "new_q": 6,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q06.mp4",
+      "new_mp4": "chapter1/q06.mp4",
+      "question_preview": "“Tư tưởng Hồ Chí Minh là một hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của cách"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 7,
+      "new_ch": 1,
+      "new_q": 7,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q07.mp4",
+      "new_mp4": "chapter1/q07.mp4",
+      "question_preview": "Năm 1970, Đảng Cộng sản Việt Nam đưa ra khẩu hiệu tuyên truyền, cổ động về tư tưởng, tấm gương đạo đ"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 8,
+      "new_ch": 1,
+      "new_q": 8,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q08.mp4",
+      "new_mp4": "chapter1/q08.mp4",
+      "question_preview": "Tại Đại hội lần thứ VII (1991), Đảng Cộng sản Việt Nam đã khẳng định Tư tưởng Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 9,
+      "new_ch": 1,
+      "new_q": 9,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q09.mp4",
+      "new_mp4": "chapter1/q09.mp4",
+      "question_preview": "Phương pháp luận nghiên cứu tư tưởng Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 10,
+      "new_ch": 1,
+      "new_q": 10,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q10.mp4",
+      "new_mp4": "chapter1/q10.mp4",
+      "question_preview": "Khái niệm “Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng sáng tạo chủ nghĩa Mác - Lênin vào điều k"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 11,
+      "new_ch": 1,
+      "new_q": 11,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q11.mp4",
+      "new_mp4": "chapter1/q11.mp4",
+      "question_preview": "Đại hội lần thứ XI của Đảng Cộng sản Việt Nam khẳng định: Tư tưởng Hồ Chí Minh là \"một hệ thống quan"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 12,
+      "new_ch": 1,
+      "new_q": 12,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q12.mp4",
+      "new_mp4": "chapter1/q12.mp4",
+      "question_preview": "Đại hội lần thứ XI của Đảng khẳng định: Tư tưởng Hồ Chí Minh là \"kết quả của sự vận dụng và phát tri"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 13,
+      "new_ch": 1,
+      "new_q": 13,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q13.mp4",
+      "new_mp4": "chapter1/q13.mp4",
+      "question_preview": "Đại hội lần thứ XI của Đảng khẳng định: Tư tưởng Hồ Chí Minh là \"tài sản tinh thần vô cùng to lớn và"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 14,
+      "new_ch": 1,
+      "new_q": 14,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q14.mp4",
+      "new_mp4": "chapter1/q14.mp4",
+      "question_preview": "Nghị quyết số 24C/18.6.5 về Kỷ niệm 100 năm Ngày sinh của Chủ tịch Hồ Chí Minh của UNESCO đã ghi nhậ"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 15,
+      "new_ch": 1,
+      "new_q": 15,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q15.mp4",
+      "new_mp4": "chapter1/q15.mp4",
+      "question_preview": "Ý nghĩa của việc học tập môn học Tư tưởng Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 16,
+      "new_ch": 1,
+      "new_q": 16,
+      "status": "kept_in_place",
+      "old_mp4": "chapter1/q16.mp4",
+      "new_mp4": "chapter1/q16.mp4",
+      "question_preview": "Phương pháp luận nào của việc nghiên cứu tư tưởng Hồ Chí Minh đã yêu cầu, khi nghiên cứu tư tưởng Hồ"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 54,
+      "new_ch": 1,
+      "new_q": 17,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q54.mp4",
+      "new_mp4": "chapter1/q17.mp4",
+      "question_preview": "Điền vào chỗ trống để hoàn thiện định nghĩa Tư tưởng Hồ Chí Minh: “Tư tưởng Hồ Chí Minh là một hệ th"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 56,
+      "new_ch": 1,
+      "new_q": 18,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q56.mp4",
+      "new_mp4": "chapter1/q18.mp4",
+      "question_preview": "Chọn đáp án trả lời đúng cho câu hỏi: Hồ Chí Minh được Đại hội đồng UNESCO ra Nghị quyết công nhận l"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 58,
+      "new_ch": 1,
+      "new_q": 19,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q58.mp4",
+      "new_mp4": "chapter1/q19.mp4",
+      "question_preview": "Chọn từ điền vào chỗ trống để hoàn thiện câu: Văn kiện Đại hội XI của Đảng đã chỉ rõ: Tư tưởng Hồ Ch"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 61,
+      "new_ch": 1,
+      "new_q": 20,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q61.mp4",
+      "new_mp4": "chapter1/q20.mp4",
+      "question_preview": "Chọn phương án đúng nhất: “Dân tộc ta, nhân dân ta, non sông đất nước ta đã sinh ra Hồ Chủ tịch, ngư"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 63,
+      "new_ch": 1,
+      "new_q": 21,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q63.mp4",
+      "new_mp4": "chapter1/q21.mp4",
+      "question_preview": "Nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng và cách mạng Việt Nam là?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 64,
+      "new_ch": 1,
+      "new_q": 22,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q64.mp4",
+      "new_mp4": "chapter1/q22.mp4",
+      "question_preview": "Chọn phương án trả lời đúng nhất:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 37,
+      "new_ch": 1,
+      "new_q": 23,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q37.mp4",
+      "new_mp4": "chapter1/q23.mp4",
+      "question_preview": "Nhận định sau đây là của ai: “Chủ tịch Hồ Chí Minh, một biểu tượng xuất sắc về sự tự khẳng định dân "
+    },
+    {
+      "old_ch": 2,
+      "old_q": 1,
+      "new_ch": 2,
+      "new_q": 1,
+      "status": "kept_in_place",
+      "old_mp4": "chapter2/q01.mp4",
+      "new_mp4": "chapter2/q01.mp4",
+      "question_preview": "Ai là người có công lớn giúp Hồ Chí Minh thoát ra khỏi nhà tù của thực dân Anh ở Hồng Kông (1931 - 1"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 2,
+      "new_ch": 2,
+      "new_q": 2,
+      "status": "kept_in_place",
+      "old_mp4": "chapter2/q02.mp4",
+      "new_mp4": "chapter2/q02.mp4",
+      "question_preview": "Chủ tịch Hồ Chí Minh thay mặt Chính phủ tặng đồng bào miền Nam danh hiệu gì vào tháng 2/1946?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 3,
+      "new_ch": 2,
+      "new_q": 3,
+      "status": "kept_in_place",
+      "old_mp4": "chapter2/q03.mp4",
+      "new_mp4": "chapter2/q03.mp4",
+      "question_preview": "“Di chúc” của Hồ Chí Minh bắt đầu được viết vào thời gian nào?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 4,
+      "new_ch": 2,
+      "new_q": 4,
+      "status": "kept_in_place",
+      "old_mp4": "chapter2/q04.mp4",
+      "new_mp4": "chapter2/q04.mp4",
+      "question_preview": "Cống hiến lý luận lớn đầu tiên của Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 15,
+      "new_ch": 2,
+      "new_q": 5,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q15.mp4",
+      "new_mp4": "chapter2/q05.mp4",
+      "question_preview": "Điều mong muốn cuối cùng của Hồ Chí Minh được nêu trong Di chúc là gì?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 27,
+      "new_ch": 2,
+      "new_q": 6,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q27.mp4",
+      "new_mp4": "chapter2/q06.mp4",
+      "question_preview": "Nhận định sau đây của Hồ Chí Minh trong tác phẩm nào: “Dù sao, chúng ta phải quyết tâm đánh giặc Mỹ "
+    },
+    {
+      "old_ch": 2,
+      "old_q": 47,
+      "new_ch": 2,
+      "new_q": 7,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q47.mp4",
+      "new_mp4": "chapter2/q07.mp4",
+      "question_preview": "Thay mặt Hội những người Việt Nam yêu nước tại Pháp, Nguyễn Ái Quốc gửi bản “Yêu sách của nhân dân V"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 48,
+      "new_ch": 2,
+      "new_q": 8,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q48.mp4",
+      "new_mp4": "chapter2/q08.mp4",
+      "question_preview": "Nguyễn Ái Quốc được Ban Chấp hành Trung ương Quốc tế Cộng sản ra quyết định đồng ý để Người trở về Đ"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 49,
+      "new_ch": 2,
+      "new_q": 9,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q49.mp4",
+      "new_mp4": "chapter2/q09.mp4",
+      "question_preview": "Nguyễn Ái Quốc tán thành Quốc tế III, tham gia thành lập Đảng Cộng sản Pháp khi nào?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 50,
+      "new_ch": 2,
+      "new_q": 10,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q50.mp4",
+      "new_mp4": "chapter2/q10.mp4",
+      "question_preview": "Nguyễn Ái Quốc gửi bản “Yêu sách của nhân dân Việt Nam” tới Hội nghị Vécxây vào ngày, tháng, năm nào"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 51,
+      "new_ch": 2,
+      "new_q": 11,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q51.mp4",
+      "new_mp4": "chapter2/q11.mp4",
+      "question_preview": "Nguyễn Tất Thành ở nước Anh vào thời gian nào?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 52,
+      "new_ch": 2,
+      "new_q": 12,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q52.mp4",
+      "new_mp4": "chapter2/q12.mp4",
+      "question_preview": "Theo Hồ Chí Minh, ưu điểm lớn nhất của tôn giáo Giêsu là gì?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 53,
+      "new_ch": 2,
+      "new_q": 13,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q53.mp4",
+      "new_mp4": "chapter2/q13.mp4",
+      "question_preview": "Theo Hồ Chí Minh, ưu điểm lớn nhất của chủ nghĩa Mác - Lênin là gì?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 55,
+      "new_ch": 2,
+      "new_q": 14,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q55.mp4",
+      "new_mp4": "chapter2/q14.mp4",
+      "question_preview": "Nguyễn Ái Quốc viết một bức thư gửi cho một cán bộ của Quốc tế Cộng sản có đoạn viết “đồng chí có th"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 57,
+      "new_ch": 2,
+      "new_q": 15,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q57.mp4",
+      "new_mp4": "chapter2/q15.mp4",
+      "question_preview": "Chọn cụm từ đúng điền vào chỗ trống: Tháng 7/1920, Hồ Chí Minh đọc tác phẩm ... của Lênin."
+    },
+    {
+      "old_ch": 2,
+      "old_q": 59,
+      "new_ch": 2,
+      "new_q": 16,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q59.mp4",
+      "new_mp4": "chapter2/q16.mp4",
+      "question_preview": "Nguyễn Ái Quốc sáng lập “Hội Việt Nam Cách mạng Thanh niên” vào thời gian nào?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 60,
+      "new_ch": 2,
+      "new_q": 17,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q60.mp4",
+      "new_mp4": "chapter2/q17.mp4",
+      "question_preview": "Giai đoạn hình thành cơ bản Tư tưởng về cách mạng Việt Nam của Nguyễn Ái Quốc được tính từ..."
+    },
+    {
+      "old_ch": 2,
+      "old_q": 65,
+      "new_ch": 2,
+      "new_q": 18,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q65.mp4",
+      "new_mp4": "chapter2/q18.mp4",
+      "question_preview": "Nguyễn Tất Thành đã tham dự cuộc biểu tình chống thuế của nông dân tỉnh Thừa Thiên Huế vào thời gian"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 17,
+      "new_ch": 2,
+      "new_q": 19,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q17.mp4",
+      "new_mp4": "chapter2/q19.mp4",
+      "question_preview": "Đối tượng nào trong chỗ trống ở đoạn viết sau của Hồ Chí Minh: “Cuối thế kỷ XIX chủ nghĩa đế quốc Ph"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 18,
+      "new_ch": 2,
+      "new_q": 20,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q18.mp4",
+      "new_mp4": "chapter2/q20.mp4",
+      "question_preview": "Cuộc cách mạng nào được Hồ Chí Minh đánh giá là “ảnh hưởng đến Việt Nam như tiếng sấm vang trong đêm"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 19,
+      "new_ch": 2,
+      "new_q": 21,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q19.mp4",
+      "new_mp4": "chapter2/q21.mp4",
+      "question_preview": "Nhận định sau đây của Chủ tịch Hồ Chí Minh trong tác phẩm nào: “Toàn Đảng, toàn dân ta đoàn kết phấn"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 20,
+      "new_ch": 2,
+      "new_q": 22,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q20.mp4",
+      "new_mp4": "chapter2/q22.mp4",
+      "question_preview": "Chọn đáp án đúng nhất: Tư tưởng Hồ Chí Minh ra đời đã đáp ứng yêu cầu bức thiết của:"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 21,
+      "new_ch": 2,
+      "new_q": 23,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q21.mp4",
+      "new_mp4": "chapter2/q23.mp4",
+      "question_preview": "Lô-gíc phát triển của tư tưởng Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 22,
+      "new_ch": 2,
+      "new_q": 24,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q22.mp4",
+      "new_mp4": "chapter2/q24.mp4",
+      "question_preview": "Theo Hồ Chí Minh, ưu điểm lớn nhất của chủ nghĩa Mác là gì?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 23,
+      "new_ch": 2,
+      "new_q": 25,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q23.mp4",
+      "new_mp4": "chapter2/q25.mp4",
+      "question_preview": "Tính chất, đặc điểm của đại từ “Nó” trong câu sau được Hồ Chí Minh dùng để chỉ đối tượng nào: “Nó dù"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 24,
+      "new_ch": 2,
+      "new_q": 26,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q24.mp4",
+      "new_mp4": "chapter2/q26.mp4",
+      "question_preview": "“Đuổi hổ cửa trước, rước beo cửa sau” là nhận xét của Hồ Chí Minh về chủ trương cứu nước của nhà yêu"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 25,
+      "new_ch": 2,
+      "new_q": 27,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q25.mp4",
+      "new_mp4": "chapter2/q27.mp4",
+      "question_preview": "“Mang nặng cốt cách phong kiến” là nhận xét của Hồ Chí Minh về chủ trương cứu nước của nhà yêu nước "
+    },
+    {
+      "old_ch": 1,
+      "old_q": 26,
+      "new_ch": 2,
+      "new_q": 28,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q26.mp4",
+      "new_mp4": "chapter2/q28.mp4",
+      "question_preview": "Hồ Chí Minh đã tiếp xúc với “Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 27,
+      "new_ch": 2,
+      "new_q": 29,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q27.mp4",
+      "new_mp4": "chapter2/q29.mp4",
+      "question_preview": "Các bài giảng của Hồ Chí Minh tại các lớp huấn luyện cán bộ được Bộ tuyên truyền của Hội Liên hiệp c"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 28,
+      "new_ch": 2,
+      "new_q": 30,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q28.mp4",
+      "new_mp4": "chapter2/q30.mp4",
+      "question_preview": "Hồ Chí Minh đã tiếp thu giá trị tích cực nào của văn hóa phương Tây?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 29,
+      "new_ch": 2,
+      "new_q": 31,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q29.mp4",
+      "new_mp4": "chapter2/q31.mp4",
+      "question_preview": "Tư tưởng Hồ Chí Minh đối với sự phát triển cách mạng thế giới:"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 30,
+      "new_ch": 2,
+      "new_q": 32,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q30.mp4",
+      "new_mp4": "chapter2/q32.mp4",
+      "question_preview": "Hồ Chí Minh thành lập “Hội Liên hiệp các dân tộc bị áp bức” năm nào? Tại đâu?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 31,
+      "new_ch": 2,
+      "new_q": 33,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q31.mp4",
+      "new_mp4": "chapter2/q33.mp4",
+      "question_preview": "Hồ Chí Minh đã thành lập \"Hội Việt Nam Cách mạng Thanh niên\" năm nào? Tại đâu?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 33,
+      "new_ch": 2,
+      "new_q": 34,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q33.mp4",
+      "new_mp4": "chapter2/q34.mp4",
+      "question_preview": "Theo Hồ Chí Minh, ai là người đầu tiên đã đặt cơ sở cho một thời đại mới, thật sự cách mạng trong cá"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 34,
+      "new_ch": 2,
+      "new_q": 35,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q34.mp4",
+      "new_mp4": "chapter2/q35.mp4",
+      "question_preview": "Cơ sở khách quan hình thành tư tưởng Hồ Chí Minh?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 35,
+      "new_ch": 2,
+      "new_q": 36,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q35.mp4",
+      "new_mp4": "chapter2/q36.mp4",
+      "question_preview": "Xã hội Việt Nam khi Hồ Chí Minh ra đi tìm đường cứu nước (1911) là xã hội:"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 36,
+      "new_ch": 2,
+      "new_q": 37,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q36.mp4",
+      "new_mp4": "chapter2/q37.mp4",
+      "question_preview": "Theo Hồ Chí Minh, ưu điểm lớn nhất của chủ nghĩa Tam dân của Tôn Trung Sơn là gì?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 37,
+      "new_ch": 2,
+      "new_q": 38,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q37.mp4",
+      "new_mp4": "chapter2/q38.mp4",
+      "question_preview": "Tư tưởng yêu nước và chí hướng cách mạng của Hồ Chí Minh hình thành trong thời kỳ nào?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 38,
+      "new_ch": 2,
+      "new_q": 39,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q38.mp4",
+      "new_mp4": "chapter2/q39.mp4",
+      "question_preview": "Hồ Chí Minh khảo nghiệm và tìm thấy con đường cứu nước, giải phóng dân tộc trong thời kỳ nào?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 39,
+      "new_ch": 2,
+      "new_q": 40,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q39.mp4",
+      "new_mp4": "chapter2/q40.mp4",
+      "question_preview": "Thời kỳ phát triển và hoàn thiện tư tưởng Hồ Chí Minh là thời gian nào?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 40,
+      "new_ch": 2,
+      "new_q": 41,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q40.mp4",
+      "new_mp4": "chapter2/q41.mp4",
+      "question_preview": "Hồ Chí Minh ra nước ngoài tìm đường cứu nước vào thời gian nào? Tại đâu?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 41,
+      "new_ch": 2,
+      "new_q": 42,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q41.mp4",
+      "new_mp4": "chapter2/q42.mp4",
+      "question_preview": "Câu nói: “Quan trường thị nô lệ trung chi nô lệ, hựu nô lệ” là của ai?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 42,
+      "new_ch": 2,
+      "new_q": 43,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q42.mp4",
+      "new_mp4": "chapter2/q43.mp4",
+      "question_preview": "Sau những năm tháng bôn ba tìm đường cứu nước, Hồ Chí Minh đã trở về Việt Nam vào thời gian nào? Tại"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 43,
+      "new_ch": 2,
+      "new_q": 44,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q43.mp4",
+      "new_mp4": "chapter2/q44.mp4",
+      "question_preview": "Tác phẩm nào sau đây của Hồ Chí Minh xuất bản vào năm 1925?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 44,
+      "new_ch": 2,
+      "new_q": 45,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q44.mp4",
+      "new_mp4": "chapter2/q45.mp4",
+      "question_preview": "Tác phẩm nào sau đây của Hồ Chí Minh được xuất bản vào năm 1927?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 45,
+      "new_ch": 2,
+      "new_q": 46,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q45.mp4",
+      "new_mp4": "chapter2/q46.mp4",
+      "question_preview": "Hồ Chí Minh dạy học ở trường Dục Thanh thời gian nào?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 46,
+      "new_ch": 2,
+      "new_q": 47,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q46.mp4",
+      "new_mp4": "chapter2/q47.mp4",
+      "question_preview": "Trong thời gian ở nước ngoài, Hồ Chí Minh đã làm những công việc:"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 47,
+      "new_ch": 2,
+      "new_q": 48,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q47.mp4",
+      "new_mp4": "chapter2/q48.mp4",
+      "question_preview": "Tại Pác Bó (1941), Hồ Chí Minh dịch ra tiếng Việt cuốn sách nào để làm tài liệu huấn luyện cán bộ?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 48,
+      "new_ch": 2,
+      "new_q": 49,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q48.mp4",
+      "new_mp4": "chapter2/q49.mp4",
+      "question_preview": "Hồ Chí Minh đã tham dự cuộc biểu tình chống thuế của nông dân tỉnh Thừa Thiên vào thời gian nào?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 49,
+      "new_ch": 2,
+      "new_q": 50,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q49.mp4",
+      "new_mp4": "chapter2/q50.mp4",
+      "question_preview": "Hồ Chí Minh ủng hộ phái tả trong Đảng Xã hội Pháp gia nhập Quốc tế III và trở thành một trong những "
+    },
+    {
+      "old_ch": 1,
+      "old_q": 50,
+      "new_ch": 2,
+      "new_q": 51,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q50.mp4",
+      "new_mp4": "chapter2/q51.mp4",
+      "question_preview": "Nhận định sau đây về Hồ Chí Minh là của ai: “Con người thanh niên mảnh khảnh và đầy sức sống này có "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 1,
+      "new_ch": 2,
+      "new_q": 52,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q01.mp4",
+      "new_mp4": "chapter2/q52.mp4",
+      "question_preview": "Hồ Chí Minh nói tới văn kiện nào trong câu sau: “Hỡi đồng bào bị đọa đày đau khổ! Đây là cái cần thi"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 37,
+      "new_ch": 2,
+      "new_q": 53,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q37.mp4",
+      "new_mp4": "chapter2/q53.mp4",
+      "question_preview": "Tổ chức thanh niên mà Hồ Chí Minh chủ trương thành lập vào năm 1925 có tên gọi chính thức trong điều"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 91,
+      "new_ch": 2,
+      "new_q": 54,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q91.mp4",
+      "new_mp4": "chapter2/q54.mp4",
+      "question_preview": "Chọn đáp án trả lời đúng cho câu hỏi: Trong bản \"Yêu sách của nhân dân An Nam\" gửi đến Hội nghị Vécx"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 99,
+      "new_ch": 2,
+      "new_q": 55,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q99.mp4",
+      "new_mp4": "chapter2/q55.mp4",
+      "question_preview": "Năm 1941, Nguyễn Ái Quốc viết một tác phẩm có câu mở đầu: “Dân ta phải biết sử ta; Cho tường gốc tíc"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 111,
+      "new_ch": 2,
+      "new_q": 56,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q111.mp4",
+      "new_mp4": "chapter2/q56.mp4",
+      "question_preview": "Theo Hồ Chí Minh, ai là người đầu tiên đã đặt cơ sở cho một thời đại mới, thật sự cách mạng trong cá"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 112,
+      "new_ch": 2,
+      "new_q": 57,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q112.mp4",
+      "new_mp4": "chapter2/q57.mp4",
+      "question_preview": "Chọn đáp án đúng nhất: Hội nghị Ban Chấp hành Trung ương Đảng lần thứ 8 được khai mạc ngày 10 – 5 – "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 120,
+      "new_ch": 2,
+      "new_q": 58,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q120.mp4",
+      "new_mp4": "chapter2/q58.mp4",
+      "question_preview": "Hồ Chí Minh tâm đắc nhất ở Lênin điều gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 125,
+      "new_ch": 2,
+      "new_q": 59,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q125.mp4",
+      "new_mp4": "chapter2/q59.mp4",
+      "question_preview": "Chọn đáp án trả lời đúng cho câu hỏi: Ai là người đã có công lớn trong việc cứu Hồ Chí Minh thoát kh"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 129,
+      "new_ch": 2,
+      "new_q": 60,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q129.mp4",
+      "new_mp4": "chapter2/q60.mp4",
+      "question_preview": "Điều mong muốn cuối cùng của Hồ Chí Minh là gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 139,
+      "new_ch": 2,
+      "new_q": 61,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q139.mp4",
+      "new_mp4": "chapter2/q61.mp4",
+      "question_preview": "Trong các luận điểm dưới đây, luận điểm nào của Hồ Chí Minh?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 146,
+      "new_ch": 2,
+      "new_q": 62,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q146.mp4",
+      "new_mp4": "chapter2/q62.mp4",
+      "question_preview": "“Dân ta phải biết sử ta; Cho tường gốc tích nước nhà Việt Nam”. Câu thơ trên của Hồ Chí Minh hàm ý g"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 26,
+      "new_ch": 2,
+      "new_q": 63,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q26.mp4",
+      "new_mp4": "chapter2/q63.mp4",
+      "question_preview": "Đoạn văn dưới đây được trích trong văn kiện nào của Hồ Chí Minh: “…toàn Đảng, toàn dân ta đoàn kết p"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 2,
+      "new_ch": 3,
+      "new_q": 1,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q02.mp4",
+      "new_mp4": "chapter3/q01.mp4",
+      "question_preview": "Xã hội có chế độ dân chủ là đặc trưng về mặt nào của xã hội xã hội chủ nghĩa theo tư tưởng Hồ Chí Mi"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 3,
+      "new_ch": 3,
+      "new_q": 2,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q03.mp4",
+      "new_mp4": "chapter3/q02.mp4",
+      "question_preview": "Tư tưởng \"Đem tài dân, sức dân, của dân làm lợi cho dân\" là nói đến mặt nào trong đặc trưng xã hội x"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 4,
+      "new_ch": 3,
+      "new_q": 3,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q04.mp4",
+      "new_mp4": "chapter3/q03.mp4",
+      "question_preview": "Trong vận dụng kinh nghiệm thực tiễn thế giới vào xây dựng chủ nghĩa xã hội, Hồ Chí Minh đã yêu cầu "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 5,
+      "new_ch": 3,
+      "new_q": 4,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q05.mp4",
+      "new_mp4": "chapter3/q04.mp4",
+      "question_preview": "Kẻ địch bên trong của mỗi người cần phải chống trong xây dựng chủ nghĩa xã hội theo Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 6,
+      "new_ch": 3,
+      "new_q": 5,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q06.mp4",
+      "new_mp4": "chapter3/q05.mp4",
+      "question_preview": "Đại hội lần thứ mấy của Đảng Cộng sản Việt Nam đã đề ra Cương lĩnh xây dựng đất nước trong thời kỳ q"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 50,
+      "new_ch": 3,
+      "new_q": 6,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q50.mp4",
+      "new_mp4": "chapter3/q06.mp4",
+      "question_preview": "Hồ Chí Minh chủ yếu bàn đến vấn đề dân tộc:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 51,
+      "new_ch": 3,
+      "new_q": 7,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q51.mp4",
+      "new_mp4": "chapter3/q07.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, lực lượng giải phóng dân tộc, giải phóng giai cấp, giải phóng con người l"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 52,
+      "new_ch": 3,
+      "new_q": 8,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q52.mp4",
+      "new_mp4": "chapter3/q08.mp4",
+      "question_preview": "Tìm luận điểm không đúng với tư tưởng Hồ Chí Minh:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 53,
+      "new_ch": 3,
+      "new_q": 9,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q53.mp4",
+      "new_mp4": "chapter3/q09.mp4",
+      "question_preview": "Khi nghiên cứu về cách mạng tư sản Mỹ (1776) và cách mạng tư sản Pháp (1789), Hồ Chí Minh xác định đ"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 54,
+      "new_ch": 3,
+      "new_q": 10,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q54.mp4",
+      "new_mp4": "chapter3/q10.mp4",
+      "question_preview": "Hồ Chí Minh luôn tìm mọi cách để ngăn chặn xung đột vũ trang, tận dụng mọi khả năng giải quyết xung "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 55,
+      "new_ch": 3,
+      "new_q": 11,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q55.mp4",
+      "new_mp4": "chapter3/q11.mp4",
+      "question_preview": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi phải..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 56,
+      "new_ch": 3,
+      "new_q": 12,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q56.mp4",
+      "new_mp4": "chapter3/q12.mp4",
+      "question_preview": "Chọn phương án đúng nhất: Theo Hồ Chí Minh trong thời kỳ quá độ lên CNXH, nền kinh tế phải đảm bảo c"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 57,
+      "new_ch": 3,
+      "new_q": 13,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q57.mp4",
+      "new_mp4": "chapter3/q13.mp4",
+      "question_preview": "Trong những luận điểm sau đây của Hồ Chí Minh, luận điểm nào thể hiện Tư tưởng dựa vào sức mình là c"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 58,
+      "new_ch": 3,
+      "new_q": 14,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q58.mp4",
+      "new_mp4": "chapter3/q14.mp4",
+      "question_preview": "Chọn phương án đúng nhất: Hình thức của bạo lực cách mạng bao gồm..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 59,
+      "new_ch": 3,
+      "new_q": 15,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q59.mp4",
+      "new_mp4": "chapter3/q15.mp4",
+      "question_preview": "Theo Hồ Chí Minh, vận dụng chủ nghĩa Mác – Lênin cần phải:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 60,
+      "new_ch": 3,
+      "new_q": 16,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q60.mp4",
+      "new_mp4": "chapter3/q16.mp4",
+      "question_preview": "Theo Hồ Chí Minh, để xác định bước đi trong thời kỳ quá độ, chúng ta phải:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 61,
+      "new_ch": 3,
+      "new_q": 17,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q61.mp4",
+      "new_mp4": "chapter3/q17.mp4",
+      "question_preview": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn thắng lợi phải:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 62,
+      "new_ch": 3,
+      "new_q": 18,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q62.mp4",
+      "new_mp4": "chapter3/q18.mp4",
+      "question_preview": "Chọn đáp án trả lời đúng nhất: Trong lời kêu gọi của Hồ Chí Minh có câu “Toàn quốc đồng bào hãy đứng"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 63,
+      "new_ch": 3,
+      "new_q": 19,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q63.mp4",
+      "new_mp4": "chapter3/q19.mp4",
+      "question_preview": "Theo Hồ Chí Minh, kẻ thù hung ác của chủ nghĩa xã hội là gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 64,
+      "new_ch": 3,
+      "new_q": 20,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q64.mp4",
+      "new_mp4": "chapter3/q20.mp4",
+      "question_preview": "Bác Hồ viết: “Nay chúng ta đã giành được quyền độc lập, một trong những công việc phải thực hiện cấp"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 65,
+      "new_ch": 3,
+      "new_q": 21,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q65.mp4",
+      "new_mp4": "chapter3/q21.mp4",
+      "question_preview": "Theo Hồ Chí Minh, vấn đề dân tộc và vấn đề giai cấp có mối quan hệ với nhau như thế nào?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 66,
+      "new_ch": 3,
+      "new_q": 22,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q66.mp4",
+      "new_mp4": "chapter3/q22.mp4",
+      "question_preview": "Chọn cụm từ đúng điền vào chỗ trống trong câu viết sau đây của Hồ Chí Minh: “Toàn thể dân tộc Việt N"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 67,
+      "new_ch": 3,
+      "new_q": 23,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q67.mp4",
+      "new_mp4": "chapter3/q23.mp4",
+      "question_preview": "Theo Bác, lực lượng của cách mạng giải phóng dân tộc bao gồm cộng đồng nào?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 68,
+      "new_ch": 3,
+      "new_q": 24,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q68.mp4",
+      "new_mp4": "chapter3/q24.mp4",
+      "question_preview": "Hồ Chí Minh dùng hình tượng gì để chỉ chủ nghĩa tư bản?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 69,
+      "new_ch": 3,
+      "new_q": 25,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q69.mp4",
+      "new_mp4": "chapter3/q25.mp4",
+      "question_preview": "Chọn phương án trả lời đúng với tư tưởng Hồ Chí Minh..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 70,
+      "new_ch": 3,
+      "new_q": 26,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q70.mp4",
+      "new_mp4": "chapter3/q26.mp4",
+      "question_preview": "Chọn cụm từ điền vào chỗ trống đúng với tư tưởng Hồ Chí Minh: “Nông dân giàu thì nước ta giàu, ... t"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 71,
+      "new_ch": 3,
+      "new_q": 27,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q71.mp4",
+      "new_mp4": "chapter3/q27.mp4",
+      "question_preview": "Dưới đây là tóm tắt một số luận điểm của Hồ Chí Minh về mối quan hệ dân tộc và giai cấp. Luận điểm n"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 72,
+      "new_ch": 3,
+      "new_q": 28,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q72.mp4",
+      "new_mp4": "chapter3/q28.mp4",
+      "question_preview": "Chọn phương án đúng nhất: Theo tư tưởng Hồ Chí Minh độc lập tự do là..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 73,
+      "new_ch": 3,
+      "new_q": 29,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q73.mp4",
+      "new_mp4": "chapter3/q29.mp4",
+      "question_preview": "Loại hình quá độ lên chủ nghĩa xã hội của Việt Nam theo tư tưởng Hồ Chí Minh là..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 74,
+      "new_ch": 3,
+      "new_q": 30,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q74.mp4",
+      "new_mp4": "chapter3/q30.mp4",
+      "question_preview": "Đường lối kháng chiến chống thực dân Pháp xâm lược mà chủ tịch Hồ Chí Minh và Đảng ta đã vạch ra là "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 75,
+      "new_ch": 3,
+      "new_q": 31,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q75.mp4",
+      "new_mp4": "chapter3/q31.mp4",
+      "question_preview": "Hồ Chí Minh đã dùng hình tượng nào dưới đây để mô tả mối quan hệ giữa cách mạng giải phóng các dân t"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 76,
+      "new_ch": 3,
+      "new_q": 32,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q76.mp4",
+      "new_mp4": "chapter3/q32.mp4",
+      "question_preview": "“Trên đời ngàn vạn điều cay đắng, cay đắng chi bằng mất tự do” Câu thơ này Bác muốn nói luận điểm nà"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 77,
+      "new_ch": 3,
+      "new_q": 33,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q77.mp4",
+      "new_mp4": "chapter3/q33.mp4",
+      "question_preview": "Ham muốn tột bậc của Hồ Chí Minh là gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 78,
+      "new_ch": 3,
+      "new_q": 34,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q78.mp4",
+      "new_mp4": "chapter3/q34.mp4",
+      "question_preview": "Theo Hồ Chí Minh trong thời kỳ quá độ còn tồn tại hình thức..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 79,
+      "new_ch": 3,
+      "new_q": 35,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q79.mp4",
+      "new_mp4": "chapter3/q35.mp4",
+      "question_preview": "Theo Hồ Chí Minh, chủ nghĩa cộng sản dễ thích ứng ở đâu hơn?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 80,
+      "new_ch": 3,
+      "new_q": 36,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q80.mp4",
+      "new_mp4": "chapter3/q36.mp4",
+      "question_preview": "Theo Hồ Chí Minh, nhiệm vụ cơ bản của nước ta khi bước vào thời kỳ quá độ lên CNXH là gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 81,
+      "new_ch": 3,
+      "new_q": 37,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q81.mp4",
+      "new_mp4": "chapter3/q37.mp4",
+      "question_preview": "Bàn về tổ chức hợp tác xã, Chủ tịch Hồ Chí Minh nhấn mạnh nguyên tắc..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 82,
+      "new_ch": 3,
+      "new_q": 38,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q82.mp4",
+      "new_mp4": "chapter3/q38.mp4",
+      "question_preview": "Theo Hồ Chí Minh, muốn xây dựng chủ nghĩa xã hội, trước hết cần có cái gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 83,
+      "new_ch": 3,
+      "new_q": 39,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q83.mp4",
+      "new_mp4": "chapter3/q39.mp4",
+      "question_preview": "Theo Tư tưởng Hồ Chí Minh, chế độ chính trị mà chúng ta xây dựng là chế độ..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 84,
+      "new_ch": 3,
+      "new_q": 40,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q84.mp4",
+      "new_mp4": "chapter3/q40.mp4",
+      "question_preview": "Chọn cụm từ đúng điền vào chỗ trống: Theo Hồ Chí Minh, “Muốn cứu nước và ... không có con đường nào "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 85,
+      "new_ch": 3,
+      "new_q": 41,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q85.mp4",
+      "new_mp4": "chapter3/q41.mp4",
+      "question_preview": "Căn cứ vào thực tiễn xây dựng CNXH ở VN, theo Hồ Chí Minh, độ dài của thời kỳ quá độ lên CNXH ở nước"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 86,
+      "new_ch": 3,
+      "new_q": 42,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q86.mp4",
+      "new_mp4": "chapter3/q42.mp4",
+      "question_preview": "Chọn phương án đúng nhất: Nội dung cốt lõi của Tư tưởng Hồ Chí Minh là..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 87,
+      "new_ch": 3,
+      "new_q": 43,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q87.mp4",
+      "new_mp4": "chapter3/q43.mp4",
+      "question_preview": "Theo Hồ Chí Minh, ai làm chủ chế độ xã hội chủ nghĩa?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 88,
+      "new_ch": 3,
+      "new_q": 44,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q88.mp4",
+      "new_mp4": "chapter3/q44.mp4",
+      "question_preview": "Vấn đề dân tộc trong tư tưởng Hồ Chí Minh là sự kết hợp nhuần nhuyễn:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 89,
+      "new_ch": 3,
+      "new_q": 45,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q89.mp4",
+      "new_mp4": "chapter3/q45.mp4",
+      "question_preview": "Trong chế độ xã hội chủ nghĩa, theo Hồ Chí Minh: “Chủ nghĩa xã hội là lấy nhà máy, xe lửa, ngân hàng"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 90,
+      "new_ch": 3,
+      "new_q": 46,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q90.mp4",
+      "new_mp4": "chapter3/q46.mp4",
+      "question_preview": "Chọn đáp án đúng nhất: Những trở lực kìm hãm sự phát triển của CNXH là..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 92,
+      "new_ch": 3,
+      "new_q": 47,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q92.mp4",
+      "new_mp4": "chapter3/q47.mp4",
+      "question_preview": "Chọn cụm từ đúng điền vào chỗ trống trong câu viết sau đây của Hồ Chí Minh: “Toàn quốc đồng bào hãy "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 93,
+      "new_ch": 3,
+      "new_q": 48,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q93.mp4",
+      "new_mp4": "chapter3/q48.mp4",
+      "question_preview": "Để phát huy sức mạnh của cá nhân người lao động, theo Hồ Chí Minh cần phải:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 94,
+      "new_ch": 3,
+      "new_q": 49,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q94.mp4",
+      "new_mp4": "chapter3/q49.mp4",
+      "question_preview": "Hãy chỉ ra một luận điểm SAI so với quan điểm của Hồ Chí Minh trong các câu sau “Hồ Chí Minh cho rằn"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 95,
+      "new_ch": 3,
+      "new_q": 50,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q95.mp4",
+      "new_mp4": "chapter3/q50.mp4",
+      "question_preview": "Hồ Chí Minh nói: “Chủ nghĩa xã hội cộng với khoa học sẽ đưa loài người đến ....”. Hãy điền vào chỗ t"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 96,
+      "new_ch": 3,
+      "new_q": 51,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q96.mp4",
+      "new_mp4": "chapter3/q51.mp4",
+      "question_preview": "Theo Hồ Chí Minh, nền kinh tế mà chúng ta xây dựng phải được tạo lập trên cơ sở:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 97,
+      "new_ch": 3,
+      "new_q": 52,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q97.mp4",
+      "new_mp4": "chapter3/q52.mp4",
+      "question_preview": "Luận điểm “Chủ nghĩa tư bản là một con đỉa có 1 cái vòi bám vào giai cấp vô sản ở chính quốc và 1 cá"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 98,
+      "new_ch": 3,
+      "new_q": 53,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q98.mp4",
+      "new_mp4": "chapter3/q53.mp4",
+      "question_preview": "Chọn đáp án trả lời đúng nhất: Hồ Chí Minh khẳng định chủ nghĩa dân tộc là một động lực lớn ở các nư"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 100,
+      "new_ch": 3,
+      "new_q": 54,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q100.mp4",
+      "new_mp4": "chapter3/q54.mp4",
+      "question_preview": "Trong tư tưởng Hồ Chí Minh về giải phóng dân tộc, giải phóng giai cấp, giải phóng con người. Hồ Chí "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 101,
+      "new_ch": 3,
+      "new_q": 55,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q101.mp4",
+      "new_mp4": "chapter3/q55.mp4",
+      "question_preview": "Theo Hồ Chí Minh, khát vọng lớn nhất của các dân tộc thuộc địa là gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 102,
+      "new_ch": 3,
+      "new_q": 56,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q102.mp4",
+      "new_mp4": "chapter3/q56.mp4",
+      "question_preview": "Quá độ gián tiếp theo tư tưởng Hồ Chí Minh là..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 103,
+      "new_ch": 3,
+      "new_q": 57,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q103.mp4",
+      "new_mp4": "chapter3/q57.mp4",
+      "question_preview": "Mục đích của Tư tưởng Hồ Chí Minh là..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 104,
+      "new_ch": 3,
+      "new_q": 58,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q104.mp4",
+      "new_mp4": "chapter3/q58.mp4",
+      "question_preview": "Theo Hồ Chí Minh, do những đặc điểm và tính chất quy định, quá độ lên chủ nghĩa xã hội ở Việt Nam là"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 105,
+      "new_ch": 3,
+      "new_q": 59,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q105.mp4",
+      "new_mp4": "chapter3/q59.mp4",
+      "question_preview": "Vấn đề dân tộc trong Tư tưởng Hồ Chí Minh trong thời đại cách mạng vô sản là vấn đề..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 106,
+      "new_ch": 3,
+      "new_q": 60,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q106.mp4",
+      "new_mp4": "chapter3/q60.mp4",
+      "question_preview": "Chọn đáp án trả lời đúng cho câu hỏi: Tại một Hội nghị Trung ương, Đảng ta khẳng định: Trong lúc này"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 107,
+      "new_ch": 3,
+      "new_q": 61,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q107.mp4",
+      "new_mp4": "chapter3/q61.mp4",
+      "question_preview": "Theo Hồ Chí Minh, nguyên tắc phân phối chủ yếu trong chủ nghĩa xã hội là gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 108,
+      "new_ch": 3,
+      "new_q": 62,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q108.mp4",
+      "new_mp4": "chapter3/q62.mp4",
+      "question_preview": "Chọn đáp án trả lời đúng cho câu hỏi: Những câu sau đây, câu nào là của Hồ Chí Minh?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 109,
+      "new_ch": 3,
+      "new_q": 63,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q109.mp4",
+      "new_mp4": "chapter3/q63.mp4",
+      "question_preview": "“... Phải nhìn cho rộng, suy cho kỹ/ Kiên quyết, không ngừng thế tấn công/ Lạc nước, hai xe đành bỏ "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 110,
+      "new_ch": 3,
+      "new_q": 64,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q110.mp4",
+      "new_mp4": "chapter3/q64.mp4",
+      "question_preview": "Theo Hồ Chí Minh, đặc trưng nổi bật của chủ nghĩa xã hội là gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 113,
+      "new_ch": 3,
+      "new_q": 65,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q113.mp4",
+      "new_mp4": "chapter3/q65.mp4",
+      "question_preview": "Chọn đáp án trả lời đúng nhất cho câu hỏi: Theo quan điểm của Hồ Chí Minh, nền kinh tế XHCN là nền k"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 114,
+      "new_ch": 3,
+      "new_q": 66,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q114.mp4",
+      "new_mp4": "chapter3/q66.mp4",
+      "question_preview": "Thực chất vấn đề dân tộc trong tư tưởng Hồ Chí Minh?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 115,
+      "new_ch": 3,
+      "new_q": 67,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q115.mp4",
+      "new_mp4": "chapter3/q67.mp4",
+      "question_preview": "Chọn đáp án đúng nhất: Kiên trì con đường Hồ Chí Minh đã lựa chọn nghĩa là:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 116,
+      "new_ch": 3,
+      "new_q": 68,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q116.mp4",
+      "new_mp4": "chapter3/q68.mp4",
+      "question_preview": "Thành tựu nổi bật nhất của Việt Nam về chính trị trong những năm đổi mới là:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 117,
+      "new_ch": 3,
+      "new_q": 69,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q117.mp4",
+      "new_mp4": "chapter3/q69.mp4",
+      "question_preview": "Hồ Chí Minh nêu đặc điểm lớn nhất của thời kỳ đi lên chủ nghĩa xã hội ở nước ta là?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 118,
+      "new_ch": 3,
+      "new_q": 70,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q118.mp4",
+      "new_mp4": "chapter3/q70.mp4",
+      "question_preview": "Tìm câu có nội dung ghi sai tư tưởng Hồ Chí Minh trong những câu sau..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 119,
+      "new_ch": 3,
+      "new_q": 71,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q119.mp4",
+      "new_mp4": "chapter3/q71.mp4",
+      "question_preview": "Luận điểm: “Cách mệnh trước hết phải có cái gì? Trước hết phải có đảng cách mệnh, để trong thì vận đ"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 121,
+      "new_ch": 3,
+      "new_q": 72,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q121.mp4",
+      "new_mp4": "chapter3/q72.mp4",
+      "question_preview": "Theo Hồ Chí Minh, đâu là mâu thuẫn chủ yếu nhất trong thời kỳ quá độ ở nước ta?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 122,
+      "new_ch": 3,
+      "new_q": 73,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q122.mp4",
+      "new_mp4": "chapter3/q73.mp4",
+      "question_preview": "Chọn đáp án trả lời đúng nhất: Cách mạng giải phóng dân tộc trong thời đại mới phải do Đảng Cộng sản"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 123,
+      "new_ch": 3,
+      "new_q": 74,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q123.mp4",
+      "new_mp4": "chapter3/q74.mp4",
+      "question_preview": "Chọn đáp án đúng nhất: Theo Hồ Chí Minh, mục tiêu cao nhất của CNXH là..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 124,
+      "new_ch": 3,
+      "new_q": 75,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q124.mp4",
+      "new_mp4": "chapter3/q75.mp4",
+      "question_preview": "Theo Nguyễn Ái Quốc, cách mạng giải phóng dân tộc trong thời đại mới muốn giành được thắng lợi phải "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 126,
+      "new_ch": 3,
+      "new_q": 76,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q126.mp4",
+      "new_mp4": "chapter3/q76.mp4",
+      "question_preview": "Hồ Chí Minh đã tiếp cận CNXH từ những phương diện nào?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 127,
+      "new_ch": 3,
+      "new_q": 77,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q127.mp4",
+      "new_mp4": "chapter3/q77.mp4",
+      "question_preview": "Vì sao Hồ Chí Minh xác định phương pháp bạo lực cách mạng trong cách mạng giải phóng dân tộc?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 128,
+      "new_ch": 3,
+      "new_q": 78,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q128.mp4",
+      "new_mp4": "chapter3/q78.mp4",
+      "question_preview": "Giải phóng con người theo Tư tưởng Hồ Chí Minh là..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 130,
+      "new_ch": 3,
+      "new_q": 79,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q130.mp4",
+      "new_mp4": "chapter3/q79.mp4",
+      "question_preview": "Theo Hồ Chí Minh, biện pháp quan trọng nhất trong xây dựng chủ nghĩa xã hội là gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 131,
+      "new_ch": 3,
+      "new_q": 80,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q131.mp4",
+      "new_mp4": "chapter3/q80.mp4",
+      "question_preview": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc là sự nghiệp đoàn kết của..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 132,
+      "new_ch": 3,
+      "new_q": 81,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q132.mp4",
+      "new_mp4": "chapter3/q81.mp4",
+      "question_preview": "Chọn phương án đúng nhất: “Chủ nghĩa xã hội là lấy nhà máy, xe lửa, ngân hàng... làm của chung. Ai l"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 133,
+      "new_ch": 3,
+      "new_q": 82,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q133.mp4",
+      "new_mp4": "chapter3/q82.mp4",
+      "question_preview": "Trong cải tạo xã hội chủ nghĩa, Hồ Chí Minh chủ trương đối xử với giai cấp tư sản dân tộc như thế nà"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 134,
+      "new_ch": 3,
+      "new_q": 83,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q134.mp4",
+      "new_mp4": "chapter3/q83.mp4",
+      "question_preview": "Luận điểm “công cuộc giải phóng anh em chỉ có thể thực hiện bằng sự nỗ lực của bản thân anh em” là c"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 135,
+      "new_ch": 3,
+      "new_q": 84,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q135.mp4",
+      "new_mp4": "chapter3/q84.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, các loại kẻ thù cần phải đánh đổ trong quá trình giải phóng dân tộc, giải"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 136,
+      "new_ch": 3,
+      "new_q": 85,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q136.mp4",
+      "new_mp4": "chapter3/q85.mp4",
+      "question_preview": "Điền từ vào chỗ trống: Trong Lời kêu gọi toàn quốc kháng chiến, Hồ Chí Minh xác định: “Chúng ta thà "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 137,
+      "new_ch": 3,
+      "new_q": 86,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q137.mp4",
+      "new_mp4": "chapter3/q86.mp4",
+      "question_preview": "Theo Hồ Chí Minh, đấu tranh chống chủ nghĩa cá nhân là:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 138,
+      "new_ch": 3,
+      "new_q": 87,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q138.mp4",
+      "new_mp4": "chapter3/q87.mp4",
+      "question_preview": "“Tất cả các dân tộc trên thế giới đều sinh ra bình đẳng, dân tộc nào cũng có quyền sống, quyền sung "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 140,
+      "new_ch": 3,
+      "new_q": 88,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q140.mp4",
+      "new_mp4": "chapter3/q88.mp4",
+      "question_preview": "Theo Hồ Chí Minh, động lực quan trọng và bao trùm nhất để xây dựng đất nước là..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 141,
+      "new_ch": 3,
+      "new_q": 89,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q141.mp4",
+      "new_mp4": "chapter3/q89.mp4",
+      "question_preview": "Quan niệm khái quát của chủ tịch Hồ Chí Minh về CNXH là gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 142,
+      "new_ch": 3,
+      "new_q": 90,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q142.mp4",
+      "new_mp4": "chapter3/q90.mp4",
+      "question_preview": "Trong luận điểm sau: “Công - nông là gốc cách mạng, còn học trò, nhà buôn nhỏ, điền chủ nhỏ là bầu b"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 143,
+      "new_ch": 3,
+      "new_q": 91,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q143.mp4",
+      "new_mp4": "chapter3/q91.mp4",
+      "question_preview": "Chọn đáp án trả lời đúng cho câu hỏi: Trong những câu dưới đây, câu nào không phải là của Hồ Chí Min"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 144,
+      "new_ch": 3,
+      "new_q": 92,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q144.mp4",
+      "new_mp4": "chapter3/q92.mp4",
+      "question_preview": "Theo Hồ Chí Minh, mâu thuẫn chủ yếu trong xã hội thuộc địa phương Đông là gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 145,
+      "new_ch": 3,
+      "new_q": 93,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q145.mp4",
+      "new_mp4": "chapter3/q93.mp4",
+      "question_preview": "Trong “Chánh cương vắn tắt của Đảng” và Lời kêu gọi sau khi thành lập Đảng CSVN (1930) đã xác định m"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 147,
+      "new_ch": 3,
+      "new_q": 94,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q147.mp4",
+      "new_mp4": "chapter3/q94.mp4",
+      "question_preview": "Theo Hồ Chí Minh, nhân tố chủ quan quyết định hàng đầu để đưa cách mạng Việt Nam đến thắng lợi là:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 148,
+      "new_ch": 3,
+      "new_q": 95,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q148.mp4",
+      "new_mp4": "chapter3/q95.mp4",
+      "question_preview": "Chủ tịch Hồ Chí Minh xác định, cách mạng Việt Nam phải trải qua những thời kỳ nào?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 149,
+      "new_ch": 3,
+      "new_q": 96,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q149.mp4",
+      "new_mp4": "chapter3/q96.mp4",
+      "question_preview": "Phát hiện một luận điểm bị viết thiếu nội dung quan trọng trong những câu tóm tắt quan niệm của Hồ C"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 150,
+      "new_ch": 3,
+      "new_q": 97,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q150.mp4",
+      "new_mp4": "chapter3/q97.mp4",
+      "question_preview": "Trong Tư tưởng Hồ Chí Minh, giải phóng con người trước hết là..."
+    },
+    {
+      "old_ch": 3,
+      "old_q": 151,
+      "new_ch": 3,
+      "new_q": 98,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q151.mp4",
+      "new_mp4": "chapter3/q98.mp4",
+      "question_preview": "Hồ Chí Minh là người đấu tranh đòi quyền độc lập cho:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 152,
+      "new_ch": 3,
+      "new_q": 99,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q152.mp4",
+      "new_mp4": "chapter3/q99.mp4",
+      "question_preview": "Theo Hồ Chí Minh, tại sao cần thực hiện chế độ làm khoán dưới chủ nghĩa xã hội?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 153,
+      "new_ch": 3,
+      "new_q": 100,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q153.mp4",
+      "new_mp4": "chapter3/q100.mp4",
+      "question_preview": "Chọn đáp án trả lời đúng nhất: “... Chủ trương làm tư sản dân quyền cách mạng và thổ địa cách mạng đ"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 154,
+      "new_ch": 3,
+      "new_q": 101,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q154.mp4",
+      "new_mp4": "chapter3/q101.mp4",
+      "question_preview": "Chọn đáp án trả lời đúng cho câu hỏi: \"Toàn thể dân tộc Việt Nam quyết đem tất cả tinh thần và lực l"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 51,
+      "new_ch": 3,
+      "new_q": 102,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q51.mp4",
+      "new_mp4": "chapter3/q102.mp4",
+      "question_preview": "“Tất cả các dân tộc trên thế giới đều sinh ra bình đẳng, dân tộc nào cũng có quyền sống, quyền sung "
+    },
+    {
+      "old_ch": 1,
+      "old_q": 52,
+      "new_ch": 3,
+      "new_q": 103,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q52.mp4",
+      "new_mp4": "chapter3/q103.mp4",
+      "question_preview": "Giá trị của bản Tuyên ngôn độc lập của nước Việt Nam mới được các tác giả giáo trình tư tưởng Hồ Chí"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 53,
+      "new_ch": 3,
+      "new_q": 104,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q53.mp4",
+      "new_mp4": "chapter3/q104.mp4",
+      "question_preview": "Đường lối kháng chiến mà Chủ tịch Hồ Chí Minh vạch ra là gì?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 54,
+      "new_ch": 3,
+      "new_q": 105,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q54.mp4",
+      "new_mp4": "chapter3/q105.mp4",
+      "question_preview": "Thực chất của vấn đề dân tộc thuộc địa trong tư tưởng Hồ Chí Minh là gì?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 55,
+      "new_ch": 3,
+      "new_q": 106,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q55.mp4",
+      "new_mp4": "chapter3/q106.mp4",
+      "question_preview": "Theo Nguyễn Ái Quốc, cách mạng giải phóng dân tộc trong thời đại mới muốn giành được thắng lợi phải "
+    },
+    {
+      "old_ch": 1,
+      "old_q": 56,
+      "new_ch": 3,
+      "new_q": 107,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q56.mp4",
+      "new_mp4": "chapter3/q107.mp4",
+      "question_preview": "Cách mạng giải phóng dân tộc trong thời đại mới muốn giành được thắng lợi phải do:"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 57,
+      "new_ch": 3,
+      "new_q": 108,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q57.mp4",
+      "new_mp4": "chapter3/q108.mp4",
+      "question_preview": "Cách mạng giải phóng dân tộc là sự nghiệp đoàn kết của?"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 58,
+      "new_ch": 3,
+      "new_q": 109,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q58.mp4",
+      "new_mp4": "chapter3/q109.mp4",
+      "question_preview": "Cách mạng giải phóng dân tộc muốn giành được thắng lợi, cần phải:"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 59,
+      "new_ch": 3,
+      "new_q": 110,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q59.mp4",
+      "new_mp4": "chapter3/q110.mp4",
+      "question_preview": "Biện pháp hàng đầu để thắng lợi trong cách mạng dân tộc phải:"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 60,
+      "new_ch": 3,
+      "new_q": 111,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q60.mp4",
+      "new_mp4": "chapter3/q111.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, lực lượng giải phóng dân tộc, giải phóng giai cấp, giải phóng con người l"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 61,
+      "new_ch": 3,
+      "new_q": 112,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q61.mp4",
+      "new_mp4": "chapter3/q112.mp4",
+      "question_preview": "“Cách mạng là phá cái cũ đổi ra cái mới, cái xấu đổi ra cái tốt”. Câu trên được trích từ tác phẩm nà"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 62,
+      "new_ch": 3,
+      "new_q": 113,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q62.mp4",
+      "new_mp4": "chapter3/q113.mp4",
+      "question_preview": "“Công-nông là cái gốc cách mạng, còn học trò, nhà buôn nhỏ, điền chủ nhỏ... là bầu bạn của cách mạng"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 63,
+      "new_ch": 3,
+      "new_q": 114,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q63.mp4",
+      "new_mp4": "chapter3/q114.mp4",
+      "question_preview": "Câu “Chủ trương làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới một xã hội cộng sản” t"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 64,
+      "new_ch": 3,
+      "new_q": 115,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q64.mp4",
+      "new_mp4": "chapter3/q115.mp4",
+      "question_preview": "“Trong lúc này, quyền lợi của dân tộc là cao hơn hết thảy”, kết luận trên là nội dung của hội nghị n"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 65,
+      "new_ch": 3,
+      "new_q": 116,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q65.mp4",
+      "new_mp4": "chapter3/q116.mp4",
+      "question_preview": "“Hỡi đồng bào yêu quý! Giờ quyết định vận mệnh của dân tộc ta đã đến, toàn quốc đồng bào hãy đứng dậ"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 66,
+      "new_ch": 3,
+      "new_q": 117,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q66.mp4",
+      "new_mp4": "chapter3/q117.mp4",
+      "question_preview": "Bác Hồ căn dặn bộ đội: “Ngày xưa, các vua Hùng đã có công dựng nước. Ngày nay, Bác cháu ta phải cùng"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 67,
+      "new_ch": 3,
+      "new_q": 118,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q67.mp4",
+      "new_mp4": "chapter3/q118.mp4",
+      "question_preview": "Chân lý “Không có gì quý hơn độc lập, tự do” được Bác khẳng định nhân sự kiện lịch sử nào diễn ra lú"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 68,
+      "new_ch": 3,
+      "new_q": 119,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q68.mp4",
+      "new_mp4": "chapter3/q119.mp4",
+      "question_preview": "Chọn phương án trả lời đúng với tư tưởng Hồ Chí Minh:"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 69,
+      "new_ch": 3,
+      "new_q": 120,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q69.mp4",
+      "new_mp4": "chapter3/q120.mp4",
+      "question_preview": "Hồ Chí Minh đã dùng hình ảnh nào dưới đây để chỉ chủ nghĩa tư bản?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 5,
+      "new_ch": 3,
+      "new_q": 121,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q05.mp4",
+      "new_mp4": "chapter3/q121.mp4",
+      "question_preview": "Thực chất của vấn đề dân tộc thuộc địa trong tư tưởng Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 6,
+      "new_ch": 3,
+      "new_q": 122,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q06.mp4",
+      "new_mp4": "chapter3/q122.mp4",
+      "question_preview": "Hồ Chí Minh chủ trương đứng trên lập trường, quan điểm của giai cấp nào để giải phóng dân tộc?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 7,
+      "new_ch": 3,
+      "new_q": 123,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q07.mp4",
+      "new_mp4": "chapter3/q123.mp4",
+      "question_preview": "Nguyên tắc phân phối theo lao động thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam được Hồ Chí Minh g"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 8,
+      "new_ch": 3,
+      "new_q": 124,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q08.mp4",
+      "new_mp4": "chapter3/q124.mp4",
+      "question_preview": "Trong tác phẩm “Thường thức chính trị”, khi nói về những đặc điểm lớn của chủ nghĩa xã hội, Hồ Chí M"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 9,
+      "new_ch": 3,
+      "new_q": 125,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q09.mp4",
+      "new_mp4": "chapter3/q125.mp4",
+      "question_preview": "“Đồng bào Nam bộ là dân nước Việt Nam. Sông có thể cạn, núi có thể mòn, song chân lý đó không bao gi"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 10,
+      "new_ch": 3,
+      "new_q": 126,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q10.mp4",
+      "new_mp4": "chapter3/q126.mp4",
+      "question_preview": "“Chúng ta cách mệnh thì cũng phải liên lạc tất cả những đảng cách mệnh trong thế giới để chống lại t"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 11,
+      "new_ch": 3,
+      "new_q": 127,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q11.mp4",
+      "new_mp4": "chapter3/q127.mp4",
+      "question_preview": "Chủ trương “làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản” được ghi "
+    },
+    {
+      "old_ch": 2,
+      "old_q": 12,
+      "new_ch": 3,
+      "new_q": 128,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q12.mp4",
+      "new_mp4": "chapter3/q128.mp4",
+      "question_preview": "Chọn đáp án đúng với tư tưởng Hồ Chí Minh:"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 13,
+      "new_ch": 3,
+      "new_q": 129,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q13.mp4",
+      "new_mp4": "chapter3/q129.mp4",
+      "question_preview": "Quan điểm nào sau đây không phải của Hồ Chí Minh?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 14,
+      "new_ch": 3,
+      "new_q": 130,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q14.mp4",
+      "new_mp4": "chapter3/q130.mp4",
+      "question_preview": "Trong “Thư kêu gọi tổng khởi nghĩa” (năm 1945), Hồ Chí Minh viết: “Giờ quyết định cho vận mệnh dân t"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 16,
+      "new_ch": 3,
+      "new_q": 131,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q16.mp4",
+      "new_mp4": "chapter3/q131.mp4",
+      "question_preview": "Nội dung cốt lõi của vấn đề dân tộc thuộc địa trong tư tưởng Hồ Chí Minh?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 17,
+      "new_ch": 3,
+      "new_q": 132,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q17.mp4",
+      "new_mp4": "chapter3/q132.mp4",
+      "question_preview": "Theo Hồ Chí Minh, lực lượng của cách mạng giải phóng dân tộc bao gồm lực lượng nào?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 18,
+      "new_ch": 3,
+      "new_q": 133,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q18.mp4",
+      "new_mp4": "chapter3/q133.mp4",
+      "question_preview": "Chọn đáp án đúng ở chỗ trống trong câu sau của Hồ Chí Minh: “… mà không tiết kiệm thì khác nào gió v"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 19,
+      "new_ch": 3,
+      "new_q": 134,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q19.mp4",
+      "new_mp4": "chapter3/q134.mp4",
+      "question_preview": "Theo Hồ Chí Minh, giải phóng dân tộc bằng:"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 20,
+      "new_ch": 3,
+      "new_q": 135,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q20.mp4",
+      "new_mp4": "chapter3/q135.mp4",
+      "question_preview": "Theo Hồ Chí Minh, giải phóng dân tộc là nhiệm vụ hàng đầu của cách mạng ở các nước thuộc địa vì:"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 21,
+      "new_ch": 3,
+      "new_q": 136,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q21.mp4",
+      "new_mp4": "chapter3/q136.mp4",
+      "question_preview": "Quan điểm: “Tất cả các dân tộc trên thế giới đều sinh ra bình đẳng; dân tộc nào cũng có quyền sống, "
+    },
+    {
+      "old_ch": 2,
+      "old_q": 22,
+      "new_ch": 3,
+      "new_q": 137,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q22.mp4",
+      "new_mp4": "chapter3/q137.mp4",
+      "question_preview": "“Chúng ta tranh được tự do, độc lập rồi mà dân cứ chết đói, chết rét, thì tự do, độc lập cũng không "
+    },
+    {
+      "old_ch": 2,
+      "old_q": 23,
+      "new_ch": 3,
+      "new_q": 138,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q23.mp4",
+      "new_mp4": "chapter3/q138.mp4",
+      "question_preview": "Cuộc cách mạng nào được Hồ Chí Minh nhận xét trong tác phẩm “Đường cách mệnh” (1927): “Cách mệnh thà"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 24,
+      "new_ch": 3,
+      "new_q": 139,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q24.mp4",
+      "new_mp4": "chapter3/q139.mp4",
+      "question_preview": "Cuộc cách mạng nào được Hồ Chí Minh nhận xét trong tác phẩm “Đường cách mệnh” (1927): “Tiếng là cộng"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 25,
+      "new_ch": 3,
+      "new_q": 140,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q25.mp4",
+      "new_mp4": "chapter3/q140.mp4",
+      "question_preview": "Theo quan điểm của Hồ Chí Minh, đối tượng của cách mạng ở thuộc địa là ai?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 26,
+      "new_ch": 3,
+      "new_q": 141,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q26.mp4",
+      "new_mp4": "chapter3/q141.mp4",
+      "question_preview": "Quan điểm sau đây của Hồ Chí Minh được nêu tại Đại hội/Hội nghị của Đảng: “Cuộc cách mạng Đông Dương"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 28,
+      "new_ch": 3,
+      "new_q": 142,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q28.mp4",
+      "new_mp4": "chapter3/q142.mp4",
+      "question_preview": "Tại Đại hội V Quốc tế cộng sản (1924), Hồ Chí Minh đã chỉ rõ: Vận mệnh của giai cấp vô sản ở các nướ"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 29,
+      "new_ch": 3,
+      "new_q": 143,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q29.mp4",
+      "new_mp4": "chapter3/q143.mp4",
+      "question_preview": "Trong cách mạng giải phóng dân tộc, Hồ Chí Minh xác định lực lượng nào là gốc của cách mạng?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 30,
+      "new_ch": 3,
+      "new_q": 144,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q30.mp4",
+      "new_mp4": "chapter3/q144.mp4",
+      "question_preview": "Trong bài “Cách mạng Tháng Mười vĩ đại mở ra con đường giải phóng cho các dân tộc” (năm 1967), Hồ Ch"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 31,
+      "new_ch": 3,
+      "new_q": 145,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q31.mp4",
+      "new_mp4": "chapter3/q145.mp4",
+      "question_preview": "Theo Hồ Chí Minh, điều kiện tiên quyết để tiến lên xây dựng chủ nghĩa xã hội là:"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 32,
+      "new_ch": 3,
+      "new_q": 146,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q32.mp4",
+      "new_mp4": "chapter3/q146.mp4",
+      "question_preview": "Chọn đáp án đúng ở chỗ trống trong câu sau của Hồ Chí Minh: “Chỉ tiêu kế hoạch một phần, ... phải ha"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 33,
+      "new_ch": 3,
+      "new_q": 147,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q33.mp4",
+      "new_mp4": "chapter3/q147.mp4",
+      "question_preview": "Mục tiêu cụ thể về kinh tế trong thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam theo tư tưởng Hồ Chí"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 34,
+      "new_ch": 3,
+      "new_q": 148,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q34.mp4",
+      "new_mp4": "chapter3/q148.mp4",
+      "question_preview": "Theo Hồ Chí Minh, nhiệm vụ trung tâm của thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam là gì?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 35,
+      "new_ch": 3,
+      "new_q": 149,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q35.mp4",
+      "new_mp4": "chapter3/q149.mp4",
+      "question_preview": "Theo Hồ Chí Minh, mục tiêu cao nhất của chủ nghĩa xã hội là gì?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 36,
+      "new_ch": 3,
+      "new_q": 150,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q36.mp4",
+      "new_mp4": "chapter3/q150.mp4",
+      "question_preview": "Theo Hồ Chí Minh, mục tiêu chung của chủ nghĩa xã hội là gì?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 37,
+      "new_ch": 3,
+      "new_q": 151,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q37.mp4",
+      "new_mp4": "chapter3/q151.mp4",
+      "question_preview": "Quan điểm nào sau đây của Hồ Chí Minh?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 38,
+      "new_ch": 3,
+      "new_q": 152,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q38.mp4",
+      "new_mp4": "chapter3/q152.mp4",
+      "question_preview": "Theo Hồ Chí Minh, kẻ thù hung ác của chủ nghĩa xã hội là ai?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 39,
+      "new_ch": 3,
+      "new_q": 153,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q39.mp4",
+      "new_mp4": "chapter3/q153.mp4",
+      "question_preview": "Quan điểm của Hồ Chí Minh về động lực xây dựng chủ nghĩa xã hội ở Việt Nam là gì?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 40,
+      "new_ch": 3,
+      "new_q": 154,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q40.mp4",
+      "new_mp4": "chapter3/q154.mp4",
+      "question_preview": "Quan điểm của Hồ Chí Minh về động lực quan trọng và quyết định xây dựng chủ nghĩa xã hội ở Việt Nam "
+    },
+    {
+      "old_ch": 2,
+      "old_q": 41,
+      "new_ch": 3,
+      "new_q": 155,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q41.mp4",
+      "new_mp4": "chapter3/q155.mp4",
+      "question_preview": "Đặc điểm to nhất khi Việt Nam quá độ lên chủ nghĩa xã hội theo tư tưởng Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 42,
+      "new_ch": 3,
+      "new_q": 156,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q42.mp4",
+      "new_mp4": "chapter3/q156.mp4",
+      "question_preview": "Theo Hồ Chí Minh, mâu thuẫn cơ bản của thời kỳ quá độ ở Việt Nam là gì?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 43,
+      "new_ch": 3,
+      "new_q": 157,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q43.mp4",
+      "new_mp4": "chapter3/q157.mp4",
+      "question_preview": "Ngày 24/4/1957, khi nói chuyện với cán bộ, công nhân nhà máy dệt Nam Định, Hồ Chí Minh cho rằng: “Ch"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 44,
+      "new_ch": 3,
+      "new_q": 158,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q44.mp4",
+      "new_mp4": "chapter3/q158.mp4",
+      "question_preview": "Theo Hồ Chí Minh, trong điều kiện của nước ta, biện pháp cơ bản, quyết định, lâu dài trong xây dựng "
+    },
+    {
+      "old_ch": 2,
+      "old_q": 45,
+      "new_ch": 3,
+      "new_q": 159,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q45.mp4",
+      "new_mp4": "chapter3/q159.mp4",
+      "question_preview": "Theo Hồ Chí Minh, biện pháp để tiến hành xây dựng chủ nghĩa xã hội ở Việt Nam là gì?"
+    },
+    {
+      "old_ch": 2,
+      "old_q": 46,
+      "new_ch": 3,
+      "new_q": 160,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q46.mp4",
+      "new_mp4": "chapter3/q160.mp4",
+      "question_preview": "Quan điểm của Hồ Chí Minh về mối quan hệ giữa nội lực và ngoại lực xây dựng chủ nghĩa xã hội ở Việt "
+    },
+    {
+      "old_ch": 2,
+      "old_q": 62,
+      "new_ch": 3,
+      "new_q": 161,
+      "status": "moved_with_video",
+      "old_mp4": "chapter2/q62.mp4",
+      "new_mp4": "chapter3/q161.mp4",
+      "question_preview": "Chọn cụm từ đúng điền vào chỗ trống: Trong Cương lĩnh chính trị đầu tiên của Đảng do Nguyễn Ái Quốc "
+    },
+    {
+      "old_ch": 4,
+      "old_q": 22,
+      "new_ch": 3,
+      "new_q": 162,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q22.mp4",
+      "new_mp4": "chapter3/q162.mp4",
+      "question_preview": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc là sự nghiệp của lực lượng nào?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 2,
+      "new_ch": 3,
+      "new_q": 163,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q02.mp4",
+      "new_mp4": "chapter3/q163.mp4",
+      "question_preview": "Theo Hồ Chí Minh, ai làm chủ chế độ xã hội chủ nghĩa?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 21,
+      "new_ch": 3,
+      "new_q": 164,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q21.mp4",
+      "new_mp4": "chapter3/q164.mp4",
+      "question_preview": "Hãy cho biết động lực bao trùm của chủ nghĩa xã hội theo tư tưởng Hồ Chí Minh là gì?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 1,
+      "new_ch": 4,
+      "new_q": 1,
+      "status": "kept_in_place",
+      "old_mp4": "chapter4/q01.mp4",
+      "new_mp4": "chapter4/q01.mp4",
+      "question_preview": "So với học thuyết Mác - Lênin, Hồ Chí Minh đã bổ sung yếu tố nào trong sự thành lập Đảng Cộng sản Vi"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 2,
+      "new_ch": 4,
+      "new_q": 2,
+      "status": "kept_in_place",
+      "old_mp4": "chapter4/q02.mp4",
+      "new_mp4": "chapter4/q02.mp4",
+      "question_preview": "Theo Hồ Chí Minh, nền tảng cơ bản nhất quyết định sự lãnh đạo tất yếu của Đảng Cộng sản Việt Nam đối"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 3,
+      "new_ch": 4,
+      "new_q": 3,
+      "status": "kept_in_place",
+      "old_mp4": "chapter4/q03.mp4",
+      "new_mp4": "chapter4/q03.mp4",
+      "question_preview": "Theo Hồ Chí Minh, nguyên tắc nào trong hoạt động của Đảng phải là việc làm thường xuyên, như “mỗi ng"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 4,
+      "new_ch": 4,
+      "new_q": 4,
+      "status": "kept_in_place",
+      "old_mp4": "chapter4/q04.mp4",
+      "new_mp4": "chapter4/q04.mp4",
+      "question_preview": "Theo Hồ Chí Minh, khi lợi ích chung của Đảng mâu thuẫn với lợi ích riêng của cá nhân thì người đảng "
+    },
+    {
+      "old_ch": 4,
+      "old_q": 5,
+      "new_ch": 4,
+      "new_q": 5,
+      "status": "kept_in_place",
+      "old_mp4": "chapter4/q05.mp4",
+      "new_mp4": "chapter4/q05.mp4",
+      "question_preview": "Tư tưởng về đảng kiểu mới của giai cấp vô sản, được Hồ Chí Minh vận dụng, phát triển trong quá trình"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 6,
+      "new_ch": 4,
+      "new_q": 6,
+      "status": "kept_in_place",
+      "old_mp4": "chapter4/q06.mp4",
+      "new_mp4": "chapter4/q06.mp4",
+      "question_preview": "Điền vào chỗ trống trong câu nói sau của Hồ Chí Minh: “Đảng có những điều kiện kỷ luật bắt buộc mỗi "
+    },
+    {
+      "old_ch": 4,
+      "old_q": 7,
+      "new_ch": 4,
+      "new_q": 7,
+      "status": "kept_in_place",
+      "old_mp4": "chapter4/q07.mp4",
+      "new_mp4": "chapter4/q07.mp4",
+      "question_preview": "Theo Hồ Chí Minh, việc Đảng cần làm ngay sau khi cuộc chống Mỹ, cứu nước của nhân dân Việt Nam hoàn "
+    },
+    {
+      "old_ch": 4,
+      "old_q": 8,
+      "new_ch": 4,
+      "new_q": 8,
+      "status": "kept_in_place",
+      "old_mp4": "chapter4/q08.mp4",
+      "new_mp4": "chapter4/q08.mp4",
+      "question_preview": "Chọn câu trả lời đúng với tư tưởng Hồ Chí Minh: Trong quan hệ với quần chúng, Đảng phải:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 9,
+      "new_ch": 4,
+      "new_q": 9,
+      "status": "kept_in_place",
+      "old_mp4": "chapter4/q09.mp4",
+      "new_mp4": "chapter4/q09.mp4",
+      "question_preview": "Theo Hồ Chí Minh, tổ chức nào là “hạt nhân”, quyết định chất lượng lãnh đạo của Đảng, là môi trường "
+    },
+    {
+      "old_ch": 4,
+      "old_q": 10,
+      "new_ch": 4,
+      "new_q": 10,
+      "status": "kept_in_place",
+      "old_mp4": "chapter4/q10.mp4",
+      "new_mp4": "chapter4/q10.mp4",
+      "question_preview": "Hồ Chí Minh nhấn mạnh: muốn đoàn kết chặt chẽ trong Đảng thì phải làm gì?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 11,
+      "new_ch": 4,
+      "new_q": 11,
+      "status": "kept_in_place",
+      "old_mp4": "chapter4/q11.mp4",
+      "new_mp4": "chapter4/q11.mp4",
+      "question_preview": "Theo Hồ Chí Minh, là người lãnh đạo, Đảng phải có những phẩm chất gì?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 12,
+      "new_ch": 4,
+      "new_q": 12,
+      "status": "kept_in_place",
+      "old_mp4": "chapter4/q12.mp4",
+      "new_mp4": "chapter4/q12.mp4",
+      "question_preview": "Theo Hồ Chí Minh, trong xây dựng Đảng về chính trị, vấn đề nào là “cốt tử”?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 13,
+      "new_ch": 4,
+      "new_q": 13,
+      "status": "kept_in_place",
+      "old_mp4": "chapter4/q13.mp4",
+      "new_mp4": "chapter4/q13.mp4",
+      "question_preview": "Theo Hồ Chí Minh, nền tảng tư tưởng của Đảng Cộng sản Việt Nam là gì?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 27,
+      "new_ch": 4,
+      "new_q": 14,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q27.mp4",
+      "new_mp4": "chapter4/q14.mp4",
+      "question_preview": "Chọn đáp án đúng ở chỗ trống theo tư tưởng Hồ Chí Minh: “Cần phải giữ gìn sự đoàn kết nhất trí của Đ"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 50,
+      "new_ch": 4,
+      "new_q": 15,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q50.mp4",
+      "new_mp4": "chapter4/q15.mp4",
+      "question_preview": "Luận điểm nào sau đây là sai? Theo tư tưởng Hồ Chí Minh, nhà nước vì dân là nhà nước:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 51,
+      "new_ch": 4,
+      "new_q": 16,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q51.mp4",
+      "new_mp4": "chapter4/q16.mp4",
+      "question_preview": "Tháng 10/1930, Đảng ta đổi tên là gì?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 52,
+      "new_ch": 4,
+      "new_q": 17,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q52.mp4",
+      "new_mp4": "chapter4/q17.mp4",
+      "question_preview": "Chọn cụm từ đúng nhất để điền vào chỗ trống theo tư tưởng Hồ Chí Minh: “Chống ... và bệnh quan liêu "
+    },
+    {
+      "old_ch": 4,
+      "old_q": 53,
+      "new_ch": 4,
+      "new_q": 18,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q53.mp4",
+      "new_mp4": "chapter4/q18.mp4",
+      "question_preview": "Theo Hồ Chí Minh, nhân tố quyết định hàng đầu để đưa cách mạng Việt Nam đi đến thắng lợi là:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 54,
+      "new_ch": 4,
+      "new_q": 19,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q54.mp4",
+      "new_mp4": "chapter4/q19.mp4",
+      "question_preview": "Theo Hồ Chí Minh, “căn bệnh” nào là “căn bệnh mẹ đẻ ra hàng trăm thứ căn bệnh con nguy hiểm khác”?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 55,
+      "new_ch": 4,
+      "new_q": 20,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q55.mp4",
+      "new_mp4": "chapter4/q20.mp4",
+      "question_preview": "Theo Hồ Chí Minh, Đảng Cộng sản Việt Nam ra đời là sản phẩm kết hợp giữa:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 56,
+      "new_ch": 4,
+      "new_q": 21,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q56.mp4",
+      "new_mp4": "chapter4/q21.mp4",
+      "question_preview": "Một nhà nước pháp quyền có hiệu lực pháp lý mạnh mẽ theo tư tưởng Hồ Chí Minh phải là:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 57,
+      "new_ch": 4,
+      "new_q": 22,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q57.mp4",
+      "new_mp4": "chapter4/q22.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, luận điểm “Đảng Cộng sản Việt Nam là nhân tố quyết định hàng đầu để đưa c"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 58,
+      "new_ch": 4,
+      "new_q": 23,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q58.mp4",
+      "new_mp4": "chapter4/q23.mp4",
+      "question_preview": "Chọn cụm từ điền vào chỗ trống theo tư tưởng Hồ Chí Minh: “Tất cả các cơ quan nhà nước đều phải dựa "
+    },
+    {
+      "old_ch": 4,
+      "old_q": 59,
+      "new_ch": 4,
+      "new_q": 24,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q59.mp4",
+      "new_mp4": "chapter4/q24.mp4",
+      "question_preview": "Nhà nước do dân theo tư tưởng Hồ Chí Minh thể hiện ở nội dung nào sau đây?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 60,
+      "new_ch": 4,
+      "new_q": 25,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q60.mp4",
+      "new_mp4": "chapter4/q25.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, luận điểm “Đảng Cộng sản Việt Nam là sản phẩm của sự kết hợp chủ nghĩa Má"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 61,
+      "new_ch": 4,
+      "new_q": 26,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q61.mp4",
+      "new_mp4": "chapter4/q26.mp4",
+      "question_preview": "Chọn cụm từ điền vào chỗ trống theo tư tưởng Hồ Chí Minh: “Nước ta là nước ..., nghĩa là nhà nước do"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 62,
+      "new_ch": 4,
+      "new_q": 27,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q62.mp4",
+      "new_mp4": "chapter4/q27.mp4",
+      "question_preview": "Dưới đây là một số luận điểm của Hồ Chí Minh về nhà nước của dân, do dân, vì dân. Luận điểm nào trực"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 63,
+      "new_ch": 4,
+      "new_q": 28,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q63.mp4",
+      "new_mp4": "chapter4/q28.mp4",
+      "question_preview": "Quan điểm “Đảng ta là đạo đức, là văn minh” được Hồ Chí Minh trình bày trong tác phẩm nào?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 64,
+      "new_ch": 4,
+      "new_q": 29,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q64.mp4",
+      "new_mp4": "chapter4/q29.mp4",
+      "question_preview": "Đảng ta có tên gọi là Đảng Lao động Việt Nam vào năm nào?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 65,
+      "new_ch": 4,
+      "new_q": 30,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q65.mp4",
+      "new_mp4": "chapter4/q30.mp4",
+      "question_preview": "“Đảng có vững cách mệnh mới thành công, cũng như người cầm lái có vững thuyền mới chạy”. Câu trên tr"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 66,
+      "new_ch": 4,
+      "new_q": 31,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q66.mp4",
+      "new_mp4": "chapter4/q31.mp4",
+      "question_preview": "Chọn cụm từ điền vào chỗ trống: Trong Di chúc, Hồ Chí Minh khẳng định: “Đảng ta là một Đảng cầm quyề"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 67,
+      "new_ch": 4,
+      "new_q": 32,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q67.mp4",
+      "new_mp4": "chapter4/q32.mp4",
+      "question_preview": "Nhà nước của dân theo tư tưởng Hồ Chí Minh nghĩa là:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 68,
+      "new_ch": 4,
+      "new_q": 33,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q68.mp4",
+      "new_mp4": "chapter4/q33.mp4",
+      "question_preview": "Theo Hồ Chí Minh, vai trò lãnh đạo của giai cấp công nhân trong cách mạng Việt Nam do yếu tố nào quy"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 69,
+      "new_ch": 4,
+      "new_q": 34,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q69.mp4",
+      "new_mp4": "chapter4/q34.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, nhà nước ta mang bản chất của:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 70,
+      "new_ch": 4,
+      "new_q": 35,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q70.mp4",
+      "new_mp4": "chapter4/q35.mp4",
+      "question_preview": "Nguyên tắc xây dựng Đảng kiểu mới theo tư tưởng Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 71,
+      "new_ch": 4,
+      "new_q": 36,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q71.mp4",
+      "new_mp4": "chapter4/q36.mp4",
+      "question_preview": "Luận điểm “Đảng Cộng sản là Đảng của giai cấp công nhân, của nhân dân lao động và của dân tộc” là nh"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 72,
+      "new_ch": 4,
+      "new_q": 37,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q72.mp4",
+      "new_mp4": "chapter4/q37.mp4",
+      "question_preview": "Chọn cụm từ đúng điền vào chỗ trống: Trong xây dựng Đảng, Hồ Chí Minh xác định: “Mục đích phê bình c"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 73,
+      "new_ch": 4,
+      "new_q": 38,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q73.mp4",
+      "new_mp4": "chapter4/q38.mp4",
+      "question_preview": "“Việc gì lợi cho dân, ta phải hết sức làm. Việc gì hại đến dân, ta phải hết sức tránh. Chúng ta phải"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 74,
+      "new_ch": 4,
+      "new_q": 39,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q74.mp4",
+      "new_mp4": "chapter4/q39.mp4",
+      "question_preview": "“Mục đích của Đảng Lao động Việt Nam có thể gồm trong 8 chữ là: đoàn kết toàn dân, phụng sự Tổ quốc”"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 75,
+      "new_ch": 4,
+      "new_q": 40,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q75.mp4",
+      "new_mp4": "chapter4/q40.mp4",
+      "question_preview": "Bản chất giai cấp công nhân của Đảng Cộng sản Việt Nam thể hiện ở:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 76,
+      "new_ch": 4,
+      "new_q": 41,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q76.mp4",
+      "new_mp4": "chapter4/q41.mp4",
+      "question_preview": "Đảng Cộng sản Việt Nam, do Hồ Chí Minh sáng lập và lãnh đạo, hoạt động vì lợi ích của ai?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 77,
+      "new_ch": 4,
+      "new_q": 42,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q77.mp4",
+      "new_mp4": "chapter4/q42.mp4",
+      "question_preview": "“Đảng ta là một Đảng cầm quyền. Mỗi đảng viên và cán bộ phải thật sự thấm nhuần đạo đức cách mạng, t"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 78,
+      "new_ch": 4,
+      "new_q": 43,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q78.mp4",
+      "new_mp4": "chapter4/q43.mp4",
+      "question_preview": "Chọn phương án đúng nhất: Theo tư tưởng Hồ Chí Minh, việc đổi mới, chỉnh đốn Đảng được hiểu là:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 79,
+      "new_ch": 4,
+      "new_q": 44,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q79.mp4",
+      "new_mp4": "chapter4/q44.mp4",
+      "question_preview": "Theo Hồ Chí Minh, để Đảng trong sạch, vững mạnh thì Đảng phải thường xuyên tự đổi mới, tự chỉnh đốn "
+    },
+    {
+      "old_ch": 4,
+      "old_q": 81,
+      "new_ch": 4,
+      "new_q": 45,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q81.mp4",
+      "new_mp4": "chapter4/q45.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, bản chất giai cấp công nhân của nhà nước ta quyết định ở chỗ:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 82,
+      "new_ch": 4,
+      "new_q": 46,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q82.mp4",
+      "new_mp4": "chapter4/q46.mp4",
+      "question_preview": "Theo Hồ Chí Minh, nguy cơ lớn nhất của một đảng cầm quyền là:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 83,
+      "new_ch": 4,
+      "new_q": 47,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q83.mp4",
+      "new_mp4": "chapter4/q47.mp4",
+      "question_preview": "Trong tác phẩm “Đường cách mệnh” khi nói về vai trò của Đảng Cộng sản, Hồ Chí Minh đã ví Đảng như là"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 84,
+      "new_ch": 4,
+      "new_q": 48,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q84.mp4",
+      "new_mp4": "chapter4/q48.mp4",
+      "question_preview": "Vì sao giai cấp nông dân không thể lãnh đạo được cuộc cách mạng xã hội chủ nghĩa?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 85,
+      "new_ch": 4,
+      "new_q": 49,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q85.mp4",
+      "new_mp4": "chapter4/q49.mp4",
+      "question_preview": "Chọn phương án SAI theo tư tưởng Hồ Chí Minh về nguyên tắc xây dựng Đảng Cộng sản Việt Nam:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 86,
+      "new_ch": 4,
+      "new_q": 50,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q86.mp4",
+      "new_mp4": "chapter4/q50.mp4",
+      "question_preview": "Theo Hồ Chí Minh, mục tiêu, lý tưởng của Đảng Cộng sản Việt Nam là:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 87,
+      "new_ch": 4,
+      "new_q": 51,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q87.mp4",
+      "new_mp4": "chapter4/q51.mp4",
+      "question_preview": "Hồ Chí Minh cho rằng: “Muốn khỏi đi lạc phương hướng, quần chúng phải có Đảng lãnh đạo để nhận rõ .."
+    },
+    {
+      "old_ch": 4,
+      "old_q": 88,
+      "new_ch": 4,
+      "new_q": 52,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q88.mp4",
+      "new_mp4": "chapter4/q52.mp4",
+      "question_preview": "Theo Hồ Chí Minh, chế độ chính trị mà chúng ta xây dựng là chế độ:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 89,
+      "new_ch": 4,
+      "new_q": 53,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q89.mp4",
+      "new_mp4": "chapter4/q53.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, mọi việc thành công hay thất bại là do:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 90,
+      "new_ch": 4,
+      "new_q": 54,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q90.mp4",
+      "new_mp4": "chapter4/q54.mp4",
+      "question_preview": "Tháng 2/1930, Nguyễn Ái Quốc đã chủ trì Hội nghị hợp nhất các tổ chức cộng sản trong nước để thành l"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 91,
+      "new_ch": 4,
+      "new_q": 55,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q91.mp4",
+      "new_mp4": "chapter4/q55.mp4",
+      "question_preview": "Chọn phương án đúng nhất: Khi xây dựng nhà nước trong sạch, vững mạnh, hoạt động có hiệu quả, Hồ Chí"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 92,
+      "new_ch": 4,
+      "new_q": 56,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q92.mp4",
+      "new_mp4": "chapter4/q56.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, một trong những yêu cầu về xây dựng đội ngũ cán bộ, công chức nhà nước là"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 93,
+      "new_ch": 4,
+      "new_q": 57,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q93.mp4",
+      "new_mp4": "chapter4/q57.mp4",
+      "question_preview": "Theo Hồ Chí Minh, một trong những nguyên tắc tổ chức và sinh hoạt Đảng cơ bản là gì?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 94,
+      "new_ch": 4,
+      "new_q": 58,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q94.mp4",
+      "new_mp4": "chapter4/q58.mp4",
+      "question_preview": "Nhà nước vì dân theo tư tưởng Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 95,
+      "new_ch": 4,
+      "new_q": 59,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q95.mp4",
+      "new_mp4": "chapter4/q59.mp4",
+      "question_preview": "Theo Hồ Chí Minh, Đảng Cộng sản Việt Nam là Đảng của:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 96,
+      "new_ch": 4,
+      "new_q": 60,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q96.mp4",
+      "new_mp4": "chapter4/q60.mp4",
+      "question_preview": "Chọn phương án đúng nhất: Theo Hồ Chí Minh, Đảng lãnh đạo Nhà nước bằng phương thức nào?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 97,
+      "new_ch": 4,
+      "new_q": 61,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q97.mp4",
+      "new_mp4": "chapter4/q61.mp4",
+      "question_preview": "Chọn phương án đúng nhất: Những căn bệnh nào trong bộ máy nhà nước mà Hồ Chí Minh gọi là “giặc nội x"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 98,
+      "new_ch": 4,
+      "new_q": 62,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q98.mp4",
+      "new_mp4": "chapter4/q62.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, cán bộ nhà nước là gì của dân?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 99,
+      "new_ch": 4,
+      "new_q": 63,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q99.mp4",
+      "new_mp4": "chapter4/q63.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, Đảng Cộng sản Việt Nam vừa là người lãnh đạo, vừa là đầy tớ trung thành c"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 100,
+      "new_ch": 4,
+      "new_q": 64,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q100.mp4",
+      "new_mp4": "chapter4/q64.mp4",
+      "question_preview": "Luận điểm: “Đảng muốn vững thì phải có chủ nghĩa làm cốt, trong Đảng ai cũng phải hiểu, ai cũng phải"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 101,
+      "new_ch": 4,
+      "new_q": 65,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q101.mp4",
+      "new_mp4": "chapter4/q65.mp4",
+      "question_preview": "“Chủ nghĩa Mác - Lênin kết hợp với phong trào công nhân và phong trào yêu nước đã dẫn tới việc thành"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 102,
+      "new_ch": 4,
+      "new_q": 66,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q102.mp4",
+      "new_mp4": "chapter4/q66.mp4",
+      "question_preview": "Ai là người chủ trì Hội nghị thành lập Đảng Cộng sản Việt Nam?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 7,
+      "new_ch": 4,
+      "new_q": 67,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q07.mp4",
+      "new_mp4": "chapter4/q67.mp4",
+      "question_preview": "Quan điểm sau đây về quy luật hình thành Đảng Cộng sản là của ai: “Đảng Cộng sản ra đời là sản phẩm "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 8,
+      "new_ch": 4,
+      "new_q": 68,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q08.mp4",
+      "new_mp4": "chapter4/q68.mp4",
+      "question_preview": "Theo Hồ Chí Minh, cách mạng Việt Nam cần phải có Đảng để làm gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 9,
+      "new_ch": 4,
+      "new_q": 69,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q09.mp4",
+      "new_mp4": "chapter4/q69.mp4",
+      "question_preview": "Theo Hồ Chí Minh thì Đảng Lao động Việt Nam là Đảng của ai?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 10,
+      "new_ch": 4,
+      "new_q": 70,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q10.mp4",
+      "new_mp4": "chapter4/q70.mp4",
+      "question_preview": "Hồ Chí Minh yêu cầu Đảng phải là đạo đức, là văn minh, mỗi đảng viên và cán bộ phải thật sự thấm nhu"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 11,
+      "new_ch": 4,
+      "new_q": 71,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q11.mp4",
+      "new_mp4": "chapter4/q71.mp4",
+      "question_preview": "Thuật ngữ “Đảng cầm quyền” được Hồ Chí Minh viết trong tác phẩm nào?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 12,
+      "new_ch": 4,
+      "new_q": 72,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q12.mp4",
+      "new_mp4": "chapter4/q72.mp4",
+      "question_preview": "Đảng ta trở thành Đảng cầm quyền từ năm nào?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 13,
+      "new_ch": 4,
+      "new_q": 73,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q13.mp4",
+      "new_mp4": "chapter4/q73.mp4",
+      "question_preview": "Chọn đáp án đúng điền vào chỗ trống trong câu nói sau của Hồ Chí Minh: “Trước hết phải có Đảng cách "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 14,
+      "new_ch": 4,
+      "new_q": 74,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q14.mp4",
+      "new_mp4": "chapter4/q74.mp4",
+      "question_preview": "Nhà nước do dân theo tư tưởng Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 15,
+      "new_ch": 4,
+      "new_q": 75,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q15.mp4",
+      "new_mp4": "chapter4/q75.mp4",
+      "question_preview": "Theo Hồ Chí Minh, đâu là dây chuyền của bộ máy, là khâu trung gian nối liền giữa Đảng, Nhà nước với "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 16,
+      "new_ch": 4,
+      "new_q": 76,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q16.mp4",
+      "new_mp4": "chapter4/q76.mp4",
+      "question_preview": "Theo Hồ Chí Minh, công tác gốc của Đảng là công tác gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 17,
+      "new_ch": 4,
+      "new_q": 77,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q17.mp4",
+      "new_mp4": "chapter4/q77.mp4",
+      "question_preview": "Phương án nào không thuộc các nguyên tắc tổ chức sinh hoạt Đảng theo tư tưởng Hồ Chí Minh?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 18,
+      "new_ch": 4,
+      "new_q": 78,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q18.mp4",
+      "new_mp4": "chapter4/q78.mp4",
+      "question_preview": "Theo Hồ Chí Minh, tổ chức nào là “hạt nhân”, quyết định chất lượng lãnh đạo của Đảng, là môi trường "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 19,
+      "new_ch": 4,
+      "new_q": 79,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q19.mp4",
+      "new_mp4": "chapter4/q79.mp4",
+      "question_preview": "Quan điểm sau đây được trích trong văn bản nào: “Tất cả quyền bính trong nước đều là của toàn thể nh"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 20,
+      "new_ch": 4,
+      "new_q": 80,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q20.mp4",
+      "new_mp4": "chapter4/q80.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, muốn trừ sạch bệnh tham ô, lãng phí thì trước mắt phải tẩy sạch bệnh gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 21,
+      "new_ch": 4,
+      "new_q": 81,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q21.mp4",
+      "new_mp4": "chapter4/q81.mp4",
+      "question_preview": "Chọn đáp án đúng điền vào chỗ trống trong câu sau của Hồ Chí Minh: “Đảng của giai cấp công nhân và n"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 22,
+      "new_ch": 4,
+      "new_q": 82,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q22.mp4",
+      "new_mp4": "chapter4/q82.mp4",
+      "question_preview": "Đây là nguyên tắc mà Hồ Chí Minh cho là nguyên tắc lãnh đạo, có thể xem xét toàn diện mọi mặt, tránh"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 23,
+      "new_ch": 4,
+      "new_q": 83,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q23.mp4",
+      "new_mp4": "chapter4/q83.mp4",
+      "question_preview": "Theo Hồ Chí Minh, Đảng lãnh đạo Nhà nước bằng phương thức nào?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 24,
+      "new_ch": 4,
+      "new_q": 84,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q24.mp4",
+      "new_mp4": "chapter4/q84.mp4",
+      "question_preview": "Theo Hồ Chí Minh, trong quan hệ với dân thì cán bộ Nhà nước là:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 25,
+      "new_ch": 4,
+      "new_q": 85,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q25.mp4",
+      "new_mp4": "chapter4/q85.mp4",
+      "question_preview": "Để bộ máy Nhà nước trong sạch, vững mạnh, Hồ Chí Minh chủ trương thực hiện “3 chống”, đó là:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 26,
+      "new_ch": 4,
+      "new_q": 86,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q26.mp4",
+      "new_mp4": "chapter4/q86.mp4",
+      "question_preview": "Chọn đáp án đúng nhất theo tư tưởng Hồ Chí Minh về bản chất của Nhà nước Việt Nam Dân chủ Cộng hòa:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 27,
+      "new_ch": 4,
+      "new_q": 87,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q27.mp4",
+      "new_mp4": "chapter4/q87.mp4",
+      "question_preview": "Theo Hồ Chí Minh, việc gốc để xây dựng đội ngũ cán bộ vững mạnh là:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 28,
+      "new_ch": 4,
+      "new_q": 88,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q28.mp4",
+      "new_mp4": "chapter4/q88.mp4",
+      "question_preview": "Điền vào chỗ trống trong câu nói sau của Hồ Chí Minh: “Muôn việc thành công hay thất bại đều do…”"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 29,
+      "new_ch": 4,
+      "new_q": 89,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q29.mp4",
+      "new_mp4": "chapter4/q89.mp4",
+      "question_preview": "Theo Hồ Chí Minh, nguyên tắc nào sau đây là quy luật phát triển của Đảng?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 30,
+      "new_ch": 4,
+      "new_q": 90,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q30.mp4",
+      "new_mp4": "chapter4/q90.mp4",
+      "question_preview": "Chọn đáp án đúng điền vào chỗ trống trong câu sau của Hồ Chí Minh: “Để lãnh đạo cách mạng, Đảng phải"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 31,
+      "new_ch": 4,
+      "new_q": 91,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q31.mp4",
+      "new_mp4": "chapter4/q91.mp4",
+      "question_preview": "Chọn đáp án đúng điền vào chỗ trống trong câu sau của Hồ Chí Minh: “Nếu Chính phủ làm hại dân thì dâ"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 32,
+      "new_ch": 4,
+      "new_q": 92,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q32.mp4",
+      "new_mp4": "chapter4/q92.mp4",
+      "question_preview": "Theo Hồ Chí Minh, Nhà nước có hiệu lực pháp lý mạnh mẽ là:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 33,
+      "new_ch": 4,
+      "new_q": 93,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q33.mp4",
+      "new_mp4": "chapter4/q93.mp4",
+      "question_preview": "Theo Hồ Chí Minh, Nhà nước thể hiện quyền là chủ và làm chủ của nhân dân thì Nhà nước đó phải là:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 34,
+      "new_ch": 4,
+      "new_q": 94,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q34.mp4",
+      "new_mp4": "chapter4/q94.mp4",
+      "question_preview": "Chọn đáp án đúng điền vào chỗ trống trong Di chúc của Hồ Chí Minh: “Các đồng chí từ trung ương đến c"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 35,
+      "new_ch": 4,
+      "new_q": 95,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q35.mp4",
+      "new_mp4": "chapter4/q95.mp4",
+      "question_preview": "Để xây dựng Nhà nước trong sạch, hoạt động có hiệu quả, Hồ Chí Minh chủ trương:"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 36,
+      "new_ch": 4,
+      "new_q": 96,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q36.mp4",
+      "new_mp4": "chapter4/q96.mp4",
+      "question_preview": "Hồ Chí Minh nêu lên những yêu cầu gì về việc xây dựng đội ngũ cán bộ, công chức nhà nước?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 38,
+      "new_ch": 4,
+      "new_q": 97,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q38.mp4",
+      "new_mp4": "chapter4/q97.mp4",
+      "question_preview": "Lần đầu tiên ở nước ta, Tổng tuyển cử với chế độ phổ thông đầu phiếu vào thời gian nào?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 39,
+      "new_ch": 4,
+      "new_q": 98,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q39.mp4",
+      "new_mp4": "chapter4/q98.mp4",
+      "question_preview": "Mục đích của tổng tuyển cử trong cả nước theo chế độ phổ thông đầu phiếu năm 1946 là gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 40,
+      "new_ch": 4,
+      "new_q": 99,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q40.mp4",
+      "new_mp4": "chapter4/q99.mp4",
+      "question_preview": "Quan điểm sau đây được trích trong văn bản nào: “Nhà nước của ta là Nhà nước dân chủ nhân dân, dựa t"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 41,
+      "new_ch": 4,
+      "new_q": 100,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q41.mp4",
+      "new_mp4": "chapter4/q100.mp4",
+      "question_preview": "Tại kỳ họp đầu tiên của Quốc hội khoá I nước Việt Nam Dân chủ Cộng hòa đã bầu ai làm Chủ tịch Chính "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 42,
+      "new_ch": 4,
+      "new_q": 101,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q42.mp4",
+      "new_mp4": "chapter4/q101.mp4",
+      "question_preview": "Điểm đặc sắc nhất trong tư tưởng Hồ Chí Minh về nhà nước pháp quyền là gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 43,
+      "new_ch": 4,
+      "new_q": 102,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q43.mp4",
+      "new_mp4": "chapter4/q102.mp4",
+      "question_preview": "Nhận định sau đây được trích từ tác phẩm nào của Hồ Chí Minh: “Cải cách nền pháp lý ở Đông Dương bằn"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 44,
+      "new_ch": 4,
+      "new_q": 103,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q44.mp4",
+      "new_mp4": "chapter4/q103.mp4",
+      "question_preview": "Theo Hồ Chí Minh, để thực hiện được dân chủ trong xã hội, trước tiên cần thực hiện dân chủ trong tổ "
+    },
+    {
+      "old_ch": 3,
+      "old_q": 45,
+      "new_ch": 4,
+      "new_q": 104,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q45.mp4",
+      "new_mp4": "chapter4/q104.mp4",
+      "question_preview": "“Bảy xin hiến pháp ban hành / Trăm điều phải có thần linh pháp quyền”. Hai câu thơ trên được trích t"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 46,
+      "new_ch": 4,
+      "new_q": 105,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q46.mp4",
+      "new_mp4": "chapter4/q105.mp4",
+      "question_preview": "Để có một Nhà nước hợp pháp, hợp hiến, việc làm đầu tiên của Hồ Chí Minh sau Cách mạng Tháng Tám năm"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 47,
+      "new_ch": 4,
+      "new_q": 106,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q47.mp4",
+      "new_mp4": "chapter4/q106.mp4",
+      "question_preview": "Ngày 26/01/1946, Hồ Chí Minh ký lệnh nói rõ tội tham ô, trộm cắp của công là tội gì?"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 48,
+      "new_ch": 4,
+      "new_q": 107,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q48.mp4",
+      "new_mp4": "chapter4/q107.mp4",
+      "question_preview": "Điền vào chỗ trống trong câu nói sau của Hồ Chí Minh: \"Làm sao cách mệnh rồi thì quyền trao cho…. ch"
+    },
+    {
+      "old_ch": 3,
+      "old_q": 49,
+      "new_ch": 4,
+      "new_q": 108,
+      "status": "moved_with_video",
+      "old_mp4": "chapter3/q49.mp4",
+      "new_mp4": "chapter4/q108.mp4",
+      "question_preview": "Hồ Chí Minh ký sắc lệnh ấn định phạt tội đưa và nhận hối lộ mấy năm tù?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 36,
+      "new_ch": 4,
+      "new_q": 109,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q36.mp4",
+      "new_mp4": "chapter4/q109.mp4",
+      "question_preview": "Hồ Chí Minh yêu cầu Đảng phải “là đạo đức, là văn minh”; “Mỗi đảng viên và cán bộ phải thật sự thấm "
+    },
+    {
+      "old_ch": 5,
+      "old_q": 73,
+      "new_ch": 4,
+      "new_q": 110,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "“Đoàn kết là một truyền thống cực kỳ quý báu của Đảng và của dân ta. Các đồng chí từ Trung ương đến "
+    },
+    {
+      "old_ch": 5,
+      "old_q": 82,
+      "new_ch": 4,
+      "new_q": 111,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Chọn cụm từ điền vào chỗ trống theo tư tưởng Hồ Chí Minh: “Cần phải giữ gìn sự đoàn kết nhất trí của"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 18,
+      "new_ch": 4,
+      "new_q": 112,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q18.mp4",
+      "new_mp4": "chapter4/q112.mp4",
+      "question_preview": "“Đảng là trí tuệ, lương tâm, danh dự của dân tộc và thời đại”. Hãy cho biết luận điểm trên là của ai"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 37,
+      "new_ch": 4,
+      "new_q": 113,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q37.mp4",
+      "new_mp4": "chapter4/q113.mp4",
+      "question_preview": "Hồ Chí Minh đã kết hợp một cách nhuần nhuyễn giữa quản lý xã hội bằng pháp luật với phát huy những t"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 51,
+      "new_ch": 4,
+      "new_q": 114,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q51.mp4",
+      "new_mp4": "chapter4/q114.mp4",
+      "question_preview": "Ba thứ giặc nội xâm theo tư tưởng Hồ Chí Minh là gì?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 53,
+      "new_ch": 4,
+      "new_q": 115,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q53.mp4",
+      "new_mp4": "chapter4/q115.mp4",
+      "question_preview": "“Đảng ta là một Đảng cầm quyền. Mỗi đảng viên và cán bộ phải thật sự thấm nhuần đạo đức cách mạng, t"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 55,
+      "new_ch": 4,
+      "new_q": 116,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q55.mp4",
+      "new_mp4": "chapter4/q116.mp4",
+      "question_preview": "“Phê bình mình cũng như phê bình người phải ráo riết, triệt để, thật thà, không nể nang, không thêm "
+    },
+    {
+      "old_ch": 5,
+      "old_q": 58,
+      "new_ch": 5,
+      "new_q": 1,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q58.mp4",
+      "new_mp4": "chapter5/q01.mp4",
+      "question_preview": "Chọn cụm từ đúng nhất điền vào chỗ trống theo tư tưởng Hồ Chí Minh: “Việt Nam muốn làm bạn với ..., "
+    },
+    {
+      "old_ch": 5,
+      "old_q": 59,
+      "new_ch": 5,
+      "new_q": 2,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q59.mp4",
+      "new_mp4": "chapter5/q02.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, một trong những nhân tố đóng vai trò quyết định thắng lợi của cách mạng l"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 60,
+      "new_ch": 5,
+      "new_q": 3,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q60.mp4",
+      "new_mp4": "chapter5/q03.mp4",
+      "question_preview": "Động lực chủ đạo của sự phát triển đất nước ta hiện nay là gì?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 61,
+      "new_ch": 5,
+      "new_q": 4,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q61.mp4",
+      "new_mp4": "chapter5/q04.mp4",
+      "question_preview": "Chọn phương án đúng nhất: Trong tư tưởng Hồ Chí Minh, đại đoàn kết dân tộc là:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 62,
+      "new_ch": 5,
+      "new_q": 5,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q62.mp4",
+      "new_mp4": "chapter5/q05.mp4",
+      "question_preview": "Chọn phương án đúng nhất theo tư tưởng Hồ Chí Minh: Để tranh thủ sự giúp đỡ của các nước xã hội chủ "
+    },
+    {
+      "old_ch": 5,
+      "old_q": 63,
+      "new_ch": 5,
+      "new_q": 6,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q63.mp4",
+      "new_mp4": "chapter5/q06.mp4",
+      "question_preview": "Sức mạnh đoàn kết quốc tế theo tư tưởng Hồ Chí Minh bao gồm:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 64,
+      "new_ch": 5,
+      "new_q": 7,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Theo Hồ Chí Minh, Mặt trận dân tộc thống nhất phải dựa trên cơ sở:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 65,
+      "new_ch": 5,
+      "new_q": 8,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q65.mp4",
+      "new_mp4": "chapter5/q08.mp4",
+      "question_preview": "Trong tư tưởng Hồ Chí Minh, đại đoàn kết dân tộc được xác định là:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 66,
+      "new_ch": 5,
+      "new_q": 9,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Luận điểm “Chủ nghĩa dân tộc là một động lực lớn của đất nước” của Hồ Chí Minh được trích từ tác phẩ"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 67,
+      "new_ch": 5,
+      "new_q": 10,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh) được thành lập vào thời gian nào?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 68,
+      "new_ch": 5,
+      "new_q": 11,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Theo Hồ Chí Minh, đoàn kết quốc tế có vai trò như thế nào đối với thắng lợi của cách mạng?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 69,
+      "new_ch": 5,
+      "new_q": 12,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Chọn phương án trả lời đúng theo tư tưởng Hồ Chí Minh về nguyên tắc ngoại giao:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 70,
+      "new_ch": 5,
+      "new_q": 13,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Mối quan hệ giữa nội lực và ngoại lực trong phát triển kinh tế theo tư tưởng Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 71,
+      "new_ch": 5,
+      "new_q": 14,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Trong tư tưởng Hồ Chí Minh, lực lượng chủ yếu của khối đại đoàn kết dân tộc là:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 72,
+      "new_ch": 5,
+      "new_q": 15,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Tìm yếu tố KHÔNG nằm trong Mặt trận Dân tộc thống nhất:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 74,
+      "new_ch": 5,
+      "new_q": 16,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Tên khối đoàn kết dân tộc do Hội nghị Trung ương Đảng lần thứ 6 (11/1939) xác định là mặt trận nào?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 75,
+      "new_ch": 5,
+      "new_q": 17,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, một trong những nguyên tắc của đoàn kết quốc tế là:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 76,
+      "new_ch": 5,
+      "new_q": 18,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Hồ Chí Minh cho rằng những lực lượng cần đoàn kết quốc tế gồm:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 77,
+      "new_ch": 5,
+      "new_q": 19,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Trong các luận điểm sau, luận điểm nào của Hồ Chí Minh?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 78,
+      "new_ch": 5,
+      "new_q": 20,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, yếu tố nào được xác định là mục tiêu, nhiệm vụ hàng đầu của Đảng, của dân"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 79,
+      "new_ch": 5,
+      "new_q": 21,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Chọn cụm từ điền vào chỗ trống để hoàn thành câu thơ của Hồ Chí Minh: “Rằng đây bốn bể một nhà, ... "
+    },
+    {
+      "old_ch": 5,
+      "old_q": 80,
+      "new_ch": 5,
+      "new_q": 22,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Điền từ vào chỗ trống trong câu nói của Hồ Chí Minh: “Bây giờ còn một điểm rất quan trọng, cũng là đ"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 81,
+      "new_ch": 5,
+      "new_q": 23,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Trong tư tưởng Hồ Chí Minh, nền tảng của khối đại đoàn kết dân tộc là:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 83,
+      "new_ch": 5,
+      "new_q": 24,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Chọn phương án đúng nhất: Sức mạnh dân tộc trong tư tưởng Hồ Chí Minh bao gồm:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 84,
+      "new_ch": 5,
+      "new_q": 25,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Chọn phương án đúng nhất: Luận điểm “Đoàn kết, đoàn kết, đại đoàn kết. Thành công, thành công, đại t"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 85,
+      "new_ch": 5,
+      "new_q": 26,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Tư tưởng đại đoàn kết dân tộc của Hồ Chí Minh hình thành trên cơ sở:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 86,
+      "new_ch": 5,
+      "new_q": 27,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Hồ Chí Minh đã nêu lên nguyên tắc đoàn kết quốc tế là:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 87,
+      "new_ch": 5,
+      "new_q": 28,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Trong kháng chiến chống Mỹ, Hồ Chí Minh đã thành công trong việc xây dựng loại mặt trận nào?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 88,
+      "new_ch": 5,
+      "new_q": 29,
+      "status": "missing_video",
+      "old_mp4": null,
+      "new_mp4": null,
+      "question_preview": "Chọn cụm từ thích hợp điền vào chỗ trống theo tư tưởng Hồ Chí Minh: “Muốn người ta giúp cho thì trướ"
+    },
+    {
+      "old_ch": 1,
+      "old_q": 32,
+      "new_ch": 5,
+      "new_q": 30,
+      "status": "moved_with_video",
+      "old_mp4": "chapter1/q32.mp4",
+      "new_mp4": "chapter5/q30.mp4",
+      "question_preview": "Khẩu hiệu chiến lược nổi tiếng “Lao động tất cả các nước, đoàn kết lại” là của ai?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 14,
+      "new_ch": 5,
+      "new_q": 31,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q14.mp4",
+      "new_mp4": "chapter5/q31.mp4",
+      "question_preview": "Cơ sở hình thành tư tưởng Hồ Chí Minh về đại đoàn kết dân tộc bao gồm những yếu tố nào?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 15,
+      "new_ch": 5,
+      "new_q": 32,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q15.mp4",
+      "new_mp4": "chapter5/q32.mp4",
+      "question_preview": "Trong bài nói chuyện tại lớp Nghiên cứu chính trị khóa I, Trường Đại học Nhân dân Việt Nam (21/7/195"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 16,
+      "new_ch": 5,
+      "new_q": 33,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q16.mp4",
+      "new_mp4": "chapter5/q33.mp4",
+      "question_preview": "Tại Hội nghị Đại biểu Mặt trận Liên - Việt (10/1/1955), Hồ Chí Minh cho rằng: đại đoàn kết trước hết"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 17,
+      "new_ch": 5,
+      "new_q": 34,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q17.mp4",
+      "new_mp4": "chapter5/q34.mp4",
+      "question_preview": "Năm 1939, mặt trận nào sau đây được thành lập?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 18,
+      "new_ch": 5,
+      "new_q": 35,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q18.mp4",
+      "new_mp4": "chapter5/q35.mp4",
+      "question_preview": "Năm 1960, mặt trận nào sau đây được thành lập?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 19,
+      "new_ch": 5,
+      "new_q": 36,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q19.mp4",
+      "new_mp4": "chapter5/q36.mp4",
+      "question_preview": "Đánh giá sau đây của ai về vai trò và những cống hiến của Hồ Chí Minh cho cách mạng thế giới: “Bất c"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 20,
+      "new_ch": 5,
+      "new_q": 37,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q20.mp4",
+      "new_mp4": "chapter5/q37.mp4",
+      "question_preview": "Theo Hồ Chí Minh, Mặt trận Dân tộc thống nhất phải dựa trên cơ sở:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 21,
+      "new_ch": 5,
+      "new_q": 38,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q21.mp4",
+      "new_mp4": "chapter5/q38.mp4",
+      "question_preview": "Trong các luận điểm sau, luận điểm nào là của Hồ Chí Minh?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 23,
+      "new_ch": 5,
+      "new_q": 39,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q23.mp4",
+      "new_mp4": "chapter5/q39.mp4",
+      "question_preview": "Tháng 9/1955, Mặt trận dân tộc thống nhất toàn quốc đã họp Đại hội và Đại hội đã quyết định thành lậ"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 24,
+      "new_ch": 5,
+      "new_q": 40,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q24.mp4",
+      "new_mp4": "chapter5/q40.mp4",
+      "question_preview": "Theo quan điểm của Hồ Chí Minh, sức mạnh dân tộc bao gồm yếu tố chủ yếu nào?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 25,
+      "new_ch": 5,
+      "new_q": 41,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q25.mp4",
+      "new_mp4": "chapter5/q41.mp4",
+      "question_preview": "Theo Hồ Chí Minh, động lực nào đóng vai trò chủ yếu trong sự phát triển đất nước?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 28,
+      "new_ch": 5,
+      "new_q": 42,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q28.mp4",
+      "new_mp4": "chapter5/q42.mp4",
+      "question_preview": "Chọn đáp án đúng điền vào chỗ trống. Theo Hồ Chí Minh, đại đoàn kết dân tộc là … hàng đầu của Đảng, "
+    },
+    {
+      "old_ch": 4,
+      "old_q": 29,
+      "new_ch": 5,
+      "new_q": 43,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q29.mp4",
+      "new_mp4": "chapter5/q43.mp4",
+      "question_preview": "Sức mạnh đoàn kết quốc tế trong tư tưởng Hồ Chí Minh bao gồm:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 30,
+      "new_ch": 5,
+      "new_q": 44,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q30.mp4",
+      "new_mp4": "chapter5/q44.mp4",
+      "question_preview": "Điền vào chỗ trống trong tư tưởng sau của Hồ Chí Minh: Chính sách đối ngoại của Việt Nam là “làm bạn"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 31,
+      "new_ch": 5,
+      "new_q": 45,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q31.mp4",
+      "new_mp4": "chapter5/q45.mp4",
+      "question_preview": "Tìm yếu tố không nằm trong Mặt trận Dân tộc thống nhất?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 32,
+      "new_ch": 5,
+      "new_q": 46,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q32.mp4",
+      "new_mp4": "chapter5/q46.mp4",
+      "question_preview": "Theo Hồ Chí Minh, đoàn kết quốc tế có vai trò như thế nào đối với thắng lợi của cách mạng Việt Nam?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 33,
+      "new_ch": 5,
+      "new_q": 47,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q33.mp4",
+      "new_mp4": "chapter5/q47.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, một trong những nguyên tắc đoàn kết quốc tế là:"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 34,
+      "new_ch": 5,
+      "new_q": 48,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q34.mp4",
+      "new_mp4": "chapter5/q48.mp4",
+      "question_preview": "Câu nói sau đây của Hồ Chí Minh được viết trong bức thư nào: “Tôi khuyên đồng bào đoàn kết chặt chẽ "
+    },
+    {
+      "old_ch": 4,
+      "old_q": 35,
+      "new_ch": 5,
+      "new_q": 49,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q35.mp4",
+      "new_mp4": "chapter5/q49.mp4",
+      "question_preview": "Chọn phương án đúng nhất đối với tư tưởng Hồ Chí Minh: Để tranh thủ sự giúp đỡ của các nước xã hội c"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 36,
+      "new_ch": 5,
+      "new_q": 50,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q36.mp4",
+      "new_mp4": "chapter5/q50.mp4",
+      "question_preview": "Theo Hồ Chí Minh, để lãnh đạo Mặt trận dân tộc thống nhất, Đảng phải làm gì?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 37,
+      "new_ch": 5,
+      "new_q": 51,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q37.mp4",
+      "new_mp4": "chapter5/q51.mp4",
+      "question_preview": "Hồ Chí Minh đánh giá: Nhân dân ta đã đoàn kết trong Mặt trận nào để làm nên thắng lợi của Cách mạng "
+    },
+    {
+      "old_ch": 4,
+      "old_q": 38,
+      "new_ch": 5,
+      "new_q": 52,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q38.mp4",
+      "new_mp4": "chapter5/q52.mp4",
+      "question_preview": "Hồ Chí Minh đánh giá: Nhân dân ta đã đoàn kết trong Mặt trận nào để làm nên thắng lợi của cuộc kháng"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 39,
+      "new_ch": 5,
+      "new_q": 53,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q39.mp4",
+      "new_mp4": "chapter5/q53.mp4",
+      "question_preview": "Theo Hồ Chí Minh, nguyên tắc hoạt động của Mặt trận dân tộc thống nhất là gì?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 40,
+      "new_ch": 5,
+      "new_q": 54,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q40.mp4",
+      "new_mp4": "chapter5/q54.mp4",
+      "question_preview": "Hồ Chí Minh đã giương cao ngọn cờ nào khi đoàn kết giữa cách mạng Việt Nam với các lực lượng tiến bộ"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 41,
+      "new_ch": 5,
+      "new_q": 55,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q41.mp4",
+      "new_mp4": "chapter5/q55.mp4",
+      "question_preview": "Câu nói sau của Hồ Chí Minh là về nguyên tắc nào trong tư tưởng đoàn kết quốc tế: “Thực lực là cái c"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 42,
+      "new_ch": 5,
+      "new_q": 56,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q42.mp4",
+      "new_mp4": "chapter5/q56.mp4",
+      "question_preview": "Theo Hồ Chí Minh, Mặt trận dân tộc thống nhất phải đặt dưới sự lãnh đạo của ai?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 43,
+      "new_ch": 5,
+      "new_q": 57,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q43.mp4",
+      "new_mp4": "chapter5/q57.mp4",
+      "question_preview": "Theo Hồ Chí Minh, bản chất của các đoàn thể, tổ chức quần chúng nhân dân là:"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 1,
+      "new_ch": 6,
+      "new_q": 1,
+      "status": "kept_in_place",
+      "old_mp4": "chapter6/q01.mp4",
+      "new_mp4": "chapter6/q01.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, đạo đức có vai trò như thế nào?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 3,
+      "new_ch": 6,
+      "new_q": 2,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q03.mp4",
+      "new_mp4": "chapter6/q02.mp4",
+      "question_preview": "Theo Hồ Chí Minh, nội dung của nền giáo dục mới là:"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 4,
+      "new_ch": 6,
+      "new_q": 3,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q04.mp4",
+      "new_mp4": "chapter6/q03.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, phẩm chất đạo đức quan trọng nhất, bao trùm nhất của con người Việt Nam m"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 5,
+      "new_ch": 6,
+      "new_q": 4,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q05.mp4",
+      "new_mp4": "chapter6/q04.mp4",
+      "question_preview": "Chọn phương án trả lời đúng nhất: Khái niệm con người trong Tư tưởng Hồ Chí Minh để chỉ..."
+    },
+    {
+      "old_ch": 6,
+      "old_q": 6,
+      "new_ch": 6,
+      "new_q": 5,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q06.mp4",
+      "new_mp4": "chapter6/q05.mp4",
+      "question_preview": "Biểu hiện của “Hiếu với dân” theo tư tưởng Hồ Chí Minh là gì?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 7,
+      "new_ch": 6,
+      "new_q": 6,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q07.mp4",
+      "new_mp4": "chapter6/q06.mp4",
+      "question_preview": "Chọn đáp án trả lời đúng nhất: Việc tu dưỡng đạo đức ở mỗi người phải được thực hiện trong:"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 8,
+      "new_ch": 6,
+      "new_q": 7,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q08.mp4",
+      "new_mp4": "chapter6/q07.mp4",
+      "question_preview": "Cho biết vai trò của tác phẩm văn nghệ trong lĩnh vực văn hóa văn nghệ theo tư tưởng Hồ Chí Minh?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 9,
+      "new_ch": 6,
+      "new_q": 8,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q09.mp4",
+      "new_mp4": "chapter6/q08.mp4",
+      "question_preview": "Phẩm chất đạo đức cơ bản của con người Việt Nam trong thời đại mới theo tư tưởng Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 10,
+      "new_ch": 6,
+      "new_q": 9,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q10.mp4",
+      "new_mp4": "chapter6/q09.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh về đạo đức, tinh thần quốc tế trong sáng được hiểu là:"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 11,
+      "new_ch": 6,
+      "new_q": 10,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q11.mp4",
+      "new_mp4": "chapter6/q10.mp4",
+      "question_preview": "“Người mà không liêm, không bằng súc vật”. Câu nói trên là của ai?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 12,
+      "new_ch": 6,
+      "new_q": 11,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q12.mp4",
+      "new_mp4": "chapter6/q11.mp4",
+      "question_preview": "Theo Hồ Chí Minh, mục tiêu của giáo dục là gì?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 13,
+      "new_ch": 6,
+      "new_q": 12,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q13.mp4",
+      "new_mp4": "chapter6/q12.mp4",
+      "question_preview": "Thế nào là “Trung với nước” theo tư tưởng Hồ Chí Minh?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 14,
+      "new_ch": 6,
+      "new_q": 13,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q14.mp4",
+      "new_mp4": "chapter6/q13.mp4",
+      "question_preview": "Lựa chọn đáp án trả lời đúng nhất về vai trò của văn hóa:"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 15,
+      "new_ch": 6,
+      "new_q": 14,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q15.mp4",
+      "new_mp4": "chapter6/q14.mp4",
+      "question_preview": "Trong Di chúc, Hồ Chí Minh xác định công việc đầu tiên là công việc gì?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 16,
+      "new_ch": 6,
+      "new_q": 15,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q16.mp4",
+      "new_mp4": "chapter6/q15.mp4",
+      "question_preview": "Theo Hồ Chí Minh, đấu tranh chống chủ nghĩa cá nhân là:"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 17,
+      "new_ch": 6,
+      "new_q": 16,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q17.mp4",
+      "new_mp4": "chapter6/q16.mp4",
+      "question_preview": "Theo Hồ Chí Minh, văn hóa thuộc bộ phận nào của đời sống xã hội..."
+    },
+    {
+      "old_ch": 6,
+      "old_q": 19,
+      "new_ch": 6,
+      "new_q": 17,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q19.mp4",
+      "new_mp4": "chapter6/q17.mp4",
+      "question_preview": "Hãy cho biết tác phẩm đầu tiên của Hồ Chí Minh đề cập đến đạo đức cách mạng."
+    },
+    {
+      "old_ch": 6,
+      "old_q": 20,
+      "new_ch": 6,
+      "new_q": 18,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q20.mp4",
+      "new_mp4": "chapter6/q18.mp4",
+      "question_preview": "Hãy cho biết câu nói dưới đây là của ai? “Việc học không bao giờ cùng, còn sống còn phải học”."
+    },
+    {
+      "old_ch": 6,
+      "old_q": 22,
+      "new_ch": 6,
+      "new_q": 19,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q22.mp4",
+      "new_mp4": "chapter6/q19.mp4",
+      "question_preview": "Vấn đề xây dựng đời sống mới được Hồ Chí Minh đặt ra từ khi nào?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 23,
+      "new_ch": 6,
+      "new_q": 20,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q23.mp4",
+      "new_mp4": "chapter6/q20.mp4",
+      "question_preview": "Hãy cho biết vai trò của người nghệ sĩ trong lĩnh vực văn hóa, văn nghệ theo tư tưởng Hồ Chí Minh?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 24,
+      "new_ch": 6,
+      "new_q": 21,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q24.mp4",
+      "new_mp4": "chapter6/q21.mp4",
+      "question_preview": "Theo Hồ Chí Minh, tuổi trẻ như mùa nào trong năm?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 25,
+      "new_ch": 6,
+      "new_q": 22,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q25.mp4",
+      "new_mp4": "chapter6/q22.mp4",
+      "question_preview": "Vấn đề đạo đức được Hồ Chí Minh xem xét như thế nào?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 26,
+      "new_ch": 6,
+      "new_q": 23,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q26.mp4",
+      "new_mp4": "chapter6/q23.mp4",
+      "question_preview": "Khi viết tác phẩm “Nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân”, Hồ Chí Minh lấy bút dan"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 27,
+      "new_ch": 6,
+      "new_q": 24,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q27.mp4",
+      "new_mp4": "chapter6/q24.mp4",
+      "question_preview": "Nội hàm định nghĩa văn hóa mà Hồ Chí Minh nêu lên là:"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 28,
+      "new_ch": 6,
+      "new_q": 25,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q28.mp4",
+      "new_mp4": "chapter6/q25.mp4",
+      "question_preview": "“Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong”. Câu trên được trích trong tác phẩm n"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 29,
+      "new_ch": 6,
+      "new_q": 26,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q29.mp4",
+      "new_mp4": "chapter6/q26.mp4",
+      "question_preview": "Con người theo quan điểm Hồ Chí Minh là:"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 30,
+      "new_ch": 6,
+      "new_q": 27,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q30.mp4",
+      "new_mp4": "chapter6/q27.mp4",
+      "question_preview": "“Cũng như sông có nguồn thì mới có nước, không có nguồn thì sông cạn. Cây phải có gốc, không có gốc "
+    },
+    {
+      "old_ch": 6,
+      "old_q": 31,
+      "new_ch": 6,
+      "new_q": 28,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q31.mp4",
+      "new_mp4": "chapter6/q28.mp4",
+      "question_preview": "Theo Hồ Chí Minh, phẩm chất đạo đức cách mạng nào gắn với hoạt động hằng ngày của mọi người và là th"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 32,
+      "new_ch": 6,
+      "new_q": 29,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q32.mp4",
+      "new_mp4": "chapter6/q29.mp4",
+      "question_preview": "Theo Hồ Chí Minh, để xây dựng nền tảng đạo đức mới cần phải dựa trên lập trường nào?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 33,
+      "new_ch": 6,
+      "new_q": 30,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q33.mp4",
+      "new_mp4": "chapter6/q30.mp4",
+      "question_preview": "Bản chất con người theo Hồ Chí Minh là gì?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 34,
+      "new_ch": 6,
+      "new_q": 31,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q34.mp4",
+      "new_mp4": "chapter6/q31.mp4",
+      "question_preview": "Luận điểm: “Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng "
+    },
+    {
+      "old_ch": 6,
+      "old_q": 35,
+      "new_ch": 6,
+      "new_q": 32,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q35.mp4",
+      "new_mp4": "chapter6/q32.mp4",
+      "question_preview": "Quan điểm của Hồ Chí Minh về tính chất của nền văn hóa luôn bao hàm..."
+    },
+    {
+      "old_ch": 6,
+      "old_q": 36,
+      "new_ch": 6,
+      "new_q": 33,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q36.mp4",
+      "new_mp4": "chapter6/q33.mp4",
+      "question_preview": "Theo Hồ Chí Minh, chức năng cơ bản của văn hóa là:"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 38,
+      "new_ch": 6,
+      "new_q": 34,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q38.mp4",
+      "new_mp4": "chapter6/q34.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, trong mỗi con người bao giờ cũng có:"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 39,
+      "new_ch": 6,
+      "new_q": 35,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q39.mp4",
+      "new_mp4": "chapter6/q35.mp4",
+      "question_preview": "Hãy cho biết ý nghĩa của việc thực hiện phương châm của Hồ Chí Minh về giáo dục: Học đi đôi với hành"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 40,
+      "new_ch": 6,
+      "new_q": 36,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q40.mp4",
+      "new_mp4": "chapter6/q36.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, chữ Người là?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 41,
+      "new_ch": 6,
+      "new_q": 37,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q41.mp4",
+      "new_mp4": "chapter6/q37.mp4",
+      "question_preview": "Theo Hồ Chí Minh, tính đại chúng của văn hóa thể hiện:"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 42,
+      "new_ch": 6,
+      "new_q": 38,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q42.mp4",
+      "new_mp4": "chapter6/q38.mp4",
+      "question_preview": "Tác phẩm “Đạo đức cách mạng” của Hồ Chí Minh được in lần đầu tiên trên tạp chí nào?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 43,
+      "new_ch": 6,
+      "new_q": 39,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q43.mp4",
+      "new_mp4": "chapter6/q39.mp4",
+      "question_preview": "Chọn cụm từ điền vào chỗ trống đúng với tư tưởng Hồ Chí Minh: “Người cách mạng phải có ... thì mới g"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 44,
+      "new_ch": 6,
+      "new_q": 40,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q44.mp4",
+      "new_mp4": "chapter6/q40.mp4",
+      "question_preview": "Theo Hồ Chí Minh, “Chính” được thể hiện qua những mối quan hệ nào?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 45,
+      "new_ch": 6,
+      "new_q": 41,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q45.mp4",
+      "new_mp4": "chapter6/q41.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, đạo đức có vai trò như thế nào trong đời sống xã hội?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 46,
+      "new_ch": 6,
+      "new_q": 42,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q46.mp4",
+      "new_mp4": "chapter6/q42.mp4",
+      "question_preview": "Hồ Chí Minh đặt văn hóa ngang hàng với các lĩnh vực nào?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 47,
+      "new_ch": 6,
+      "new_q": 43,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q47.mp4",
+      "new_mp4": "chapter6/q43.mp4",
+      "question_preview": "Để xây dựng những phẩm chất đạo đức tốt đẹp và chống lại những cái vô đạo đức có kết quả, theo quan "
+    },
+    {
+      "old_ch": 6,
+      "old_q": 48,
+      "new_ch": 6,
+      "new_q": 44,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q48.mp4",
+      "new_mp4": "chapter6/q44.mp4",
+      "question_preview": "Theo Hồ Chí Minh, kẻ thù hung ác của chủ nghĩa xã hội là gì?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 49,
+      "new_ch": 6,
+      "new_q": 45,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q49.mp4",
+      "new_mp4": "chapter6/q45.mp4",
+      "question_preview": "Theo Hồ Chí Minh, đời sống mới gồm những lĩnh vực nào?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 50,
+      "new_ch": 6,
+      "new_q": 46,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q50.mp4",
+      "new_mp4": "chapter6/q46.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, muốn thức tỉnh một dân tộc, trước hết phải thức tỉnh bộ phận dân cư nào?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 52,
+      "new_ch": 6,
+      "new_q": 47,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q52.mp4",
+      "new_mp4": "chapter6/q47.mp4",
+      "question_preview": "Theo Hồ Chí Minh, muốn xây dựng đạo đức mới phải:"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 54,
+      "new_ch": 6,
+      "new_q": 48,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q54.mp4",
+      "new_mp4": "chapter6/q48.mp4",
+      "question_preview": "Chọn luận điểm đúng với tư tưởng Hồ Chí Minh:"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 56,
+      "new_ch": 6,
+      "new_q": 49,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q56.mp4",
+      "new_mp4": "chapter6/q49.mp4",
+      "question_preview": "Theo Hồ Chí Minh: “... là gốc của người cách mạng”."
+    },
+    {
+      "old_ch": 6,
+      "old_q": 57,
+      "new_ch": 6,
+      "new_q": 50,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q57.mp4",
+      "new_mp4": "chapter6/q50.mp4",
+      "question_preview": "Tác phẩm “Đời sống mới” do Chủ tịch Hồ Chí Minh viết vào thời gian nào?"
+    },
+    {
+      "old_ch": 6,
+      "old_q": 58,
+      "new_ch": 6,
+      "new_q": 51,
+      "status": "moved_with_video",
+      "old_mp4": "chapter6/q58.mp4",
+      "new_mp4": "chapter6/q51.mp4",
+      "question_preview": "“Không sợ thiếu, chỉ sợ không công bằng; Không sợ nghèo, chỉ sợ lòng dân không yên”. Câu nói trên củ"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 44,
+      "new_ch": 6,
+      "new_q": 52,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q44.mp4",
+      "new_mp4": "chapter6/q52.mp4",
+      "question_preview": "Nền văn hóa mới mà chúng ta xây dựng theo tư tưởng Hồ Chí Minh bao gồm tính dân tộc, tính đại chúng "
+    },
+    {
+      "old_ch": 4,
+      "old_q": 45,
+      "new_ch": 6,
+      "new_q": 53,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q45.mp4",
+      "new_mp4": "chapter6/q53.mp4",
+      "question_preview": "Theo Hồ Chí Minh, phải làm cho văn hóa thấm sâu vào tâm lý quốc dân, nghĩa là văn hóa phải sửa đổi đ"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 46,
+      "new_ch": 6,
+      "new_q": 54,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q46.mp4",
+      "new_mp4": "chapter6/q54.mp4",
+      "question_preview": "Tại Đại hội đại biểu toàn quốc lần thứ II của Đảng (1951), Hồ Chí Minh khẳng định, nền văn hóa Việt "
+    },
+    {
+      "old_ch": 4,
+      "old_q": 47,
+      "new_ch": 6,
+      "new_q": 55,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q47.mp4",
+      "new_mp4": "chapter6/q55.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, văn hóa với chính trị có quan hệ chặt chẽ với nhau. Có chính trị mới có v"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 48,
+      "new_ch": 6,
+      "new_q": 56,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q48.mp4",
+      "new_mp4": "chapter6/q56.mp4",
+      "question_preview": "Quan điểm nào sau đây không phải của Hồ Chí Minh về chức năng của văn hóa?"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 49,
+      "new_ch": 6,
+      "new_q": 57,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q49.mp4",
+      "new_mp4": "chapter6/q57.mp4",
+      "question_preview": "Câu sau thể hiện quan điểm của Hồ Chí Minh về lĩnh vực nào: “Vì lẽ sinh tồn cũng như mục đích của cu"
+    },
+    {
+      "old_ch": 4,
+      "old_q": 80,
+      "new_ch": 6,
+      "new_q": 58,
+      "status": "moved_with_video",
+      "old_mp4": "chapter4/q80.mp4",
+      "new_mp4": "chapter6/q58.mp4",
+      "question_preview": "Theo Hồ Chí Minh, việc học phải được tiến hành như thế nào?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 1,
+      "new_ch": 6,
+      "new_q": 59,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q01.mp4",
+      "new_mp4": "chapter6/q59.mp4",
+      "question_preview": "Phương án nào sau đây không phải của Hồ Chí Minh về phương châm, phương pháp giáo dục?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 2,
+      "new_ch": 6,
+      "new_q": 60,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q02.mp4",
+      "new_mp4": "chapter6/q60.mp4",
+      "question_preview": "Ngày 3/9/1945, trong phiên họp đầu tiên của Hội đồng Chính phủ, Hồ Chí Minh nêu 6 nhiệm vụ cấp bách "
+    },
+    {
+      "old_ch": 5,
+      "old_q": 3,
+      "new_ch": 6,
+      "new_q": 61,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q03.mp4",
+      "new_mp4": "chapter6/q61.mp4",
+      "question_preview": "Chọn phương án đúng điền vào chỗ trống ở câu sau của Hồ Chí Minh về con người: “Chữ người, nghĩa hẹp"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 4,
+      "new_ch": 6,
+      "new_q": 62,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q04.mp4",
+      "new_mp4": "chapter6/q62.mp4",
+      "question_preview": "Theo Hồ Chí Minh, muốn xây dựng chủ nghĩa xã hội, trước hết cần phải có yếu tố nào sau đây?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 5,
+      "new_ch": 6,
+      "new_q": 63,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q05.mp4",
+      "new_mp4": "chapter6/q63.mp4",
+      "question_preview": "Theo Hồ Chí Minh, CẦN, KIỆM, LIÊM, CHÍNH là nền tảng của:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 6,
+      "new_ch": 6,
+      "new_q": 64,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q06.mp4",
+      "new_mp4": "chapter6/q64.mp4",
+      "question_preview": "Theo Hồ Chí Minh, người cách mạng là “phải biết làm cho phần tốt ở trong mỗi con người nảy nở như ho"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 7,
+      "new_ch": 6,
+      "new_q": 65,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q07.mp4",
+      "new_mp4": "chapter6/q65.mp4",
+      "question_preview": "Quan điểm xây dựng nền văn hóa có nội dung xã hội chủ nghĩa và tính chất dân tộc được Hồ Chí Minh nê"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 8,
+      "new_ch": 6,
+      "new_q": 66,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q08.mp4",
+      "new_mp4": "chapter6/q66.mp4",
+      "question_preview": "Hồ Chí Minh lưu ý rằng, đấu tranh chống chủ nghĩa cá nhân nghĩa là:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 9,
+      "new_ch": 6,
+      "new_q": 67,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q09.mp4",
+      "new_mp4": "chapter6/q67.mp4",
+      "question_preview": "Bản chất của tư tưởng đạo đức Hồ Chí Minh là gì?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 10,
+      "new_ch": 6,
+      "new_q": 68,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q10.mp4",
+      "new_mp4": "chapter6/q68.mp4",
+      "question_preview": "Theo Hồ Chí Minh, văn hóa là:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 11,
+      "new_ch": 6,
+      "new_q": 69,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q11.mp4",
+      "new_mp4": "chapter6/q69.mp4",
+      "question_preview": "Quan điểm của Hồ Chí Minh về vị trí và vai trò của văn hóa trong đời sống xã hội: “Xã hội thế nào, v"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 12,
+      "new_ch": 6,
+      "new_q": 70,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q12.mp4",
+      "new_mp4": "chapter6/q70.mp4",
+      "question_preview": "Định nghĩa văn hóa của Hồ Chí Minh đã khắc phục được quan niệm phiến diện nào sau đây?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 13,
+      "new_ch": 6,
+      "new_q": 71,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q13.mp4",
+      "new_mp4": "chapter6/q71.mp4",
+      "question_preview": "Công việc đầu tiên trong Di chúc mà Hồ Chí Minh căn dặn Đảng, Nhà nước ta sau khi đất nước thống nhấ"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 14,
+      "new_ch": 6,
+      "new_q": 72,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q14.mp4",
+      "new_mp4": "chapter6/q72.mp4",
+      "question_preview": "Theo Hồ Chí Minh, vấn đề gì là quan trọng nhất trong xây dựng đời sống mới?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 15,
+      "new_ch": 6,
+      "new_q": 73,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q15.mp4",
+      "new_mp4": "chapter6/q73.mp4",
+      "question_preview": "Trong cách mạng dân tộc dân chủ nhân dân, nền văn hóa mới được Hồ Chí Minh xác định có những tính ch"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 16,
+      "new_ch": 6,
+      "new_q": 74,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q16.mp4",
+      "new_mp4": "chapter6/q74.mp4",
+      "question_preview": "Hồ Chí Minh xác định đạo đức là gốc của người cách mạng, vì:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 17,
+      "new_ch": 6,
+      "new_q": 75,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q17.mp4",
+      "new_mp4": "chapter6/q75.mp4",
+      "question_preview": "Chọn phương án đúng điền vào chỗ trống trong câu sau của Hồ Chí Minh: “Đạo đức cách mạng không phải "
+    },
+    {
+      "old_ch": 5,
+      "old_q": 18,
+      "new_ch": 6,
+      "new_q": 76,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q18.mp4",
+      "new_mp4": "chapter6/q76.mp4",
+      "question_preview": "Câu nói “một tấm gương sống còn có giá trị hơn một trăm bài diễn văn tuyên truyền” của Hồ Chí Minh t"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 19,
+      "new_ch": 6,
+      "new_q": 77,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q19.mp4",
+      "new_mp4": "chapter6/q77.mp4",
+      "question_preview": "Hồ Chí Minh xem xét CHÍNH ở ba mặt nào sau đây?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 20,
+      "new_ch": 6,
+      "new_q": 78,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q20.mp4",
+      "new_mp4": "chapter6/q78.mp4",
+      "question_preview": "Chọn phương án đúng điền vào chỗ trống trong quan điểm sau của Hồ Chí Minh: “Từ tiểu học, trung học,"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 21,
+      "new_ch": 6,
+      "new_q": 79,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q21.mp4",
+      "new_mp4": "chapter6/q79.mp4",
+      "question_preview": "Luận điểm nào dưới đây được Hồ Chí Minh nói về vai trò của văn hóa?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 22,
+      "new_ch": 6,
+      "new_q": 80,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q22.mp4",
+      "new_mp4": "chapter6/q80.mp4",
+      "question_preview": "Câu nói nào sau đây của Hồ Chí Minh:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 23,
+      "new_ch": 6,
+      "new_q": 81,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q23.mp4",
+      "new_mp4": "chapter6/q81.mp4",
+      "question_preview": "Câu sau đây nói lên điều gì trong nhận thức của Hồ Chí Minh về con người: “Vì lợi ích mười năm trồng"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 24,
+      "new_ch": 6,
+      "new_q": 82,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q24.mp4",
+      "new_mp4": "chapter6/q82.mp4",
+      "question_preview": "Theo Hồ Chí Minh, muốn đánh thắng kẻ địch bên ngoài thì trước hết phải đánh thắng kẻ địch bên trong "
+    },
+    {
+      "old_ch": 5,
+      "old_q": 25,
+      "new_ch": 6,
+      "new_q": 83,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q25.mp4",
+      "new_mp4": "chapter6/q83.mp4",
+      "question_preview": "Trong tư tưởng Hồ Chí Minh về đạo đức, LIÊM nghĩa là gì?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 26,
+      "new_ch": 6,
+      "new_q": 84,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q26.mp4",
+      "new_mp4": "chapter6/q84.mp4",
+      "question_preview": "Theo Hồ Chí Minh, góp sức làm việc và khéo tổ chức sẽ mang lại kết quả tốt cho:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 27,
+      "new_ch": 6,
+      "new_q": 85,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q27.mp4",
+      "new_mp4": "chapter6/q85.mp4",
+      "question_preview": "Theo Hồ Chí Minh, “ham học, ham làm, ham tiến bộ” là biểu hiện của:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 28,
+      "new_ch": 6,
+      "new_q": 86,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q28.mp4",
+      "new_mp4": "chapter6/q86.mp4",
+      "question_preview": "Theo Hồ Chí Minh, ở đời và làm người thì phải:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 29,
+      "new_ch": 6,
+      "new_q": 87,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q29.mp4",
+      "new_mp4": "chapter6/q87.mp4",
+      "question_preview": "Nhận định nào sau đây đúng theo tư tưởng Hồ Chí Minh?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 30,
+      "new_ch": 6,
+      "new_q": 88,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q30.mp4",
+      "new_mp4": "chapter6/q88.mp4",
+      "question_preview": "Trong mối quan hệ giữa văn hóa với kinh tế, chính trị, xã hội, Hồ Chí Minh xác định:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 31,
+      "new_ch": 6,
+      "new_q": 89,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q31.mp4",
+      "new_mp4": "chapter6/q89.mp4",
+      "question_preview": "Trong tư tưởng Hồ Chí Minh về đạo đức, CẦN nghĩa là gì?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 32,
+      "new_ch": 6,
+      "new_q": 90,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q32.mp4",
+      "new_mp4": "chapter6/q90.mp4",
+      "question_preview": "Trong tư tưởng Hồ Chí Minh về đạo đức, KIỆM nghĩa là gì?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 33,
+      "new_ch": 6,
+      "new_q": 91,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q33.mp4",
+      "new_mp4": "chapter6/q91.mp4",
+      "question_preview": "Theo tư tưởng Hồ Chí Minh, “tinh thần quốc tế trong sáng” được hiểu như thế nào?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 34,
+      "new_ch": 6,
+      "new_q": 92,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q34.mp4",
+      "new_mp4": "chapter6/q92.mp4",
+      "question_preview": "Điền vào chỗ trống trong câu sau của Hồ Chí Minh: “Hiểu chủ nghĩa Mác - Lênin là ..... Nếu thuộc bao"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 35,
+      "new_ch": 6,
+      "new_q": 93,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q35.mp4",
+      "new_mp4": "chapter6/q93.mp4",
+      "question_preview": "Theo Hồ Chí Minh, đạo đức cách mạng là một phạm trù lịch sử, nghĩa là nó cũng thay đổi theo nhiệm vụ"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 38,
+      "new_ch": 6,
+      "new_q": 94,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q38.mp4",
+      "new_mp4": "chapter6/q94.mp4",
+      "question_preview": "Chọn phương án đúng điền vào chỗ trống trong câu sau của Hồ Chí Minh: “Người cách mạng phải có ….. t"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 39,
+      "new_ch": 6,
+      "new_q": 95,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q39.mp4",
+      "new_mp4": "chapter6/q95.mp4",
+      "question_preview": "Nhận định sau đây của Hồ Chí Minh trong bài viết/bài nói nào: “Một dân tộc dốt là một dân tộc yếu”?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 40,
+      "new_ch": 6,
+      "new_q": 96,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q40.mp4",
+      "new_mp4": "chapter6/q96.mp4",
+      "question_preview": "Chọn phương án đúng điền vào chỗ trống trong câu sau của Hồ Chí Minh về vai trò của văn hóa: “Văn hó"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 41,
+      "new_ch": 6,
+      "new_q": 97,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q41.mp4",
+      "new_mp4": "chapter6/q97.mp4",
+      "question_preview": "Nội dung xây dựng con người xã hội chủ nghĩa theo tư tưởng Hồ Chí Minh gồm:"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 42,
+      "new_ch": 6,
+      "new_q": 98,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q42.mp4",
+      "new_mp4": "chapter6/q98.mp4",
+      "question_preview": "Luận điểm nào dưới đây được Hồ Chí Minh nói về chức năng của văn hóa?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 43,
+      "new_ch": 6,
+      "new_q": 99,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q43.mp4",
+      "new_mp4": "chapter6/q99.mp4",
+      "question_preview": "Hồ Chí Minh đã chỉ rõ: Phải làm thế nào cho văn hóa thấm sâu vào tâm lý quốc dân, nghĩa là văn hóa p"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 44,
+      "new_ch": 6,
+      "new_q": 100,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q44.mp4",
+      "new_mp4": "chapter6/q100.mp4",
+      "question_preview": "Hồ Chí Minh coi trọng văn hóa, học vấn, trí tuệ. Người nói: “Muốn xây dựng chủ nghĩa xã hội thì nhất"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 45,
+      "new_ch": 6,
+      "new_q": 101,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q45.mp4",
+      "new_mp4": "chapter6/q101.mp4",
+      "question_preview": "Theo Hồ Chí Minh, trong xã hội có áp bức dân tộc và áp bức giai cấp thì tính nhân văn cao cả nhất là"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 46,
+      "new_ch": 6,
+      "new_q": 102,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q46.mp4",
+      "new_mp4": "chapter6/q102.mp4",
+      "question_preview": "Chọn phương án đúng vào chỗ trống trong câu sau của Hồ Chí Minh: “Người đi giáo dục ….. phải học thê"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 47,
+      "new_ch": 6,
+      "new_q": 103,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q47.mp4",
+      "new_mp4": "chapter6/q103.mp4",
+      "question_preview": "Hồ Chí Minh nói về vai trò của “làm gương” trong thực hiện đời sống mới: “Đời sống mới cũng cần có …"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 48,
+      "new_ch": 6,
+      "new_q": 104,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q48.mp4",
+      "new_mp4": "chapter6/q104.mp4",
+      "question_preview": "Đối với cán bộ, đảng viên, Hồ Chí Minh yêu cầu phải làm gương về đạo đức trên mặt nào?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 49,
+      "new_ch": 6,
+      "new_q": 105,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q49.mp4",
+      "new_mp4": "chapter6/q105.mp4",
+      "question_preview": "Quan điểm nào sau đây không phải của Hồ Chí Minh về những nguyên tắc xây dựng đạo đức mới?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 50,
+      "new_ch": 6,
+      "new_q": 106,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q50.mp4",
+      "new_mp4": "chapter6/q106.mp4",
+      "question_preview": "Hồ Chí Minh xác định yếu tố nào là gốc, nền tảng của người cách mạng?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 51,
+      "new_ch": 6,
+      "new_q": 107,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q51.mp4",
+      "new_mp4": "chapter6/q107.mp4",
+      "question_preview": "Câu nói: \"Con đường của thanh niên chỉ có thể là con đường cách mạng\" là của ai?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 52,
+      "new_ch": 6,
+      "new_q": 108,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q52.mp4",
+      "new_mp4": "chapter6/q108.mp4",
+      "question_preview": "Theo Hồ Chí Minh, phẩm chất đạo đức nào sau đây là quan trọng nhất, bao trùm và chi phối các phẩm ch"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 53,
+      "new_ch": 6,
+      "new_q": 109,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q53.mp4",
+      "new_mp4": "chapter6/q109.mp4",
+      "question_preview": "Theo Hồ Chí Minh, giáo dục đạo đức mới phải được tiến hành như thế nào?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 54,
+      "new_ch": 6,
+      "new_q": 110,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q54.mp4",
+      "new_mp4": "chapter6/q110.mp4",
+      "question_preview": "Luận điểm: \"Người cách mạng phải có đạo đức cách mạng làm nền tảng, mới hoàn thành được nhiệm vụ các"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 55,
+      "new_ch": 6,
+      "new_q": 111,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q55.mp4",
+      "new_mp4": "chapter6/q111.mp4",
+      "question_preview": "Quan điểm: “Khi làm bất cứ việc gì cũng đừng nghĩ đến mình trước, khi hưởng thụ thì mình nên đi sau”"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 56,
+      "new_ch": 6,
+      "new_q": 112,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q56.mp4",
+      "new_mp4": "chapter6/q112.mp4",
+      "question_preview": "Quan điểm: \"Phải có tình đồng chí thương yêu lẫn nhau\" được Hồ Chí Minh viết trong tác phẩm nào?"
+    },
+    {
+      "old_ch": 5,
+      "old_q": 57,
+      "new_ch": 6,
+      "new_q": 113,
+      "status": "moved_with_video",
+      "old_mp4": "chapter5/q57.mp4",
+      "new_mp4": "chapter6/q113.mp4",
+      "question_preview": "“Cũng như sông thì có nguồn mới có nước, không có nguồn thì sông cạn. Cây phải có gốc, không có gốc "
+    }
+  ]
+}

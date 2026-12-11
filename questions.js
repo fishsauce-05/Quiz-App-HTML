@@ -2,6 +2,7 @@ const questionBank = {};
 const webTeacherName = 'Hưng';
 const cnxhTeacherName = 'Khánh';
 const physicTeacherName = 'Einstein';
+const tthcmTeacherName = 'Ninh';
 
 function addQuestionBank(subjectId, bank) {
   if (Array.isArray(bank)) {
@@ -34,6 +35,12 @@ addQuestionBank('vludChapter6', typeof vlud6 === 'undefined' ? null : vlud6);
 addQuestionBank('vludChapter7', typeof vlud7 === 'undefined' ? null : vlud7);
 addQuestionBank('vludChapter8', typeof vlud8 === 'undefined' ? null : vlud8);
 addQuestionBank('vludChapter9', typeof vlud9 === 'undefined' ? null : vlud9);
+addQuestionBank('tthcmChapter1', typeof tthcmChapter1 === 'undefined' ? null : tthcmChapter1);
+addQuestionBank('tthcmChapter2', typeof tthcmChapter2 === 'undefined' ? null : tthcmChapter2);
+addQuestionBank('tthcmChapter3', typeof tthcmChapter3 === 'undefined' ? null : tthcmChapter3);
+addQuestionBank('tthcmChapter4', typeof tthcmChapter4 === 'undefined' ? null : tthcmChapter4);
+addQuestionBank('tthcmChapter5', typeof tthcmChapter5 === 'undefined' ? null : tthcmChapter5);
+addQuestionBank('tthcmChapter6', typeof tthcmChapter6 === 'undefined' ? null : tthcmChapter6);
 
 const webPracticeQuestionBankIds = [
   'htmlPractice',
@@ -87,6 +94,23 @@ if (vludChapterQuestionBankIds.every(function(subjectId) {
   return Array.isArray(questionBank[subjectId]);
 })) {
   questionBank.vludTotalReview = vludChapterQuestionBankIds.flatMap(function(subjectId) {
+    return questionBank[subjectId];
+  });
+}
+
+const tthcmChapterQuestionBankIds = [
+  'tthcmChapter1',
+  'tthcmChapter2',
+  'tthcmChapter3',
+  'tthcmChapter4',
+  'tthcmChapter5',
+  'tthcmChapter6'
+];
+
+if (tthcmChapterQuestionBankIds.every(function(subjectId) {
+  return Array.isArray(questionBank[subjectId]);
+})) {
+  questionBank.tthcmTotalReview = tthcmChapterQuestionBankIds.flatMap(function(subjectId) {
     return questionBank[subjectId];
   });
 }
@@ -315,6 +339,62 @@ const subjectConfigs = [
     description: 'Chương 9 - Nguyên tử hiđrô',
     categoryPath: 'index/vlud.html',
     teacherName: physicTeacherName
+  },
+  {
+    id: 'tthcmTotalReview',
+    name: 'Tổng ôn Tư tưởng Hồ Chí Minh',
+    shortName: 'TOTAL',
+    description: 'Trộn toàn bộ câu hỏi từ chương 1-6',
+    categoryPath: 'index/tthcm.html',
+    teacherName: tthcmTeacherName
+  },
+  {
+    id: 'tthcmChapter1',
+    name: 'TTHCM Chương 1',
+    shortName: 'CH1',
+    description: 'Chương 1 - Bộ câu hỏi ôn tập Tư tưởng Hồ Chí Minh',
+    categoryPath: 'index/tthcm.html',
+    teacherName: tthcmTeacherName
+  },
+  {
+    id: 'tthcmChapter2',
+    name: 'TTHCM Chương 2',
+    shortName: 'CH2',
+    description: 'Chương 2 - Bộ câu hỏi ôn tập Tư tưởng Hồ Chí Minh',
+    categoryPath: 'index/tthcm.html',
+    teacherName: tthcmTeacherName
+  },
+  {
+    id: 'tthcmChapter3',
+    name: 'TTHCM Chương 3',
+    shortName: 'CH3',
+    description: 'Chương 3 - Bộ câu hỏi ôn tập Tư tưởng Hồ Chí Minh',
+    categoryPath: 'index/tthcm.html',
+    teacherName: tthcmTeacherName
+  },
+  {
+    id: 'tthcmChapter4',
+    name: 'TTHCM Chương 4',
+    shortName: 'CH4',
+    description: 'Chương 4 - Bộ câu hỏi ôn tập Tư tưởng Hồ Chí Minh',
+    categoryPath: 'index/tthcm.html',
+    teacherName: tthcmTeacherName
+  },
+  {
+    id: 'tthcmChapter5',
+    name: 'TTHCM Chương 5',
+    shortName: 'CH5',
+    description: 'Chương 5 - Bộ câu hỏi ôn tập Tư tưởng Hồ Chí Minh',
+    categoryPath: 'index/tthcm.html',
+    teacherName: tthcmTeacherName
+  },
+  {
+    id: 'tthcmChapter6',
+    name: 'TTHCM Chương 6',
+    shortName: 'CH6',
+    description: 'Chương 6 - Bộ câu hỏi ôn tập Tư tưởng Hồ Chí Minh',
+    categoryPath: 'index/tthcm.html',
+    teacherName: tthcmTeacherName
   }
 ];
 

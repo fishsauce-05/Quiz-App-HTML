@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chương VI: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F4EC;
+  --panel:#FFFDF8;
+  --panel-alt:#F1EADF;
+  --ink:#1C1917;
+  --muted:#57534E;
+  --accent:#A8201A;
+  --accent-soft:rgba(168,32,26,.10);
+  --gold:#B8862D;
+  --gold-soft:rgba(184,134,45,.14);
+  --line:#DFD6C5;
+  --shadow:0 8px 28px rgba(28,25,23,.06);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121110;
+    --panel:#1C1A18;
+    --panel-alt:#24211E;
+    --ink:#F3EFE6;
+    --muted:#A8A29E;
+    --accent:#E0483E;
+    --accent-soft:rgba(224,72,62,.16);
+    --gold:#E3B353;
+    --gold-soft:rgba(227,179,83,.16);
+    --line:#312D28;
+    --shadow:0 10px 32px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121110;
+  --panel:#1C1A18;
+  --panel-alt:#24211E;
+  --ink:#F3EFE6;
+  --muted:#A8A29E;
+  --accent:#E0483E;
+  --accent-soft:rgba(224,72,62,.16);
+  --gold:#E3B353;
+  --gold-soft:rgba(227,179,83,.16);
+  --line:#312D28;
+  --shadow:0 10px 32px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 5vw;
+  border-bottom:1px solid var(--line);
+  background:var(--panel);
+  font-size:13px;
+  color:var(--muted);
+  flex-shrink:0;
+}
+#topbar .ch-tag{
+  font-weight:700;
+  color:var(--accent);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+#topbar .sec-crumb{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-weight:500;
+}
+#stage{
+  flex:1;
+  position:relative;
+  min-height:0;
+  overflow:hidden;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  padding:4vh 6vw;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  gap:2.2vh;
+  max-width:1140px;
+  margin:0 auto;
+  width:100%;
+  overflow-y:auto;
+}
+.slide.on{
+  display:flex;
+  animation:fadeSlide .38s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:clamp(12px,1.3vw,14px);
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.kicker::before{
+  content:"";
+  width:22px;
+  height:2px;
+  background:var(--gold);
+  display:inline-block;
+}
+h1,h2,.serif{
+  font-family:"Playfair Display",Georgia,serif;
+  margin:0;
+  color:var(--ink);
+}
+h1{
+  font-size:clamp(30px,5.2vw,60px);
+  line-height:1.14;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+h2{
+  font-size:clamp(24px,3.6vw,42px);
+  line-height:1.18;
+  font-weight:700;
+}
+h3{
+  font-size:clamp(16px,2vw,21px);
+  line-height:1.3;
+  margin:0 0 6px;
+  font-weight:700;
+  color:var(--ink);
+}
+p,li{
+  font-size:clamp(15px,1.9vw,21px);
+  line-height:1.58;
+  margin:0;
+  color:var(--muted);
+}
+p b,li b,strong{color:var(--ink);font-weight:700}
+.lead{
+  font-size:clamp(17px,2.2vw,24px);
+  line-height:1.5;
+  color:var(--ink);
+  max-width:40em;
+}
+.divider{
+  width:72px;
+  height:4px;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),var(--gold));
+}
+/* Hero slide */
+.slide-hero{
+  align-items:flex-start;
+  gap:2.6vh;
+}
+.hero-badge{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:700;
+  font-size:clamp(12px,1.4vw,15px);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:6px;
+}
+.pill{
+  padding:6px 12px;
+  border-radius:8px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  font-size:clamp(12px,1.4vw,14px);
+  color:var(--muted);
+  font-weight:500;
+}
+/* Section divider slide */
+.slide-section{
+  position:absolute;
+  align-items:flex-start;
+}
+.sec-num{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(54px,10vw,120px);
+  font-weight:800;
+  line-height:.9;
+  color:var(--gold-soft);
+  -webkit-text-stroke:1.5px var(--gold);
+  user-select:none;
+}
+/* Bullet list */
+.blist{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:1.5vh;
+}
+.blist li{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:10px;
+  padding:1.6vh 1.8vw;
+  box-shadow:var(--shadow);
+  transition:transform .3s ease,border-color .3s ease,opacity .3s ease;
+}
+.blist li .idx{
+  flex-shrink:0;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:14px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:2px;
+}
+.blist li .txt{flex:1;color:var(--ink)}
+.blist li .sub{display:block;font-size:.88em;color:var(--muted);margin-top:3px}
+/* Grid cards */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:2vh 1.8vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.card.lit{
+  border-color:var(--accent);
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(168,32,26,.14);
+}
+.card-tag{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.card p{font-size:clamp(14px,1.6vw,18px);line-height:1.5}
+/* Compare 2-col */
+.compare{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+}
+.cmp-col{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-top:4px solid var(--accent);
+  border-radius:12px;
+  padding:2.2vh 2vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.cmp-col.alt{border-top-color:var(--gold)}
+.cmp-col ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.cmp-col li{font-size:clamp(14px,1.65vw,18px);color:var(--ink)}
+/* Quote card */
+.quote-box{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:6px solid var(--accent);
+  border-radius:14px;
+  padding:3vh 3vw;
+  box-shadow:var(--shadow);
+  position:relative;
+}
+.quote-mark{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:56px;
+  line-height:.6;
+  color:var(--gold);
+  margin-bottom:8px;
+}
+.quote-text{
+  font-family:"Playfair Display",Georgia,serif;
+  font-style:italic;
+  font-size:clamp(19px,2.7vw,30px);
+  line-height:1.45;
+  color:var(--ink);
+}
+.quote-src{
+  margin-top:14px;
+  font-size:clamp(13px,1.4vw,16px);
+  font-weight:600;
+  color:var(--accent);
+}
+.takeaway{
+  background:var(--gold-soft);
+  border:1px solid var(--gold);
+  border-radius:10px;
+  padding:1.4vh 1.8vw;
+  font-size:clamp(14px,1.7vw,18px);
+  color:var(--ink);
+}
+/* Timeline */
+.timeline{
+  display:grid;
+  gap:12px;
+}
+.t-item{
+  display:grid;
+  grid-template-columns:minmax(95px,150px) 1fr;
+  gap:14px;
+  align-items:start;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:1.4vh 1.6vw;
+  transition:border-color .35s ease,background .35s ease,transform .35s ease;
+}
+.t-item.lit{
+  border-color:var(--accent);
+  background:var(--panel-alt);
+  transform:translateX(4px);
+}
+.t-date{
+  font-weight:800;
+  font-size:clamp(14px,1.6vw,18px);
+  color:var(--accent);
+}
+.t-desc{font-size:clamp(14px,1.65vw,18px);color:var(--ink)}
+/* Flow chain */
+.flow{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  gap:10px;
+}
+.f-step{
+  flex:1 1 180px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:1.8vh 1.5vw;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  position:relative;
+  transition:border-color .35s ease,transform .35s ease,box-shadow .35s ease;
+}
+.f-step.lit{
+  border-color:var(--accent);
+  transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(168,32,26,.14);
+}
+.f-num{
+  font-size:12px;
+  font-weight:800;
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.f-step p{font-size:clamp(13px,1.5vw,17px)}
+/* Callout */
+.callout-box{
+  background:linear-gradient(135deg,var(--panel) 0%,var(--panel-alt) 100%);
+  border:1.5px solid var(--gold);
+  border-radius:14px;
+  padding:2.6vh 2.6vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.callout-box .main-point{
+  font-size:clamp(18px,2.3vw,26px);
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.42;
+}
+.note-foot{
+  font-size:clamp(13px,1.5vw,16px);
+  color:var(--muted);
+  border-top:1px dashed var(--line);
+  padding-top:10px;
+}
+/* Controls */
+#ctrl{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 4vw calc(10px + env(safe-area-inset-bottom,0px));
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  flex-shrink:0;
+}
+#ctrl button{
+  background:none;
+  border:1px solid var(--line);
+  color:var(--ink);
+  border-radius:8px;
+  min-width:40px;
+  height:36px;
+  font-size:15px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 8px;
+  transition:background .15s ease,border-color .15s ease;
+}
+#ctrl button:hover{background:var(--panel-alt);border-color:var(--gold)}
+#ctrl button:focus-visible,#start button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#prog-wrap{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  cursor:pointer;
+}
+#prog-total{
+  height:5px;
+  background:var(--line);
+  border-radius:3px;
+  overflow:hidden;
+}
+#fill-total{
+  height:100%;
+  width:0;
+  background:var(--accent);
+  transition:width .25s ease;
+}
+#prog{
+  height:4px;
+  background:var(--line);
+  border-radius:2px;
+  overflow:hidden;
+}
+#fill{
+  height:100%;
+  width:0;
+  background:var(--gold);
+}
+#num{
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+  min-width:56px;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+/* Start overlay */
+#start{
+  position:fixed;
+  inset:0;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2.2vh;
+  z-index:20;
+  text-align:center;
+  padding:0 7vw;
+}
+#start .hero-badge{margin-bottom:-6px}
+#start h1{max-width:18em}
+#start p{max-width:34em}
+#start button{
+  font:inherit;
+  font-weight:700;
+  font-size:19px;
+  padding:14px 32px;
+  border-radius:10px;
+  border:0;
+  background:var(--accent);
+  color:#FFFDF8;
+  cursor:pointer;
+  box-shadow:0 8px 24px rgba(168,32,26,.28);
+  transition:transform .15s ease,filter .15s ease;
+}
+#start button:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.cap{font-size:clamp(12px,1.4vw,15px);color:var(--muted)}
+/* Slide drawer */
+#drawer{
+  position:fixed;
+  top:0;
+  right:0;
+  bottom:0;
+  width:min(380px,90vw);
+  background:var(--panel);
+  border-left:1px solid var(--line);
+  box-shadow:-12px 0 36px rgba(0,0,0,.22);
+  z-index:30;
+  display:none;
+  flex-direction:column;
+}
+#drawer.open{display:flex}
+#drawer-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 18px;
+  border-bottom:1px solid var(--line);
+  font-weight:700;
+}
+#drawer-head button{
+  background:none;
+  border:1px solid var(--line);
+  color:var(--ink);
+  border-radius:6px;
+  width:32px;
+  height:32px;
+  cursor:pointer;
+}
+#drawer-list{
+  flex:1;
+  overflow-y:auto;
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.d-item{
+  text-align:left;
+  background:none;
+  border:1px solid transparent;
+  border-radius:8px;
+  padding:8px 10px;
+  color:var(--ink);
+  font:inherit;
+  font-size:13px;
+  cursor:pointer;
+  display:flex;
+  gap:8px;
+  align-items:baseline;
+}
+.d-item:hover{background:var(--panel-alt)}
+.d-item.active{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+.d-item .d-n{color:var(--accent);font-weight:700;min-width:24px;font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+  .t-item{grid-template-columns:1fr;gap:4px}
+  #topbar .sec-crumb{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <span class="ch-tag">CHƯƠNG VI • TƯ TƯỞNG HỒ CHÍ MINH</span>
+  <span class="sec-crumb" id="crumb">Văn hóa, đạo đức, con người</span>
+</div>
+<div id="stage">
+<section class="slide slide-hero" data-dur="7500" data-sec="Mở đầu" data-title="Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người" data-narr="Chào mừng bạn đến với chương sáu, chương cuối cùng của giáo trình tư tưởng Hồ Chí Minh. Chúng ta sẽ cùng khám phá hệ thống quan điểm sâu sắc của Người về văn hóa, đạo đức và con người, cùng định hướng vận dụng cho sinh viên Việt Nam hôm nay.">
+<span class="hero-badge">Chương VI • Giáo trình 2019</span>
+<h1>Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người</h1>
+<div class="divider"></div>
+<p class="lead">Hệ thống quan điểm sâu sắc về văn hóa là nền tảng tinh thần, đạo đức là cái gốc người cách mạng và con người là mục tiêu, động lực của mọi thắng lợi.</p>
+<div class="hero-meta"><span class="pill">I. Văn hóa</span><span class="pill">II. Đạo đức</span><span class="pill">III. Con người</span><span class="pill">IV. Vận dụng hiện nay</span></div>
+</section>
+
+<section class="slide slide-grid" data-dur="7800" data-sec="Mục tiêu chương" data-title="Mục tiêu của Chương VI" data-anim="pillars" data-narr="Chương sáu hướng tới ba mục tiêu rõ ràng. Về kiến thức, sinh viên nắm chắc quan điểm cốt lõi và trách nhiệm vận dụng. Về kỹ năng, rèn tư duy độc lập gắn lý luận với thực tiễn. Về tư tưởng, củng cố niềm tin khoa học và phản bác luận điệu sai trái.">
+<div class="kicker">Định hướng học tập</div>
+<h2>Mục tiêu của Chương VI</h2>
+<div class="grid"><div class="card"><div class="card-tag">Về kiến thức</div><h3>Nắm vững cốt lõi</h3><p>Hiểu kiến thức cơ bản của tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người để vận dụng vào thực tiễn xây dựng đất nước.</p></div><div class="card"><div class="card-tag">Về kỹ năng</div><h3>Tư duy độc lập, sáng tạo</h3><p>Hình thành phương pháp tư duy mới trong học tập, nghiên cứu; biết đào sâu lý luận gắn với thực tiễn.</p></div><div class="card"><div class="card-tag">Về tư tưởng</div><h3>Củng cố niềm tin khoa học</h3><p>Tin tưởng giá trị soi đường của tư tưởng Hồ Chí Minh; kiên quyết phản bác các quan điểm sai trái, thù địch.</p></div></div>
+</section>
+
+<section class="slide slide-flow" data-dur="7800" data-sec="Mục tiêu chương" data-title="Bốn trụ cột nội dung Chương VI" data-anim="flow" data-narr="Toàn bộ chương sáu gồm bốn phần nối tiếp chặt chẽ. Phần một bàn về văn hóa, phần hai về đạo đức cách mạng, phần ba về con người, và phần bốn là vận dụng xây dựng văn hóa, đạo đức, con người Việt Nam hiện nay, nhất là đối với sinh viên.">
+<div class="kicker">Bố cục toàn chương</div>
+<h2>Bốn trụ cột nội dung Chương VI</h2>
+<p>Ba lĩnh vực văn hóa, đạo đức, con người gắn bó hữu cơ, hội tụ vào thực tiễn đổi mới hiện nay.</p>
+<div class="flow"><div class="f-step"><div class="f-num">Bước 1</div><h3>I. Văn hóa</h3><p>Nhận thức chung, quan hệ với các lĩnh vực, vai trò và xây dựng nền văn hóa mới.</p></div><div class="f-step"><div class="f-num">Bước 2</div><h3>II. Đạo đức</h3><p>Vai trò, sức mạnh, bốn chuẩn mực và ba nguyên tắc xây dựng đạo đức cách mạng.</p></div><div class="f-step"><div class="f-num">Bước 3</div><h3>III. Con người</h3><p>Quan niệm lịch sử cụ thể, vai trò mục tiêu, động lực và chiến lược trồng người.</p></div><div class="f-step"><div class="f-num">Bước 4</div><h3>IV. Vận dụng hiện nay</h3><p>Xây dựng văn hóa, đạo đức, con người Việt Nam và nhiệm vụ của sinh viên.</p></div></div>
+</section>
+
+<section class="slide slide-section" data-dur="6800" data-sec="I. Tư tưởng Hồ Chí Minh về văn hóa" data-title="Tư tưởng Hồ Chí Minh về văn hóa" data-narr="Chúng ta bước vào phần một lớn, tư tưởng Hồ Chí Minh về văn hóa. Đây là di sản tinh thần vô giá, phản ánh tầm vóc của một anh hùng giải phóng dân tộc và nhà văn hóa kiệt xuất của nhân loại.">
+<div class="sec-num">I</div>
+<div class="kicker">Phần thứ nhất</div>
+<h1>Tư tưởng Hồ Chí Minh về văn hóa</h1>
+<div class="divider"></div>
+<p class="lead">Kết tinh truyền thống ngàn năm của dân tộc Việt Nam và khát vọng khẳng định bản sắc văn hóa nhân loại.</p>
+</section>
+
+<section class="slide slide-callout" data-dur="8200" data-sec="I. Tư tưởng Hồ Chí Minh về văn hóa" data-title="UNESCO vinh danh Hồ Chí Minh năm 1987" data-narr="Năm một nghìn chín trăm tám mươi bảy, Đại Hội đồng UNESCO đã thông qua nghị quyết tôn vinh Hồ Chí Minh là Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất Việt Nam, khẳng định tầm vóc kết tinh truyền thống dân tộc và khát vọng nhân loại.">
+<div class="kicker">Ghi nhận của quốc tế</div>
+<h2>UNESCO vinh danh Hồ Chí Minh năm 1987</h2>
+<div class="callout-box"><div class="main-point">Nghị quyết 24C/18.6.5 (Khóa họp 24, 20/10–20/11/1987) tôn vinh Hồ Chí Minh là Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất Việt Nam.</div><p>Nghị quyết khẳng định Người để lại dấu ấn trong quá trình phát triển của nhân loại vì hòa bình, độc lập dân tộc, dân chủ và tiến bộ xã hội; có đóng góp lớn về văn hóa, giáo dục, nghệ thuật.</p><div class="note-foot">Tư tưởng của Người kết tinh truyền thống văn hóa hàng ngàn năm của Việt Nam và thúc đẩy sự hiểu biết lẫn nhau giữa các dân tộc.</div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8000" data-sec="I. Tư tưởng Hồ Chí Minh về văn hóa" data-title="Dấu ấn của Nhà văn hóa kiệt xuất Hồ Chí Minh" data-narr="Cống hiến của Hồ Chí Minh thể hiện ở việc sáng tạo văn nghệ, xây dựng nền văn hóa mới và trọn đời chống giặc dốt. Người đòi hỏi văn hóa phải đi sâu vào tâm lý quốc dân, bài trừ tham nhũng, xa xỉ và giúp mọi người biết sống hạnh phúc.">
+<div class="kicker">Cống hiến văn hóa</div>
+<h2>Dấu ấn của Nhà văn hóa kiệt xuất Hồ Chí Minh</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Sáng tạo và xây dựng nền văn hóa mới</b><span class="sub">Sáng tạo văn hóa văn nghệ, xác lập hệ thống quan điểm lý luận, cả cuộc đời chống giặc dốt, nâng cao dân trí.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Kết hợp dân tộc với nhân loại</b><span class="sub">Phát huy truyền thống tốt đẹp của dân tộc kết hợp tinh hoa nhân loại, thấm nhuần chủ nghĩa yêu nước và quốc tế chân chính.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Văn hóa đi sâu vào đời sống mới</b><span class="sub">Sửa đổi tham nhũng, lười biếng, phù hoa, xa xỉ; làm cho mọi người dân hiểu nhiệm vụ và biết hưởng hạnh phúc.</span></div></li></ul>
+</section>
+
+<section class="slide slide-grid" data-dur="8000" data-sec="I.1. Nhận thức chung về văn hóa" data-title="Bốn cách tiếp cận chủ yếu về văn hóa" data-anim="pillars" data-narr="Hồ Chí Minh tiếp cận văn hóa theo bốn góc độ linh hoạt. Một là nghĩa rộng, tổng hợp mọi phương thức sinh hoạt. Hai là nghĩa hẹp, thuộc đời sống tinh thần. Ba là nghĩa hẹp hơn, gắn với giáo dục xóa mù chữ. Bốn là phương thức dùng công cụ sinh hoạt.">
+<div class="kicker">1a. Quan niệm về văn hóa</div>
+<h2>Bốn cách tiếp cận chủ yếu về văn hóa</h2>
+<div class="grid"><div class="card"><div class="card-tag">Cách 1</div><h3>Theo nghĩa rộng</h3><p>Tổng hợp mọi phương thức sinh hoạt của con người cùng những biểu hiện của nó.</p></div><div class="card"><div class="card-tag">Cách 2</div><h3>Theo nghĩa hẹp</h3><p>Là đời sống tinh thần của xã hội, thuộc kiến trúc thượng tầng.</p></div><div class="card"><div class="card-tag">Cách 3</div><h3>Nghĩa hẹp hơn</h3><p>Bàn đến trường học, số người đi học, xóa nạn mù chữ, biết đọc biết viết.</p></div><div class="card"><div class="card-tag">Cách 4</div><h3>Công cụ sinh hoạt</h3><p>Tiếp cận văn hóa theo phương thức sử dụng các công cụ sinh hoạt hằng ngày.</p></div></div>
+</section>
+
+<section class="slide slide-quote" data-dur="8500" data-sec="I.1. Nhận thức chung về văn hóa" data-title="Định nghĩa văn hóa theo nghĩa rộng" data-narr="Tháng tám năm một nghìn chín trăm bốn mươi ba, trong nhà tù Tưởng Giới Thạch, Hồ Chí Minh đã nêu định nghĩa kinh điển. Toàn bộ sáng tạo về ngôn ngữ, đạo đức, pháp luật, khoa học, nghệ thuật đến công cụ ăn mặc ở của loài người, đều là văn hóa.">
+<div class="kicker">1a. Quan niệm tháng 8/1943</div>
+<h2>Định nghĩa văn hóa theo nghĩa rộng</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Vì lẽ sinh tồn cũng như mục đích của cuộc sống, loài người mới sáng tạo và phát minh ra ngôn ngữ, chữ viết, đạo đức, pháp luật, khoa học, tôn giáo, văn học, nghệ thuật, những công cụ cho sinh hoạt hằng ngày về mặc, ăn, ở và các phương thức sử dụng. Toàn bộ những sáng tạo và phát minh đó tức là văn hóa.</div><div class="quote-src">— Hồ Chí Minh, Toàn tập, tập 3, tr. 458 (8/1943)</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> Văn hóa là tổng hợp mọi phương thức sinh hoạt cùng biểu hiện của nó nhằm thích ứng nhu cầu đời sống và đòi hỏi sinh tồn.</div>
+</section>
+
+<section class="slide slide-callout" data-dur="7800" data-sec="I.1. Nhận thức chung về văn hóa" data-title="Ý nghĩa đặc biệt của quan niệm tháng 8/1943" data-narr="Quan niệm văn hóa tháng tám năm một nghìn chín trăm bốn mươi ba ra đời rất sớm, khi UNESCO còn chưa thành lập. Đây là định nghĩa duy nhất theo nghĩa rộng của Người. Từ sau Cách mạng Tháng Tám, Người bàn văn hóa chủ yếu ở góc độ đời sống tinh thần.">
+<div class="kicker">Giá trị lý luận</div>
+<h2>Ý nghĩa đặc biệt của quan niệm tháng 8/1943</h2>
+<div class="callout-box"><div class="main-point">Ra đời trước khi tổ chức UNESCO được thành lập, trong bối cảnh cả nước tập trung cho nhiệm vụ giải phóng dân tộc.</div><p>Đây là quan niệm văn hóa duy nhất theo nghĩa rộng của Hồ Chí Minh, bao quát cả vật chất lẫn tinh thần, tiệm cận rất sớm với tư duy văn hóa học hiện đại.</p><div class="note-foot">Từ sau Cách mạng Tháng Tám 1945, Hồ Chí Minh chủ yếu bàn đến văn hóa theo nghĩa hẹp: kiến trúc thượng tầng, đời sống tinh thần xã hội.</div></div>
+</section>
+
+<section class="slide slide-grid" data-dur="8200" data-sec="I.1. Quan hệ giữa văn hóa với các lĩnh vực khác" data-title="Bốn vấn đề quan trọng ngang nhau trong đời sống" data-anim="pillars" data-narr="Trong đời sống xã hội, chính trị, kinh tế, văn hóa và xã hội đều quan trọng ngang nhau và tương tác chặt chẽ. Giải phóng chính trị, xã hội và kiến thiết kinh tế mở đường cho văn hóa, ngược lại văn hóa khai sáng và thúc đẩy các lĩnh vực ấy.">
+<div class="kicker">1b. Vị trí ngang hàng</div>
+<h2>Bốn vấn đề quan trọng ngang nhau trong đời sống</h2>
+<p>Hồ Chí Minh khẳng định chính trị, kinh tế, văn hóa, xã hội có vị trí ngang nhau và tác động qua lại lẫn nhau.</p>
+<div class="grid"><div class="card"><div class="card-tag">Chính trị</div><h3>Mở đường cho văn hóa</h3><p>Giải phóng chính trị, giành độc lập dân tộc để xóa ách nô lệ, mở đường cho văn hóa phát triển.</p></div><div class="card"><div class="card-tag">Kinh tế</div><h3>Cơ sở hạ tầng</h3><p>Kinh tế kiến thiết rồi, văn hóa mới có đủ điều kiện phát triển vững chắc.</p></div><div class="card"><div class="card-tag">Xã hội</div><h3>Xã hội nào văn hóa ấy</h3><p>Giải phóng xã hội, đưa Đảng lên cầm quyền thì văn học nghệ thuật mới thoát cảnh nô lệ.</p></div><div class="card"><div class="card-tag">Văn hóa</div><h3>Khai sáng và thúc đẩy</h3><p>Không đứng ngoài mà ở trong chính trị, kinh tế; mỗi bước phát triển đều có sự khai sáng của văn hóa.</p></div></div>
+</section>
+
+<section class="slide slide-compare" data-dur="8200" data-sec="I.1. Quan hệ giữa văn hóa với các lĩnh vực khác" data-title="Văn hóa trong mối quan hệ với chính trị và kinh tế" data-narr="Hồ Chí Minh chỉ rõ mối quan hệ hai chiều rất biện chứng. Văn hóa không đứng ngoài mà phải ở ngay trong chính trị và kinh tế. Hoạt động chính trị cần có hàm lượng văn hóa, còn văn hóa lại tác động tích cực và khai sáng cho sự phát triển kinh tế.">
+<div class="kicker">1b. Tác động biện chứng</div>
+<h2>Văn hóa trong mối quan hệ với chính trị và kinh tế</h2>
+<div class="compare"><div class="cmp-col"><h3>Văn hóa với chính trị</h3><ul><li>Ở nước thuộc địa, phải giải phóng chính trị trước để mở đường cho văn hóa.</li><li>Văn hóa không đứng ngoài mà phải ở trong chính trị, phục vụ nhiệm vụ chính trị.</li><li>Mọi hoạt động của tổ chức và nhà chính trị phải có hàm lượng văn hóa.</li></ul></div><div class="cmp-col alt"><h3>Văn hóa với kinh tế</h3><ul><li>Văn hóa thuộc kiến trúc thượng tầng, cần cơ sở hạ tầng kinh tế kiến thiết làm điều kiện.</li><li>Văn hóa không hoàn toàn phụ thuộc mà ở trong kinh tế, tác động tích cực trở lại kinh tế.</li><li>Mỗi bước tiến của kinh tế, chính trị, xã hội đều cần sự khai sáng của văn hóa.</li></ul></div></div>
+</section>
+
+<section class="slide slide-compare" data-dur="8000" data-sec="I.1. Bản sắc dân tộc &amp; Tinh hoa nhân loại" data-title="Giữ gìn bản sắc văn hóa dân tộc" data-narr="Bản sắc văn hóa dân tộc là những giá trị bền vững được nhìn nhận qua hai lớp. Về nội dung là lòng yêu nước, thương nòi, tinh thần độc lập tự cường. Về hình thức, cốt cách ấy biểu hiện sinh động qua ngôn ngữ, phong tục, lễ hội và cách cảm nghĩ.">
+<div class="kicker">1b. Hai lớp quan hệ</div>
+<h2>Giữ gìn bản sắc văn hóa dân tộc</h2>
+<div class="compare"><div class="cmp-col"><h3>Về nội dung (Giá trị cốt lõi)</h3><ul><li>Lòng yêu nước nồng nàn, thương nòi sâu sắc.</li><li>Tinh thần độc lập, tự cường, tự tôn dân tộc.</li><li>Thành quả bền vững của lao động, sản xuất, chiến đấu và giao lưu.</li></ul></div><div class="cmp-col alt"><h3>Về hình thức (Cốt cách biểu hiện)</h3><ul><li>Ngôn ngữ, chữ viết, phong tục, tập quán lâu đời.</li><li>Lễ hội, truyền thống văn hóa cộng đồng các dân tộc Việt Nam.</li><li>Cách cảm và cách nghĩ độc đáo của người Việt Nam.</li></ul></div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8200" data-sec="I.1. Bản sắc dân tộc &amp; Tinh hoa nhân loại" data-title="Trách nhiệm với di sản văn hóa cha ông" data-narr="Hồ Chí Minh căn dặn dân ta phải biết sử ta, càng thấm nhuần chủ nghĩa Mác - Lênin càng phải trân trọng truyền thống cha ông. Đồng thời cần chăm lo đặc tính dân tộc trong nghệ thuật, tẩy trừ văn hóa nô dịch và tôn trọng phong tục các dân tộc ít người.">
+<div class="kicker">1b. Bảo vệ cốt cách dân tộc</div>
+<h2>Trách nhiệm với di sản văn hóa cha ông</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Ngọn nguồn đi tới chủ nghĩa Mác - Lênin</b><span class="sub">Người nhắc: “Dân ta phải biết sử ta, cho tường gốc tích nước nhà Việt Nam”; càng thấm nhuần Mác - Lênin càng quý trọng truyền thống.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Chăm lo đặc tính dân tộc trong nghệ thuật</b><span class="sub">Khai thác và phát triển những nét độc đáo như âm nhạc dân tộc, quý trọng các dòng suối tiến bộ từ cổ điển.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Bài trừ nô dịch, tôn trọng đa dạng</b><span class="sub">Triệt để tẩy trừ di hại thuộc địa và ảnh hưởng nô dịch của văn hóa đế quốc; tôn trọng phong tục văn hóa các dân tộc ít người.</span></div></li></ul>
+</section>
+
+<section class="slide slide-quote" data-dur="8400" data-sec="I.1. Bản sắc dân tộc &amp; Tinh hoa nhân loại" data-title="Tiếp thu có chọn lọc tinh hoa văn hóa nhân loại" data-narr="Tiếp biến văn hóa là quy luật phát triển tất yếu. Hồ Chí Minh chủ trương chắt lọc cái hay, cái tốt của cả Đông phương lẫn Tây phương nhưng không bắt chước máy móc. Người chống thực dân Pháp nhưng vẫn yêu mến những giá trị tốt đẹp của văn hóa Pháp.">
+<div class="kicker">1b. Quy luật tiếp biến văn hóa</div>
+<h2>Tiếp thu có chọn lọc tinh hoa văn hóa nhân loại</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Tây phương hay Đông phương có cái gì tốt ta học lấy để tạo ra một nền văn hóa Việt Nam. Nghĩa là lấy kinh nghiệm tốt của văn hóa xưa và văn hóa nay, trau dồi cho văn hóa Việt Nam thật có tinh thần thuần túy Việt Nam để hợp với tinh thần dân chủ.</div><div class="quote-src">— Hồ Chí Minh: Về văn hóa, Bảo tàng Hồ Chí Minh, 1997, tr. 350</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> Mở rộng tri thức thế giới nhưng tránh bắt chước; yêu văn hóa Pháp khi chống thực dân Pháp, trân trọng truyền thống cách mạng Mỹ.</div>
+</section>
+
+<section class="slide slide-callout" data-dur="7800" data-sec="I.1. Bản sắc dân tộc &amp; Tinh hoa nhân loại" data-title="Quan hệ giữa bản sắc dân tộc và tinh hoa nhân loại" data-narr="Hồ Chí Minh xác định rõ nguyên tắc giao lưu văn hóa. Mục đích là làm giàu văn hóa Việt Nam, phạm vi bao quát Đông Tây kim cổ, tiêu chí là học cái hay cái tốt. Và trên hết, phải lấy văn hóa dân tộc làm gốc làm cơ sở vững chắc để tiếp thu.">
+<div class="kicker">Nguyên tắc cốt lõi</div>
+<h2>Quan hệ giữa bản sắc dân tộc và tinh hoa nhân loại</h2>
+<div class="callout-box"><div class="main-point">Phải lấy văn hóa dân tộc làm gốc — đó là điều kiện và cơ sở để tiếp thu tinh hoa văn hóa nhân loại.</div><p>Mục đích tiếp thu là làm giàu cho văn hóa Việt Nam, hợp với tinh thần dân chủ. Nội dung tiếp thu toàn diện gồm Đông, Tây, kim, cổ. Tiêu chí duy nhất là có cái gì hay, cái gì tốt thì học lấy.</p><div class="note-foot">Hòa nhập nhưng không hòa tan: giữ vững cốt cách Việt Nam để tự tin giao lưu cùng thế giới.</div></div>
+</section>
+
+<section class="slide slide-callout" data-dur="8200" data-sec="I.2. Vai trò của văn hóa" data-title="Văn hóa là mục tiêu của sự nghiệp cách mạng" data-narr="Xét về vai trò, trước hết văn hóa là mục tiêu của cách mạng. Đó là quyền sống, tự do, hạnh phúc và khát vọng chân thiện mỹ của nhân dân. Tư tưởng ấy còn đặt cơ sở cho ba trụ cột phát triển bền vững về kinh tế, xã hội và môi trường.">
+<div class="kicker">2a. Văn hóa là mục tiêu</div>
+<h2>Văn hóa là mục tiêu của sự nghiệp cách mạng</h2>
+<div class="callout-box"><div class="main-point">Là quyền sống, quyền sung sướng, quyền tự do, quyền mưu cầu hạnh phúc; là khát vọng về các giá trị Chân – Thiện – Mỹ.</div><p>Hướng tới xã hội dân chủ, công bằng, văn minh; ai cũng có cơm ăn áo mặc, ai cũng được học hành, con người có điều kiện phát triển toàn diện.</p><div class="note-foot">Hồ Chí Minh đã đặt nền móng cho phát triển bền vững với 3 trụ cột kinh tế, xã hội, môi trường — tiệm cận Chương trình nghị sự XXI.</div></div>
+</section>
+
+<section class="slide slide-grid" data-dur="8400" data-sec="I.2. Vai trò của văn hóa" data-title="Năm phương diện động lực của văn hóa" data-anim="pillars" data-narr="Văn hóa đồng thời là động lực thúc đẩy phát triển trên năm phương diện. Văn hóa chính trị soi đường, văn nghệ bồi đắp niềm tin, giáo dục thực hiện sứ mệnh trồng người, đạo đức nâng cao phẩm giá và văn hóa pháp luật giữ vững dân chủ, kỷ cương.">
+<div class="kicker">2a. Văn hóa là động lực</div>
+<h2>Năm phương diện động lực của văn hóa</h2>
+<div class="grid"><div class="card"><div class="card-tag">Chính trị &amp; Văn nghệ</div><h3>Soi đường và cổ vũ</h3><p>Văn hóa chính trị soi đường cho quốc dân đi; văn hóa văn nghệ nâng cao lòng yêu nước, lý tưởng, niềm tin.</p></div><div class="card"><div class="card-tag">Giáo dục</div><h3>Sứ mệnh trồng người</h3><p>Diệt giặc dốt, xóa mù chữ, đào tạo con người mới, cán bộ mới và nguồn nhân lực chất lượng cao.</p></div><div class="card"><div class="card-tag">Đạo đức, lối sống</div><h3>Nâng cao phẩm giá</h3><p>Hướng con người tới chân, thiện, mỹ; mọi việc thành bại chủ chốt do cán bộ có thấm nhuần đạo đức hay không.</p></div><div class="card"><div class="card-tag">Pháp luật</div><h3>Kỷ cương, phép nước</h3><p>Văn hóa pháp luật bảo đảm dân chủ, trật tự, kỷ cương và phép nước nghiêm minh.</p></div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8300" data-sec="I.2. Vai trò của văn hóa" data-title="Mặt trận văn hóa và sứ mệnh chiến sĩ văn nghệ" data-narr="Hồ Chí Minh xác định văn hóa là một mặt trận đấu tranh tư tưởng cam go. Anh chị em văn nghệ sĩ chính là chiến sĩ, lấy ngòi bút làm vũ khí phò chính trừ tà, phê phán cái xấu và tạo ra những tác phẩm xứng đáng với dân tộc anh hùng.">
+<div class="kicker">2b. Văn hóa là một mặt trận</div>
+<h2>Mặt trận văn hóa và sứ mệnh chiến sĩ văn nghệ</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Cuộc đấu tranh cách mạng cam go, quyết liệt</b><span class="sub">Đấu tranh trên lĩnh vực tư tưởng, đạo đức, lối sống trong văn nghệ, báo chí, lý luận để định hướng Chân – Thiện – Mỹ.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Văn nghệ sĩ là chiến sĩ trên mặt trận ấy</b><span class="sub">Phải có lập trường vững vàng; ngòi bút là vũ khí sắc bén “phò chính trừ tà”, phụng sự Tổ quốc và nhân dân.</span></div></li><li><span class="idx">3</span><div class="txt"><b>“Chất thép” của văn nghệ cách mạng</b><span class="sub">Phê bình tham ô, lười biếng, quan liêu; ca tụng người tốt việc tốt theo tinh thần “kháng chiến hóa văn hóa, văn hóa hóa kháng chiến”.</span></div></li></ul>
+</section>
+
+<section class="slide slide-bullets" data-dur="8200" data-sec="I.2. Vai trò của văn hóa" data-title="Văn hóa phục vụ quần chúng nhân dân" data-narr="Tư tưởng văn hóa Hồ Chí Minh nhất quán phục vụ quần chúng nhân dân. Người làm văn hóa phải trả lời viết cho ai và viết thế nào cho thiết thực, tránh cầu kỳ hình thức. Quần chúng chính là nguồn tư liệu quý, người thẩm định và người hưởng thụ văn hóa.">
+<div class="kicker">2c. Vì nhân dân</div>
+<h2>Văn hóa phục vụ quần chúng nhân dân</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Bốn câu hỏi thiết thực khi sáng tác</b><span class="sub">Viết cho ai? Mục đích viết? Lấy tài liệu đâu mà viết? Cách viết thế nào? Tránh lối viết “rau muống” ham dùng chữ.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Phương châm gắn bó mật thiết với dân</b><span class="sub">“Từ trong quần chúng ra. Về sâu trong quần chúng”; nói ít nhưng thấm thía, chắc chắn để định hướng giá trị.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Đánh giá đúng vai trò của quần chúng</b><span class="sub">Quần chúng vừa sáng tác hay, vừa cung cấp tư liệu quý, vừa là người thẩm định khách quan và người hưởng thụ văn hóa.</span></div></li></ul>
+</section>
+
+<section class="slide slide-timeline" data-dur="8400" data-sec="I.3. Xây dựng nền văn hóa mới" data-title="Quan điểm xây dựng nền văn hóa mới Việt Nam" data-anim="timeline" data-narr="Quan điểm xây dựng nền văn hóa mới phát triển qua ba thời kỳ. Trước Cách mạng Tháng Tám là năm nội dung tâm lý, luân lý, xã hội, chính trị, kinh tế. Kháng chiến chống Pháp là dân tộc, khoa học, đại chúng. Thời kỳ mới là nội dung xã hội chủ nghĩa, tính chất dân tộc.">
+<div class="kicker">3. Ba giai đoạn lịch sử</div>
+<h2>Quan điểm xây dựng nền văn hóa mới Việt Nam</h2>
+<div class="timeline"><div class="t-item"><div class="t-date">Trước CMT8 (8/1943)</div><div class="t-desc">Xây dựng nền văn hóa dân tộc với 5 nội dung: tâm lý (độc lập tự cường), luân lý (hy sinh vì quần chúng), xã hội (phúc lợi nhân dân), chính trị (dân quyền), kinh tế.</div></div><div class="t-item"><div class="t-date">Kháng chiến chống Pháp</div><div class="t-desc">Khẳng định phương châm Đề cương văn hóa Việt Nam 1943: xây dựng nền văn hóa có tính chất dân tộc, khoa học và đại chúng.</div></div><div class="t-item"><div class="t-date">Thời kỳ xây dựng CNXH</div><div class="t-desc">Chủ trương xây dựng nền văn hóa có nội dung xã hội chủ nghĩa và tính chất dân tộc — toàn diện, khoa học, tiến bộ và nhân văn.</div></div></div>
+</section>
+
+<section class="slide slide-section" data-dur="6800" data-sec="II. Tư tưởng Hồ Chí Minh về đạo đức" data-title="Tư tưởng Hồ Chí Minh về đạo đức" data-narr="Tiếp nối phần văn hóa, chúng ta chuyển sang phần hai lớn, tư tưởng Hồ Chí Minh về đạo đức. Đây là một trong những nội dung nổi bật, sâu sắc và có sức lay động mạnh mẽ nhất trong toàn bộ di sản tư tưởng của Người.">
+<div class="sec-num">II</div>
+<div class="kicker">Phần thứ hai</div>
+<h1>Tư tưởng Hồ Chí Minh về đạo đức</h1>
+<div class="divider"></div>
+<p class="lead">Đạo đức là cái gốc, là nền tảng tinh thần, là thước đo phẩm giá và sức mạnh vô địch của người cách mạng.</p>
+</section>
+
+<section class="slide slide-quote" data-dur="8400" data-sec="II.1. Vai trò và sức mạnh của đạo đức" data-title="Sông phải có nguồn, cây phải có gốc" data-narr="Trong tác phẩm Sửa đổi lối làm việc năm một nghìn chín trăm bốn mươi bảy, Hồ Chí Minh ví đạo đức như nguồn của sông, như gốc của cây. Người khẳng định người cách mạng không có đạo đức thì dù tài giỏi đến mấy cũng không thể lãnh đạo được nhân dân.">
+<div class="kicker">1a. Đạo đức là gốc</div>
+<h2>Sông phải có nguồn, cây phải có gốc</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Cũng như sông thì có nguồn mới có nước, không có nguồn thì sông cạn. Cây phải có gốc, không có gốc thì cây héo. Người cách mạng phải có đạo đức, không có đạo đức thì dù tài giỏi mấy cũng không lãnh đạo được nhân dân.</div><div class="quote-src">— Hồ Chí Minh, Sửa đổi lối làm việc (1947), Toàn tập, tập 5, tr. 292–293</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> Đạo đức là gốc, là nền tảng, là sức mạnh và là tiêu chuẩn hàng đầu của người cách mạng.</div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8300" data-sec="II.1. Vai trò và sức mạnh của đạo đức" data-title="Đạo đức là sức mạnh và chỗ dựa vững chắc" data-narr="Hồ Chí Minh chỉ rõ mọi việc thành hay bại chủ chốt do cán bộ có thấm nhuần đạo đức cách mạng hay không. Quần chúng chỉ quý mến người có tư cách đạo đức. Đó cũng là chỗ dựa tinh thần giúp ta vững vàng trước mọi gian khổ lẫn thành công.">
+<div class="kicker">1a. Nhân tố quyết định</div>
+<h2>Đạo đức là sức mạnh và chỗ dựa vững chắc</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Quyết định thành bại của mọi công việc</b><span class="sub">Người cán bộ cách mạng (1955): “Mọi việc thành hay là bại, chủ chốt là do cán bộ có thấm nhuần đạo đức cách mạng, hay là không”.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Tạo niềm tin yêu của quần chúng</b><span class="sub">Không phải viết lên trán chữ “cộng sản” mà được yêu mến; quần chúng chỉ quý mến những người có tư cách, đạo đức.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Chỗ dựa vượt qua mọi thử thách</b><span class="sub">Gặp khó khăn, thất bại không sợ sệt lùi bước; khi thuận lợi, thành công vẫn giữ vững tinh thần gian khổ, chất phác, khiêm tốn.</span></div></li></ul>
+</section>
+
+<section class="slide slide-compare" data-dur="8300" data-sec="II.1. Vai trò và sức mạnh của đạo đức" data-title="Thống nhất giữa Đức và Tài, Hồng và Chuyên" data-narr="Tư tưởng đạo đức Hồ Chí Minh là đạo đức trong hành động, gắn chặt đức với tài, hồng với chuyên. Đức là gốc, là thước đo lòng cao thượng, còn tài là phương tiện không thể thiếu để xây dựng đất nước. Vì vậy cần giáo dục toàn diện đức, trí, thể, mỹ.">
+<div class="kicker">1a. Đạo đức trong hành động</div>
+<h2>Thống nhất giữa Đức và Tài, Hồng và Chuyên</h2>
+<div class="compare"><div class="cmp-col"><h3>Đức — Gốc và mục đích</h3><ul><li>Đức là tiêu chuẩn cho mục đích hành động, là nền tảng của tài năng.</li><li>Thiếu đạo đức thì có tài cũng vô dụng, thậm chí gây hại.</li><li>Là thước đo lòng cao thượng: bất kể việc to hay nhỏ, ai giữ được đạo đức đều là người cao thượng.</li></ul></div><div class="cmp-col alt"><h3>Tài — Phương tiện thiết yếu</h3><ul><li>Tài là phương tiện thực hiện mục đích; thiếu tài thì làm việc gì cũng khó.</li><li>Lấy hiệu quả thực tế làm thước đo, chống nói suông, phô trương hình thức.</li><li>Giáo dục toàn diện Đức, Trí, Thể, Mỹ cho thế hệ trẻ vừa “hồng” vừa “chuyên”.</li></ul></div></div>
+</section>
+
+<section class="slide slide-callout" data-dur="8000" data-sec="II.1. Vai trò và sức mạnh của đạo đức" data-title="Đạo đức tạo nên sức hấp dẫn của chủ nghĩa xã hội" data-narr="Theo Hồ Chí Minh, sức hấp dẫn của chủ nghĩa xã hội chưa phải chỉ ở mức sống vật chất, mà trước hết ở giá trị đạo đức cao đẹp và ý thức làm chủ tập thể mình vì mọi người. Chính tấm gương nhân cách của Người là nguồn cổ vũ lớn cho nhân loại.">
+<div class="kicker">1b. Sức hấp dẫn của CNXH</div>
+<h2>Đạo đức tạo nên sức hấp dẫn của chủ nghĩa xã hội</h2>
+<div class="callout-box"><div class="main-point">Sức hấp dẫn của chủ nghĩa xã hội trước hết ở những giá trị đạo đức cao đẹp và tấm gương sống, hành động của người cộng sản ưu tú.</div><p>Nhân dân lao động là người chủ tập thể, bình đẳng quyền lợi và nghĩa vụ, thấm nhuần tư tưởng “mình vì mọi người, mọi người vì mình”.</p><div class="note-foot">Tấm gương đạo đức và nhân cách Hồ Chí Minh có sức cổ vũ mạnh mẽ đối với nhân dân Việt Nam và nhân loại tiến bộ.</div></div>
+</section>
+
+<section class="slide slide-grid" data-dur="8000" data-sec="II.2. Chuẩn mực đạo đức cách mạng" data-title="Bốn chuẩn mực đạo đức cách mạng" data-anim="pillars" data-narr="Hồ Chí Minh xây dựng hệ thống bốn chuẩn mực đạo đức cách mạng rõ ràng. Một là trung với nước, hiếu với dân. Hai là cần, kiệm, liêm, chính, chí công vô tư. Ba là thương yêu con người, sống có tình có nghĩa. Bốn là tinh thần quốc tế trong sáng.">
+<div class="kicker">2. Hệ thống chuẩn mực</div>
+<h2>Bốn chuẩn mực đạo đức cách mạng</h2>
+<div class="grid"><div class="card"><div class="card-tag">Chuẩn mực 1</div><h3>Trung với nước, hiếu với dân</h3><p>Phẩm chất đạo đức bao trùm, quan trọng nhất và chi phối các phẩm chất khác.</p></div><div class="card"><div class="card-tag">Chuẩn mực 2</div><h3>Cần, kiệm, liêm, chính, chí công vô tư</h3><p>Nội dung cốt lõi của đạo đức cách mạng, gắn liền với hoạt động hằng ngày.</p></div><div class="card"><div class="card-tag">Chuẩn mực 3</div><h3>Thương yêu con người, sống có tình nghĩa</h3><p>Phẩm chất nhân văn cao đẹp, yếu tố cốt lõi đầu tiên trong đạo đức Hồ Chí Minh.</p></div><div class="card"><div class="card-tag">Chuẩn mực 4</div><h3>Tinh thần quốc tế trong sáng</h3><p>Kết hợp nhuần nhuyễn yêu nước chân chính với chủ nghĩa quốc tế vô sản.</p></div></div>
+</section>
+
+<section class="slide slide-compare" data-dur="8200" data-sec="II.2. Chuẩn mực đạo đức cách mạng" data-title="Từ “Trung với vua, hiếu với cha mẹ” đến “Trung với nước, hiếu với dân”" data-narr="Hồ Chí Minh đã kế thừa khái niệm trung hiếu truyền thống nhưng thổi vào nội dung mới mang tính cách mạng. Từ trung với vua, hiếu với cha mẹ, Người nâng lên thành trung với nước, hiếu với dân, khẳng định mọi quyền hành và lực lượng đều ở nơi dân.">
+<div class="kicker">2a. Cuộc cách mạng đạo đức</div>
+<h2>Từ “Trung với vua, hiếu với cha mẹ” đến “Trung với nước, hiếu với dân”</h2>
+<div class="compare"><div class="cmp-col"><h3>Đạo đức cũ (Truyền thống phong kiến)</h3><ul><li>Chỉ bó hẹp trong “trung với vua, hiếu với cha mẹ”.</li><li>Bị chi phối bởi quan hệ tôn ti phong kiến.</li><li>Như “người đầu ngược xuống đất, chân chổng lên trời”.</li></ul></div><div class="cmp-col alt"><h3>Đạo đức mới (Hồ Chí Minh)</h3><ul><li>Mở rộng thành “trung với nước, hiếu với toàn dân, với đồng bào”.</li><li>Bao nhiêu lợi ích đều vì dân, bao nhiêu quyền hạn đều của dân.</li><li>Như “người hai chân đứng vững dưới đất, đầu ngửng lên trời”.</li></ul></div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8200" data-sec="II.2. Chuẩn mực đạo đức cách mạng" data-title="Yêu cầu của Trung với nước và Hiếu với dân" data-narr="Trung với nước luôn gắn liền với hiếu với dân. Trung với nước là tuyệt đối trung thành với sự nghiệp dựng nước và giữ nước. Hiếu với dân là thương dân, tin dân, học dân, thật sự tôn trọng quyền làm chủ của dân và tuyệt đối không làm quan cách mạng.">
+<div class="kicker">2a. Nội hàm cụ thể</div>
+<h2>Yêu cầu của Trung với nước và Hiếu với dân</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Trung với nước</b><span class="sub">Yêu nước, tuyệt đối trung thành với Tổ quốc, suốt đời phấn đấu cho Đảng, cho cách mạng, làm cho “dân giàu, nước mạnh”.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Hiếu với dân</b><span class="sub">Thương dân, tin dân, thân dân, học hỏi dân, lấy trí tuệ ở dân, kính trọng dân và lấy dân làm gốc.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Thái độ của cán bộ, đảng viên</b><span class="sub">Là “đầy tớ nhân dân”, hết lòng phục vụ, tôn trọng quyền làm chủ của dân; tuyệt đối không lên mặt “quan cách mạng” ra lệnh ra oai.</span></div></li></ul>
+</section>
+
+<section class="slide slide-quote" data-dur="7800" data-sec="II.2. Chuẩn mực đạo đức cách mạng" data-title="Chí khí cách mạng trong Thư gửi thanh niên" data-narr="Năm một nghìn chín trăm sáu mươi lăm, trong Thư gửi thanh niên, Hồ Chí Minh đã đúc kết lời hiệu triệu bất hủ. Trung với nước, hiếu với dân, nhiệm vụ nào cũng hoàn thành, khó khăn nào cũng vượt qua, kẻ thù nào cũng đánh thắng.">
+<div class="kicker">2a. Lời căn dặn thế hệ trẻ</div>
+<h2>Chí khí cách mạng trong Thư gửi thanh niên</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Phải luôn luôn nâng cao chí khí cách mạng “trung với nước, hiếu với dân, nhiệm vụ nào cũng hoàn thành, khó khăn nào cũng vượt qua, kẻ thù nào cũng đánh thắng”.</div><div class="quote-src">— Hồ Chí Minh, Thư gửi thanh niên (1965), Toàn tập, tập 14, tr. 619</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> Vừa là lời kêu gọi hành động, vừa là định hướng chính trị – đạo đức bền vững cho mỗi người Việt Nam.</div>
+</section>
+
+<section class="slide slide-callout" data-dur="8000" data-sec="II.2. Chuẩn mực đạo đức cách mạng" data-title="Cần, kiệm, liêm, chính, chí công vô tư" data-narr="Cần, kiệm, liêm, chính, chí công vô tư là nội dung cốt lõi của đạo đức cách mạng, được Bác Hồ nhắc xuyên suốt từ Đường cách mệnh đến Di chúc. Điểm mới căn bản là cán bộ phải tự thực hành trước để làm gương cho dân theo, vì lợi ích nước nhà.">
+<div class="kicker">2b. Nội dung cốt lõi</div>
+<h2>Cần, kiệm, liêm, chính, chí công vô tư</h2>
+<div class="callout-box"><div class="main-point">Là phẩm chất gắn liền với hoạt động hằng ngày, được Hồ Chí Minh nhắc đến nhiều nhất từ Đường cách mệnh (1927) đến Di chúc (1969).</div><p>Khác với phong kiến xưa bắt dân tuân theo để phục vụ lợi ích giai cấp thống trị, ngày nay cán bộ phải thực hành trước để làm gương cho dân, nhằm mang lại lợi ích cho nước cho dân.</p><div class="note-foot">Đây chính là biểu hiện cụ thể, sinh động nhất của phẩm chất “trung với nước, hiếu với dân”.</div></div>
+</section>
+
+<section class="slide slide-compare" data-dur="8300" data-sec="II.2. Chuẩn mực đạo đức cách mạng" data-title="Nội hàm chữ Cần và chữ Kiệm" data-narr="Hồ Chí Minh ví cần và kiệm như hai chân của con người. Cần là siêng năng, lao động có kế hoạch và năng suất cao. Kiệm là tiết kiệm sức lao động, thì giờ, tiền của, không xa xỉ nhưng cũng không bủn xỉn khi cần chi cho việc ích nước lợi dân.">
+<div class="kicker">2b. Hai chân của con người</div>
+<h2>Nội hàm chữ Cần và chữ Kiệm</h2>
+<div class="compare"><div class="cmp-col"><h3>Cần (Siêng năng, sáng tạo)</h3><ul><li>Siêng năng, chăm chỉ, cố gắng dẻo dai, tự lực cánh sinh, không lười biếng.</li><li>Lao động phải có kế hoạch, sáng tạo và đạt năng suất cao.</li><li>Lao động là nghĩa vụ thiêng liêng, nguồn sống và nguồn hạnh phúc.</li></ul></div><div class="cmp-col alt"><h3>Kiệm (Tiết kiệm, không xa xỉ)</h3><ul><li>Tiết kiệm sức lao động, thì giờ, tiền của của dân, của nước và bản thân.</li><li>Không phô trương hình thức, không xa xỉ, hoang phí, bừa bãi.</li><li>Tiết kiệm không phải bủn xỉn: việc ích lợi cho dân cho nước, tốn mấy cũng vui lòng.</li></ul></div></div>
+</section>
+
+<section class="slide slide-compare" data-dur="8400" data-sec="II.2. Chuẩn mực đạo đức cách mạng" data-title="Nội hàm chữ Liêm và chữ Chính" data-narr="Liêm là trong sạch, không tham địa vị, tiền tài hay tâng bốc, chỉ ham học, ham làm, ham tiến bộ. Chính là thẳng thắn đứng đắn trong ba mối quan hệ: không tự kiêu với mình, chân thành bác ái với người, và đặt việc công lên trước việc tư.">
+<div class="kicker">2b. Trong sạch và thẳng thắn</div>
+<h2>Nội hàm chữ Liêm và chữ Chính</h2>
+<div class="compare"><div class="cmp-col"><h3>Liêm (Trong sạch, không tham)</h3><ul><li>Luôn tôn trọng, giữ gìn của công và của dân.</li><li>Không tham địa vị, tiền tài, sung sướng, không tham người tâng bốc.</li><li>Chỉ có một thứ ham là ham học, ham làm, ham tiến bộ; có Kiệm mới Liêm được.</li></ul></div><div class="cmp-col alt"><h3>Chính (Thẳng thắn, đứng đắn)</h3><ul><li>Đối với mình: chớ tự kiêu, tự đại.</li><li>Đối với người: chớ nịnh trên, khinh dưới; chân thành, khiêm tốn, thực hành Bác Ái.</li><li>Đối với việc: việc nước đặt lên trên việc tư; việc thiện nhỏ mấy cũng làm, việc ác nhỏ mấy cũng tránh.</li></ul></div></div>
+</section>
+
+<section class="slide slide-callout" data-dur="8200" data-sec="II.2. Chuẩn mực đạo đức cách mạng" data-title="Chí công vô tư và lời răn của Bác" data-narr="Chí công vô tư là đỉnh cao tiếp nối cần, kiệm, liêm, chính, luôn đặt lợi ích của Đảng, dân tộc lên trên hết và chống chủ nghĩa cá nhân. Hồ Chí Minh ví bốn đức cần kiệm liêm chính như bốn mùa của trời, bốn phương của đất, thiếu một đức thì không thành người.">
+<div class="kicker">2b. Bốn đức tính cơ bản</div>
+<h2>Chí công vô tư và lời răn của Bác</h2>
+<div class="callout-box"><div class="main-point">Chí công vô tư là hoàn toàn vì lợi ích chung, công tâm, “lo trước thiên hạ, vui sau thiên hạ”, kiên quyết chống chủ nghĩa cá nhân.</div><p>Thực chất là sự tiếp nối của cần, kiệm, liêm, chính. Cán bộ có quyền mà thiếu lương tâm dễ đục khoét, “dĩ công vi tư”, nên phải làm kiểu mẫu trước dân.</p><div class="note-foot">Cần, kiệm, liêm, chính như bốn mùa của trời, bốn phương của đất: “Thiếu một đức, thì không thành người”.</div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8300" data-sec="II.2. Chuẩn mực đạo đức cách mạng" data-title="Thương yêu con người, sống có tình có nghĩa" data-narr="Tình thương yêu con người là phẩm chất cao đẹp, yếu tố cốt lõi đầu tiên trong đạo đức Hồ Chí Minh. Tình yêu ấy trước hết hướng về người nghèo khổ bị áp bức, thể hiện qua thái độ nghiêm khắc với mình, vị tha với người và nâng đỡ người lầm lạc.">
+<div class="kicker">2c. Phẩm chất nhân văn</div>
+<h2>Thương yêu con người, sống có tình có nghĩa</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Yếu tố cốt lõi đầu tiên của đạo đức Hồ Chí Minh</b><span class="sub">Kế thừa nhân nghĩa dân tộc, kết hợp nhân đạo cộng sản; thể hiện ở ham muốn tột bậc cho dân độc lập, tự do, ấm no, học hành.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Tình nhân ái rộng lớn, không phân biệt</b><span class="sub">Trước hết dành cho người nghèo khổ, bị mất quyền, bị áp bức, bóc lột không phân biệt màu da, dân tộc.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Xây dựng trên lập trường giai cấp công nhân</b><span class="sub">Nghiêm khắc với mình, rộng rãi vị tha với người; nâng con người lên kể cả người nhất thời lầm lạc, không “dĩ hòa vi quý”.</span></div></li></ul>
+</section>
+
+<section class="slide slide-quote" data-dur="8000" data-sec="II.2. Chuẩn mực đạo đức cách mạng" data-title="Sống với nhau có tình có nghĩa" data-narr="Hồ Chí Minh truyền lại một đạo lý làm người mộc mạc mà sâu sắc. Người nói hiểu chủ nghĩa Mác - Lênin là phải sống với nhau có tình có nghĩa. Trong Di chúc, Người cũng dặn đầu tiên là công việc đối với con người, phải có tình đồng chí thương yêu lẫn nhau.">
+<div class="kicker">2c. Đạo lý làm người</div>
+<h2>Sống với nhau có tình có nghĩa</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Hiểu chủ nghĩa Mác - Lênin là phải sống với nhau có tình có nghĩa. Nếu thuộc bao nhiêu sách mà sống không có tình có nghĩa thì sao gọi là hiểu chủ nghĩa Mác - Lênin được.</div><div class="quote-src">— Hồ Chí Minh, Toàn tập, tập 15, tr. 668</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> Trong Di chúc, Người cũng căn dặn sâu sắc: “Đầu tiên là công việc đối với con người... Phải có tình đồng chí thương yêu lẫn nhau”.</div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8300" data-sec="II.2. Chuẩn mực đạo đức cách mạng" data-title="Tinh thần quốc tế trong sáng" data-narr="Chuẩn mực thứ tư là tinh thần quốc tế trong sáng, kết hợp yêu nước chân chính với đoàn kết nhân dân tiến bộ toàn cầu. Hồ Chí Minh kiên quyết chống phân biệt chủng tộc, chủ nghĩa dân tộc hẹp hòi, và mở ra kiểu quan hệ mới lấy đối thoại thay cho đối đầu.">
+<div class="kicker">2d. Đoàn kết toàn cầu</div>
+<h2>Tinh thần quốc tế trong sáng</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Bắt nguồn từ bản chất giai cấp công nhân</b><span class="sub">Kết hợp nhuần nhuyễn chủ nghĩa yêu nước chân chính với chủ nghĩa quốc tế vô sản, vượt qua giới hạn quốc gia dân tộc.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Nội dung rộng lớn, nhân văn</b><span class="sub">Tôn trọng, đoàn kết với giai cấp vô sản, dân tộc bị áp bức và nhân dân tiến bộ toàn cầu; chống kỳ thị, sôvanh, bành trướng bá quyền.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Kiến tạo nền văn hóa hòa bình</b><span class="sub">“Quan sơn muôn dặm một nhà, bốn phương vô sản đều là anh em”; đối thoại thay đối đầu vì hòa bình, hữu nghị, hợp tác phát triển.</span></div></li></ul>
+</section>
+
+<section class="slide slide-flow" data-dur="7800" data-sec="II.3. Nguyên tắc xây dựng đạo đức cách mạng" data-title="Ba nguyên tắc xây dựng đạo đức cách mạng" data-anim="flow" data-narr="Muốn biến chuẩn mực thành hành động thực tế, cần tuân thủ ba nguyên tắc xây dựng đạo đức cách mạng. Một là nói đi đôi với làm, nêu gương về đạo đức. Hai là xây đi đôi với chống. Ba là kiên trì tu dưỡng đạo đức suốt đời.">
+<div class="kicker">3. Phương pháp thực hành</div>
+<h2>Ba nguyên tắc xây dựng đạo đức cách mạng</h2>
+<p>Để các chuẩn mực đạo đức đi vào cuộc sống, Hồ Chí Minh đề ra ba nguyên tắc rèn luyện chặt chẽ.</p>
+<div class="flow"><div class="f-step"><div class="f-num">Bước 1</div><h3>Nói đi đôi với làm, nêu gương</h3><p>Nguyên tắc quan trọng bậc nhất, thống nhất lý luận với thực tiễn và đề cao “đạo làm gương”.</p></div><div class="f-step"><div class="f-num">Bước 2</div><h3>Xây đi đôi với chống</h3><p>Xây dựng giá trị mới đi đôi với đấu tranh loại trừ thói xấu, quét sạch chủ nghĩa cá nhân.</p></div><div class="f-step"><div class="f-num">Bước 3</div><h3>Tu dưỡng đạo đức suốt đời</h3><p>Rèn luyện bền bỉ, thường xuyên qua hoạt động thực tiễn như ngọc càng mài càng sáng.</p></div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8300" data-sec="II.3. Nguyên tắc xây dựng đạo đức cách mạng" data-title="Nói đi đôi với làm, nêu gương về đạo đức" data-narr="Nói đi đôi với làm là nguyên tắc quan trọng bậc nhất, đối lập hoàn toàn với thói đạo đức giả, nói nhiều làm ít. Hồ Chí Minh đòi hỏi đảng viên đi trước, làng nước theo sau, và phải làm gương trước nhân dân về cả tinh thần, vật chất lẫn văn hóa.">
+<div class="kicker">3a. Nguyên tắc bậc nhất</div>
+<h2>Nói đi đôi với làm, nêu gương về đạo đức</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Đặc trưng bản chất của đạo đức Hồ Chí Minh</b><span class="sub">Thống nhất lý luận với thực tiễn; trong Đường cách mệnh Người yêu cầu “Nói thì phải làm”, “đảng viên đi trước, làng nước theo sau”.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Đối lập hoàn toàn với thói đạo đức giả</b><span class="sub">Phê phán lối nói một đằng làm một nẻo, miệng nói dân chủ phụng sự nhưng làm theo lối “quan” chủ, làm tổn hại uy tín Đảng.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Làm gương trên cả ba mặt</b><span class="sub">Cán bộ, đảng viên phải làm gương trong anh em và trước dân về cả tinh thần, vật chất và văn hóa.</span></div></li></ul>
+</section>
+
+<section class="slide slide-quote" data-dur="8000" data-sec="II.3. Nguyên tắc xây dựng đạo đức cách mạng" data-title="Giá trị của một tấm gương sống" data-narr="Hồ Chí Minh đặc biệt đề cao đạo làm gương vì các dân tộc phương Đông rất giàu tình cảm, một tấm gương sống quý hơn trăm bài diễn văn tuyên truyền. Người chú trọng nhân rộng gương người tốt việc tốt đời thường, như giọt nước nhỏ hợp thành biển cả.">
+<div class="kicker">3a. Đạo làm gương</div>
+<h2>Giá trị của một tấm gương sống</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Nói chung thì các dân tộc phương Đông đều giàu tình cảm, và đối với họ một tấm gương sống còn có giá trị hơn một trăm bài diễn văn tuyên truyền.</div><div class="quote-src">— Hồ Chí Minh, Toàn tập, tập 1, tr. 284</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> Lấy gương “người tốt, việc tốt” gần gũi hằng ngày để giáo dục lẫn nhau: từng giọt nước nhỏ hợp lại mới thành biển cả.</div>
+</section>
+
+<section class="slide slide-compare" data-dur="8400" data-sec="II.3. Nguyên tắc xây dựng đạo đức cách mạng" data-title="Nguyên tắc Xây đi đôi với Chống" data-narr="Trong đời sống, cái tốt và cái xấu luôn đan xen, nên xây phải đi đôi với chống và lấy xây làm chính. Ta bồi dưỡng phần tốt nảy nở như hoa mùa xuân, đồng thời kiên quyết chống tham ô, lãng phí, quét sạch chủ nghĩa cá nhân nhưng vẫn tôn trọng lợi ích cá nhân chính đáng.">
+<div class="kicker">3b. Nhân đạo chiến đấu</div>
+<h2>Nguyên tắc Xây đi đôi với Chống</h2>
+<div class="compare"><div class="cmp-col"><h3>Xây (Lấy xây làm chính)</h3><ul><li>Giáo dục phẩm chất, chuẩn mực mới từ gia đình, nhà trường đến xã hội.</li><li>Khơi dậy ý thức tự giác, tự trau dồi đạo đức ở mỗi người.</li><li>Làm cho phần tốt trong mỗi người nảy nở như hoa mùa Xuân.</li></ul></div><div class="cmp-col alt"><h3>Chống (Phục vụ mục đích xây)</h3><ul><li>Chống quan liêu, tham ô, lãng phí — coi đó là “tội ác”.</li><li>Kiên quyết quét sạch chủ nghĩa cá nhân — nguồn gốc mọi tệ nạn.</li><li>Lưu ý: chống chủ nghĩa cá nhân không phải là “giày xéo lên lợi ích cá nhân”.</li></ul></div></div>
+</section>
+
+<section class="slide slide-quote" data-dur="8400" data-sec="II.3. Nguyên tắc xây dựng đạo đức cách mạng" data-title="Tu dưỡng đạo đức suốt đời" data-narr="Tu dưỡng đạo đức là cuộc cách mạng trường kỳ trong chính bản thân mỗi người. Bác Hồ nhấn mạnh đạo đức cách mạng không từ trên trời rơi xuống mà do rèn luyện bền bỉ hằng ngày, như ngọc càng mài càng sáng, vàng càng luyện càng trong, nhất là thời tuổi trẻ.">
+<div class="kicker">3c. Cách mạng trong chính mình</div>
+<h2>Tu dưỡng đạo đức suốt đời</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố. Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong.</div><div class="quote-src">— Hồ Chí Minh, Toàn tập, tập 11, tr. 612</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> Nhìn thẳng vào mình, kiên trì suốt đời, nhất là thời tuổi trẻ; nếu ngừng rèn luyện, người từng có công cũng có thể thoái hóa.</div>
+</section>
+
+<section class="slide slide-section" data-dur="6800" data-sec="III. Tư tưởng Hồ Chí Minh về con người" data-title="Tư tưởng Hồ Chí Minh về con người" data-narr="Chúng ta bước sang phần ba lớn, tư tưởng Hồ Chí Minh về con người. Tư tưởng nhân văn của Người không dừng ở lý thuyết trừu tượng mà luôn đặt con người cụ thể vào vị trí trung tâm của sự nghiệp cách mạng.">
+<div class="sec-num">III</div>
+<div class="kicker">Phần thứ ba</div>
+<h1>Tư tưởng Hồ Chí Minh về con người</h1>
+<div class="divider"></div>
+<p class="lead">Con người lịch sử cụ thể — vừa là mục tiêu tối thượng, vừa là động lực quyết định của cách mạng Việt Nam.</p>
+</section>
+
+<section class="slide slide-grid" data-dur="8500" data-sec="III.1. Quan niệm về con người" data-title="Quan niệm của Hồ Chí Minh về con người" data-anim="pillars" data-narr="Hồ Chí Minh nhìn nhận con người là chỉnh thể thống nhất trí lực, tâm lực và thể lực, vừa có tính xã hội từ gia đình đến nhân loại, vừa có nhu cầu sinh vật thiết yếu là ăn mặc ở học hành. Người luôn xem xét con người lịch sử cụ thể chứ không trừu tượng.">
+<div class="kicker">1. Cách nhìn toàn diện</div>
+<h2>Quan niệm của Hồ Chí Minh về con người</h2>
+<div class="grid"><div class="card"><div class="card-tag">Chỉnh thể thống nhất</div><h3>Trí lực – Tâm lực – Thể lực</h3><p>Thống nhất các mặt bên trong, đa dạng bởi quan hệ cá nhân và xã hội; trong mỗi người đều có tính tốt và tính xấu.</p></div><div class="card"><div class="card-tag">Tính xã hội</div><h3>Chữ “người” đa tầng</h3><p>Nghĩa hẹp là gia đình, anh em, bạn bè; nghĩa rộng là đồng bào cả nước; rộng hơn nữa là cả loài người.</p></div><div class="card"><div class="card-tag">Yếu tố sinh vật</div><h3>“Dân dĩ thực vi thiên”</h3><p>Dân chỉ biết rõ giá trị tự do, độc lập khi được ăn no, mặc đủ; phải lo ngay việc ăn, mặc, ở, học hành.</p></div><div class="card"><div class="card-tag">Lịch sử – cụ thể</div><h3>Không trừu tượng</h3><p>Nhìn nhận rõ giới tính, lứa tuổi, nghề nghiệp, vị trí, giai cấp trong từng giai đoạn lịch sử cụ thể.</p></div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8000" data-sec="III.1. Quan niệm về con người" data-title="Ba chiều quan hệ và nét đặc sắc Việt Nam" data-narr="Trong thực tiễn, con người tồn tại trong ba chiều quan hệ: với cộng đồng xã hội, với chế độ xã hội và với tự nhiên. Nét đặc sắc của Hồ Chí Minh là đặt con người Việt Nam trong hoàn cảnh lịch sử cụ thể, từ đó giải quyết sáng tạo quan hệ dân tộc và giai cấp.">
+<div class="kicker">1. Đa chiều quan hệ</div>
+<h2>Ba chiều quan hệ và nét đặc sắc Việt Nam</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Ba chiều quan hệ thực tiễn của con người</b><span class="sub">Quan hệ với cộng đồng xã hội (thành viên), với chế độ xã hội (làm chủ hay bị áp bức), và với tự nhiên (bộ phận không tách rời).</span></div></li><li><span class="idx">2</span><div class="txt"><b>Nét đặc sắc trong tư duy Hồ Chí Minh</b><span class="sub">Nhìn nhận đặc điểm con người Việt Nam gắn liền với điều kiện lịch sử và cấu trúc kinh tế – xã hội cụ thể của đất nước.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Giải quyết sáng tạo dân tộc và giai cấp</b><span class="sub">Cách tiếp cận thực tiễn giúp Người xử lý hài hòa mối quan hệ dân tộc và giai cấp cả về đường lối lẫn con người.</span></div></li></ul>
+</section>
+
+<section class="slide slide-callout" data-dur="7800" data-sec="III.2. Vai trò của con người" data-title="Con người là mục tiêu của cách mạng" data-narr="Về vai trò, trước hết con người là mục tiêu và chiến lược số một của cách mạng. Mục tiêu này xuyên suốt từ giải phóng dân tộc, xây dựng chế độ dân chủ nhân dân đến tiến lên chủ nghĩa xã hội, nhằm thực hiện trọn vẹn bốn cuộc giải phóng.">
+<div class="kicker">2. Mục tiêu tối thượng</div>
+<h2>Con người là mục tiêu của cách mạng</h2>
+<div class="callout-box"><div class="main-point">Con người là chiến lược số một trong tư tưởng và hành động của Hồ Chí Minh.</div><p>Mục tiêu ấy được cụ thể hóa xuyên suốt ba giai đoạn cách mạng: giải phóng dân tộc, xây dựng chế độ dân chủ nhân dân và tiến dần lên chủ nghĩa xã hội.</p><div class="note-foot">Hướng tới thực hiện đồng bộ bốn cuộc giải phóng: giải phóng dân tộc, giải phóng xã hội, giải phóng giai cấp và giải phóng con người.</div></div>
+</section>
+
+<section class="slide slide-grid" data-dur="8500" data-sec="III.2. Vai trò của con người" data-title="Bốn cấp độ giải phóng gắn bó mật thiết" data-anim="pillars" data-narr="Bốn cuộc giải phóng kết hợp chặt chẽ và nối tiếp nhau. Giải phóng dân tộc mở đường cho giải phóng xã hội, giải phóng giai cấp và giải phóng con người, hướng tới mục tiêu cuối cùng là mỗi cá nhân được tự do, hạnh phúc và phát triển toàn diện.">
+<div class="kicker">2. Bốn cuộc giải phóng</div>
+<h2>Bốn cấp độ giải phóng gắn bó mật thiết</h2>
+<div class="grid"><div class="card"><div class="card-tag">Cấp độ 1</div><h3>Giải phóng dân tộc</h3><p>Xóa ách đế quốc, giành độc lập; chủ thể là cộng đồng dân tộc Việt Nam và các dân tộc thuộc địa.</p></div><div class="card"><div class="card-tag">Cấp độ 2</div><h3>Giải phóng xã hội</h3><p>Xây dựng xã hội không bóc lột, phát triển bền vững, ấm no, văn minh; đích cao nhất là xã hội cộng sản.</p></div><div class="card"><div class="card-tag">Cấp độ 3</div><h3>Giải phóng giai cấp</h3><p>Xóa áp bức bóc lột và bất công, tiến tới xã hội không giai cấp; trước hết là công nhân và nông dân.</p></div><div class="card"><div class="card-tag">Cấp độ 4</div><h3>Giải phóng con người</h3><p>Xóa tha hóa, nô dịch để mỗi cá nhân tự do, hạnh phúc, làm chủ xã hội, tự nhiên và bản thân.</p></div></div>
+</section>
+
+<section class="slide slide-quote" data-dur="8000" data-sec="III.2. Vai trò của con người" data-title="Con người là vốn quý nhất, động lực cách mạng" data-narr="Con người không chỉ là mục tiêu mà còn là vốn quý nhất, động lực quyết định thành công của cách mạng. Bác Hồ khẳng định trong bầu trời không gì quý bằng nhân dân. Nhân dân có lực lượng, trí tuệ, lòng tốt và niềm tin, là người sáng tạo ra lịch sử.">
+<div class="kicker">2. Động lực quyết định</div>
+<h2>Con người là vốn quý nhất, động lực cách mạng</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Trong bầu trời không gì quý bằng nhân dân. Trong thế giới không gì mạnh bằng sức mạnh đoàn kết của nhân dân.</div><div class="quote-src">— Hồ Chí Minh (xem Giáo trình tr. 140)</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> “Mọi việc đều do người làm ra”; “Dễ trăm lần không dân cũng chịu, khó vạn lần dân liệu cũng xong” — nhân dân là người sáng tạo chân chính ra lịch sử.</div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8300" data-sec="III.3. Xây dựng con người" data-title="“Vì lợi ích trăm năm thì phải trồng người”" data-narr="Xây dựng con người có ý nghĩa chiến lược vừa cấp bách vừa lâu dài. Hồ Chí Minh nhấn mạnh vì lợi ích trăm năm thì phải trồng người. Công việc bền bỉ này đòi hỏi trách nhiệm của Đảng, Nhà nước, các đoàn thể kết hợp cùng nỗ lực chủ động của từng cá nhân.">
+<div class="kicker">3. Ý nghĩa chiến lược</div>
+<h2>“Vì lợi ích trăm năm thì phải trồng người”</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Yêu cầu khách quan, cấp bách và lâu dài</b><span class="sub">Xây dựng con người là một trọng tâm hợp thành chiến lược phát triển đất nước, gắn chặt với chính trị, kinh tế, văn hóa, xã hội.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Sứ mệnh lâu dài của văn hóa giáo dục</b><span class="sub">“Trồng người” phải tiến hành thường xuyên suốt tiến trình lên CNXH, song song phát triển lực lượng sản xuất và quan hệ sản xuất.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Trách nhiệm chung và tính chủ động cá nhân</b><span class="sub">Là trách nhiệm của Đảng, Nhà nước, đoàn thể chính trị – xã hội kết hợp với sự chủ động rèn luyện suốt đời của mỗi người.</span></div></li></ul>
+</section>
+
+<section class="slide slide-callout" data-dur="8200" data-sec="III.3. Xây dựng con người" data-title="Muốn xây dựng CNXH, trước hết cần có con người XHCN" data-narr="Hồ Chí Minh nêu luận điểm nổi tiếng: muốn xây dựng chủ nghĩa xã hội, trước hết cần có những con người xã hội chủ nghĩa. Hai quá trình này diễn ra song song ngay từ đầu, trong đó những người tiên tiến đi trước làm gương, lôi cuốn số đông cùng tiến bộ.">
+<div class="kicker">3. Đặt ra ngay từ đầu</div>
+<h2>Muốn xây dựng CNXH, trước hết cần có con người XHCN</h2>
+<div class="callout-box"><div class="main-point">Không chờ kinh tế, văn hóa phát triển cao mới xây dựng con người; cũng không chờ xong con người rồi mới xây dựng CNXH.</div><p>Phải đặt ra ngay từ đầu và chăm lo suốt tiến trình. “Trước hết” nghĩa là cần có những con người tiêu biểu về lý tưởng, đạo đức, tác phong đi trước làm gương.</p><div class="note-foot">Trong phong trào cách mạng, cần nâng cao trình độ giác ngộ của số đông trung gian để kéo bộ phận chậm tiến cùng tiến lên.</div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8200" data-sec="III.3. Xây dựng con người" data-title="Bốn khía cạnh của con người toàn diện vừa “hồng” vừa “chuyên”" data-narr="Nội dung xây dựng con người toàn diện vừa hồng vừa chuyên gồm bốn khía cạnh chủ yếu. Đó là ý thức làm chủ tập thể, cần kiệm xây dựng và bảo vệ Tổ quốc, lòng yêu nước gắn với quốc tế trong sáng, cùng phương pháp khoa học, dân chủ, nêu gương.">
+<div class="kicker">3. Nội dung xây dựng</div>
+<h2>Bốn khía cạnh của con người toàn diện vừa “hồng” vừa “chuyên”</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Ý thức làm chủ tập thể</b><span class="sub">Có tinh thần tập thể xã hội chủ nghĩa và tư tưởng “mình vì mọi người, mọi người vì mình”.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Xây dựng và bảo vệ Tổ quốc</b><span class="sub">Cần kiệm xây dựng đất nước, hăng hái bảo vệ vững chắc Tổ quốc.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Lòng yêu nước và quốc tế trong sáng</b><span class="sub">Có lòng yêu nước nồng nàn kết hợp hài hòa với tinh thần quốc tế trong sáng.</span></div></li><li><span class="idx">4</span><div class="txt"><b>Phương pháp và phong cách tiến bộ</b><span class="sub">Có phương pháp làm việc khoa học, phong cách quần chúng, dân chủ và nêu gương.</span></div></li></ul>
+</section>
+
+<section class="slide slide-bullets" data-dur="8000" data-sec="III.3. Xây dựng con người" data-title="Bồi dưỡng đồng bộ đạo đức và năng lực thực tiễn" data-narr="Bên cạnh bản lĩnh chính trị và đạo đức cách mạng, Hồ Chí Minh đặc biệt chú trọng bồi dưỡng năng lực toàn diện cho con người. Mỗi người cần không ngừng nâng cao trí tuệ, trình độ lý luận, khoa học kỹ thuật, chuyên môn, ngoại ngữ và rèn luyện sức khỏe.">
+<div class="kicker">3. Phẩm chất và năng lực</div>
+<h2>Bồi dưỡng đồng bộ đạo đức và năng lực thực tiễn</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Nâng cao đạo đức, bản lĩnh chính trị</b><span class="sub">Xây dựng mục đích và lối sống cao đẹp, bản lĩnh chính trị vững vàng, kiên quyết quét sạch chủ nghĩa cá nhân.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Phát triển trí tuệ và chuyên môn</b><span class="sub">Chú trọng bồi dưỡng trình độ lý luận chính trị, văn hóa, khoa học – kỹ thuật, chuyên môn nghiệp vụ và ngoại ngữ.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Chăm lo thể chất và sức khỏe</b><span class="sub">Rèn luyện sức khỏe bền bỉ để có đủ thể lực, trí lực và tâm lực cống hiến cho sự nghiệp cách mạng.</span></div></li></ul>
+</section>
+
+<section class="slide slide-flow" data-dur="8300" data-sec="III.3. Xây dựng con người" data-title="Bốn phương pháp xây dựng con người" data-anim="flow" data-narr="Phương pháp xây dựng con người của Hồ Chí Minh kết hợp hài hòa bốn mũi nhọn. Tự rèn luyện gắn với nêu gương và cơ chế dân chủ, coi trọng giáo dục từ sớm, phát huy sức mạnh các phong trào thi đua, và dựa vào ý kiến dân chúng để sửa chữa cán bộ.">
+<div class="kicker">3. Phương pháp xây dựng</div>
+<h2>Bốn phương pháp xây dựng con người</h2>
+<div class="flow"><div class="f-step"><div class="f-num">Bước 1</div><h3>Tự rèn luyện &amp; Nêu gương</h3><p>“Tu thân, chính tâm”, “tiên trách kỷ, hậu trách nhân”, gắn với xây dựng cơ chế dân chủ và nêu gương người đứng đầu.</p></div><div class="f-step"><div class="f-num">Bước 2</div><h3>Biện pháp giáo dục</h3><p>Giữ vị trí hết sức quan trọng, hình thành nhân cách ngay từ tuổi mẫu giáo, tiểu học.</p></div><div class="f-step"><div class="f-num">Bước 3</div><h3>Tổ chức &amp; Phong trào</h3><p>Phát huy vai trò Đảng, chính quyền, đoàn thể qua phong trào “Thi đua yêu nước”, “Người tốt việc tốt”.</p></div><div class="f-step"><div class="f-num">Bước 4</div><h3>Dựa vào nhân dân</h3><p>Thực hiện quan điểm “dựa vào ý kiến của dân chúng mà sửa chữa cán bộ và tổ chức của ta”.</p></div></div>
+</section>
+
+<section class="slide slide-quote" data-dur="7600" data-sec="III.3. Xây dựng con người" data-title="Nhân cách phần nhiều do giáo dục mà nên" data-narr="Hồ Chí Minh khẳng định hiền dữ của con người không phải tính sẵn mà phần nhiều do giáo dục mà nên. Người ví trẻ em mẫu giáo, tiểu học như tờ giấy trắng, vẽ xanh thì xanh, vẽ đỏ thì đỏ, qua đó nhấn mạnh vai trò hàng đầu của giáo dục.">
+<div class="kicker">3. Sức mạnh của giáo dục</div>
+<h2>Nhân cách phần nhiều do giáo dục mà nên</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Hiền, dữ của con người không phải là tính sẵn. Phần nhiều do giáo dục mà nên.</div><div class="quote-src">— Hồ Chí Minh (xem Giáo trình tr. 142)</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> Các cháu mẫu giáo, tiểu học như tờ giấy trắng, vẽ xanh thì xanh, vẽ đỏ thì đỏ — khẳng định vai trò quyết định của giáo dục trong xây dựng con người.</div>
+</section>
+
+<section class="slide slide-section" data-dur="7000" data-sec="IV. Xây dựng văn hóa, đạo đức, con người Việt Nam hiện nay" data-title="Xây dựng văn hóa, đạo đức, con người Việt Nam hiện nay" data-narr="Bây giờ chúng ta đến với phần bốn lớn, vận dụng tư tưởng Hồ Chí Minh vào công cuộc xây dựng văn hóa, đạo đức, con người Việt Nam hiện nay, nhất là ý nghĩa thiết thực đối với thế hệ sinh viên.">
+<div class="sec-num">IV</div>
+<div class="kicker">Phần thứ tư</div>
+<h1>Xây dựng văn hóa, đạo đức, con người Việt Nam hiện nay</h1>
+<div class="divider"></div>
+<p class="lead">Vận dụng sáng tạo tư tưởng Hồ Chí Minh trong thời kỳ đổi mới, hội nhập quốc tế và cách mạng công nghiệp lần thứ tư.</p>
+</section>
+
+<section class="slide slide-compare" data-dur="8500" data-sec="IV. Thực trạng sau hơn 30 năm đổi mới" data-title="Thành tựu và hạn chế qua đánh giá của Đại hội XII" data-narr="Sau hơn ba mươi năm đổi mới, bên cạnh những thành tựu tích cực và lối sống năng động của đa số bạn trẻ, Đại hội mười hai thẳng thắn chỉ ra nhiều hạn chế. Văn hóa phát triển chưa tương xứng, đạo đức lối sống có mặt xuống cấp, đòi hỏi phải chấn hưng mạnh mẽ.">
+<div class="kicker">Nhìn thẳng vào thực tiễn</div>
+<h2>Thành tựu và hạn chế qua đánh giá của Đại hội XII</h2>
+<div class="compare"><div class="cmp-col"><h3>Mặt tích cực, đạt được</h3><ul><li>Đạt nhiều kết quả nhất định trong xây dựng văn hóa, đạo đức, con người.</li><li>Nền đạo đức mới đang hình thành, tạo động lực phát triển đất nước.</li><li>Phần lớn sinh viên, thanh niên vẫn giữ lối sống nhân hậu, năng động, sáng tạo, có chí lập nghiệp.</li></ul></div><div class="cmp-col alt"><h3>Hạn chế, thách thức (Đại hội XII)</h3><ul><li>Thành quả văn hóa chưa tương xứng với chính trị, kinh tế, quốc phòng.</li><li>Đạo đức, lối sống có mặt xuống cấp; suy thoái tư tưởng chính trị, quan liêu, tham nhũng gia tăng.</li><li>Môi trường văn hóa còn biểu hiện ngoại lai; một bộ phận sinh viên phai nhạt lý tưởng, sống thực dụng.</li></ul></div></div>
+</section>
+
+<section class="slide slide-timeline" data-dur="8500" data-sec="IV.1. Xây dựng và phát triển văn hóa, con người" data-title="Các mốc quan trọng về văn hóa và con người" data-anim="timeline" data-narr="Đường lối của Đảng liên tục kế thừa và phát triển tư tưởng Hồ Chí Minh qua các dấu mốc lớn. Từ nghị quyết trung ương năm khóa tám năm một nghìn chín trăm chín mươi tám, Cương lĩnh năm hai nghìn không trăm mười một, nghị quyết ba mươi ba đến Đại hội mười hai.">
+<div class="kicker">1. Đường lối của Đảng</div>
+<h2>Các mốc quan trọng về văn hóa và con người</h2>
+<div class="timeline"><div class="t-item"><div class="t-date">7/1998 (TW 5 khóa VIII)</div><div class="t-desc">Xây dựng nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc; thống nhất trong đa dạng; hệ giá trị con người thời kỳ CNH, HĐH.</div></div><div class="t-item"><div class="t-date">2011 (Cương lĩnh bổ sung)</div><div class="t-desc">Khẳng định con người là trung tâm, đồng thời là chủ thể phát triển; văn hóa thấm sâu vào đời sống, trở thành sức mạnh nội sinh.</div></div><div class="t-item"><div class="t-date">9/6/2014 (NQ 33-NQ/TW)</div><div class="t-desc">Xây dựng và phát triển văn hóa, con người Việt Nam đáp ứng yêu cầu phát triển bền vững đất nước.</div></div><div class="t-item"><div class="t-date">1/2016 (Đại hội XII)</div><div class="t-desc">Cụ thể hóa 8 nhiệm vụ trọng tâm xây dựng nền văn hóa và con người phát triển toàn diện, hướng đến Chân – Thiện – Mỹ.</div></div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8300" data-sec="IV.1. Xây dựng và phát triển văn hóa, con người" data-title="Văn hóa là sức mạnh nội sinh, con người là trung tâm" data-narr="Phương hướng xuyên suốt hiện nay là xây dựng văn hóa và con người hướng đến chân thiện mỹ, thấm nhuần tinh thần dân tộc, nhân văn, dân chủ và khoa học. Văn hóa còn thì chế độ còn, đồng thời phải coi con người vừa là trung tâm vừa là chủ thể phát triển.">
+<div class="kicker">1. Phương hướng cốt lõi</div>
+<h2>Văn hóa là sức mạnh nội sinh, con người là trung tâm</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Định hướng Chân – Thiện – Mỹ</b><span class="sub">Xây dựng văn hóa và con người phát triển toàn diện, thấm nhuần tinh thần dân tộc, nhân văn, dân chủ và khoa học.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Văn hóa còn thì chế độ còn</b><span class="sub">Văn hóa là nền tảng tinh thần vững chắc, sức mạnh nội sinh bảo đảm phát triển bền vững; xây dựng văn hóa chính trị, công bộc, ứng xử.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Trọng dụng nhân tố con người</b><span class="sub">Đổi mới căn bản giáo dục đào tạo, trọng dụng trí thức nhân tài, bảo vệ quyền con người gắn với quyền làm chủ của nhân dân.</span></div></li></ul>
+</section>
+
+<section class="slide slide-grid" data-dur="8500" data-sec="IV.1. Xây dựng và phát triển văn hóa, con người" data-title="Tám nhiệm vụ cụ thể xây dựng văn hóa, con người" data-anim="pillars" data-narr="Đại hội mười hai đề ra tám nhiệm vụ đồng bộ. Từ xây dựng con người toàn diện, môi trường văn hóa lành mạnh, xây dựng văn hóa trong chính trị và kinh tế, đến quản lý báo chí, phát triển công nghiệp văn hóa, chủ động hội nhập và nâng cao hiệu lực quản lý.">
+<div class="kicker">1. Đại hội XII của Đảng</div>
+<h2>Tám nhiệm vụ cụ thể xây dựng văn hóa, con người</h2>
+<div class="grid"><div class="card"><div class="card-tag">Nhiệm vụ 1 &amp; 2</div><h3>Con người &amp; Môi trường</h3><p>Xây dựng con người phát triển toàn diện, đẩy lùi cái xấu; xây dựng môi trường văn hóa lành mạnh, gia đình hạnh phúc.</p></div><div class="card"><div class="card-tag">Nhiệm vụ 3 &amp; 4</div><h3>Chính trị – Kinh tế &amp; Chất lượng</h3><p>Xây dựng văn hóa trong Đảng, nhà nước, kinh tế; nâng cao chất lượng các hoạt động văn hóa.</p></div><div class="card"><div class="card-tag">Nhiệm vụ 5 &amp; 6</div><h3>Báo chí &amp; Công nghiệp văn hóa</h3><p>Làm tốt quản lý báo chí, xuất bản; phát triển công nghiệp văn hóa đi đôi với hoàn thiện thị trường sản phẩm văn hóa.</p></div><div class="card"><div class="card-tag">Nhiệm vụ 7 &amp; 8</div><h3>Hội nhập &amp; Quản lý</h3><p>Chủ động hội nhập quốc tế về văn hóa, tiếp thu tinh hoa nhân loại; đổi mới lãnh đạo của Đảng và quản lý nhà nước.</p></div></div>
+</section>
+
+<section class="slide slide-callout" data-dur="8200" data-sec="IV.2. Xây dựng đạo đức cách mạng" data-title="Sức sống bền bỉ của đạo đức Hồ Chí Minh" data-narr="Đạo đức Hồ Chí Minh vừa đạt tầm vóc đại nhân, đại trí, đại dũng của một vĩ nhân, lại vừa hết sức giản dị để bất kỳ ai cũng có thể học tập. Người mãi là ngọn đèn pha chiếu rọi con đường rèn luyện, giúp mỗi người trở thành công dân tốt hơn.">
+<div class="kicker">2. Ngọn đèn pha chiếu rọi</div>
+<h2>Sức sống bền bỉ của đạo đức Hồ Chí Minh</h2>
+<div class="callout-box"><div class="main-point">Vừa là đạo đức của bậc “đại nhân, đại trí, đại dũng”, vừa là đạo đức của một người chân chính, bình thường, gần gũi ai cũng có thể học theo.</div><p>Đại tướng Võ Nguyên Giáp khẳng định Hồ Chí Minh là hiện thân của nền đạo đức cách mạng Việt Nam, mãi mãi là ngọn đèn pha chiếu rọi con đường rèn luyện đạt đến chân, thiện, mỹ.</p><div class="note-foot">Học tập và làm theo đạo đức Hồ Chí Minh là đòi hỏi tất yếu của sự nghiệp đổi mới, hội nhập và chống suy thoái trong Đảng, xã hội.</div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8300" data-sec="IV.2. Xây dựng đạo đức cách mạng" data-title="Sinh viên trả lời hai câu hỏi lớn của Bác Hồ" data-narr="Hồ Chí Minh đặc biệt kỳ vọng vào thế hệ trẻ, những người chủ tương lai và người tiếp sức cách mạng. Người đặt cho sinh viên hai câu hỏi cốt lõi là học để làm gì và học để phục vụ ai, giúp bạn trẻ xác định lý tưởng đúng và tránh lối sống thực dụng.">
+<div class="kicker">2. Sứ mệnh thế hệ trẻ</div>
+<h2>Sinh viên trả lời hai câu hỏi lớn của Bác Hồ</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Người chủ tương lai và người tiếp sức cách mạng</b><span class="sub">“Nước nhà thịnh hay suy, yếu hay mạnh một phần lớn là do các thanh niên”; thanh niên phải có cả đức lẫn tài.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Hai câu hỏi cần trả lời dứt khoát</b><span class="sub">Bác căn dặn thanh niên trí thức: “Học để làm gì? Học để phục vụ ai?” — có câu trả lời đúng mới sửa chữa được khuyết điểm.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Chống phai nhạt lý tưởng, lối sống thực dụng</b><span class="sub">Rèn luyện bản lĩnh trước mặt trái kinh tế thị trường, biết trọng danh dự, lương tâm và trách nhiệm với Tổ quốc.</span></div></li></ul>
+</section>
+
+<section class="slide slide-bullets" data-dur="8400" data-sec="IV.2. Học tập và làm theo đạo đức Hồ Chí Minh" data-title="Trung hiếu, cần kiệm, khiêm tốn và trung thực" data-narr="Học tập đạo đức Hồ Chí Minh trước hết là rèn lòng trung hiếu, khí phách thắng không kiêu, bại không nản. Tiếp đến là tu dưỡng cần, kiệm, liêm, chính, đức khiêm tốn, trung thực và ý thức trách nhiệm cao với Tổ quốc, nhân dân, gia đình và chính mình.">
+<div class="kicker">2. Nội dung rèn luyện 1 &amp; 2</div>
+<h2>Trung hiếu, cần kiệm, khiêm tốn và trung thực</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Trung với nước, hiếu với dân, kiên định lý tưởng</b><span class="sub">Rèn khí phách “thắng không kiêu, bại không nản”, “giàu sang không thể quyến rũ, nghèo khó không thể chuyển lay, uy lực không thể khuất phục”.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Cần, kiệm, liêm, chính và đức khiêm tốn</b><span class="sub">Ít lòng ham muốn vật chất; luôn chân thành, khiêm tốn, không tự mãn kiêu ngạo, “khiêm tốn, trong sạch và chính trực”.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Trung thực gắn liền với tinh thần trách nhiệm cao</b><span class="sub">Nhận rõ phải trái đúng sai, không thoái thác bổn phận; trước hết là trách nhiệm với Tổ quốc, Đảng, nhân dân, sau đó với bản thân, gia đình.</span></div></li></ul>
+</section>
+
+<section class="slide slide-bullets" data-dur="8400" data-sec="IV.2. Học tập và làm theo đạo đức Hồ Chí Minh" data-title="Tin vào nhân dân và giàu lòng nhân ái, bao dung" data-narr="Học theo Bác còn là nuôi dưỡng đức tin tuyệt đối vào sức mạnh nhân dân và sống nhân ái, khoan dung. Từ việc Bác nhịn ăn góp gạo cứu đói năm một nghìn chín trăm bốn mươi lăm đến cử chỉ tặng áo khoác cho tù binh Pháp, tình thương ấy có sức cảm hóa to lớn.">
+<div class="kicker">2. Nội dung rèn luyện 3</div>
+<h2>Tin vào nhân dân và giàu lòng nhân ái, bao dung</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Đức tin tuyệt đối vào sức mạnh nhân dân</b><span class="sub">Việc có lợi cho dân dù nhỏ cũng hết sức làm, việc có hại dù nhỏ cũng hết sức tránh; tự xem mình là công bộc của nhân dân.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Gần dân, lắng nghe mọi ý kiến</b><span class="sub">Phê phán đầu óc “quan cách mạng”; thường xuyên đi cơ sở lắng nghe đảng viên, nhân dân và cả những người không quan trọng.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Tình thương bao la, vị tha, nhân hậu</b><span class="sub">Gộp nỗi đau riêng của mỗi người thành nỗi đau của mình; nhịn ăn góp gạo cứu đói năm 1945; tặng áo khoác cho tù binh Pháp rét cóng.</span></div></li></ul>
+</section>
+
+<section class="slide slide-bullets" data-dur="8300" data-sec="IV.2. Học tập và làm theo đạo đức Hồ Chí Minh" data-title="Ý chí nghị lực phi thường và quốc tế trong sáng" data-narr="Cuối cùng, sinh viên cần học tập ở Bác ý chí nghị lực kiên cường với tinh thần muốn nên sự nghiệp lớn, tinh thần càng phải cao. Đồng thời kết hợp chặt chẽ lòng yêu nước chân chính với tinh thần quốc tế trong sáng trong bối cảnh hội nhập hôm nay.">
+<div class="kicker">2. Nội dung rèn luyện 4 &amp; 5</div>
+<h2>Ý chí nghị lực phi thường và quốc tế trong sáng</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Bình tĩnh, kiên cường vượt qua mọi gian nguy</b><span class="sub">Học tập ý chí và nghị lực tinh thần to lớn, chủ động vượt thử thách, bảo vệ chân lý: “Muốn nên sự nghiệp lớn, tinh thần càng phải cao”.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Yêu nước chân chính kết hợp quốc tế trong sáng</b><span class="sub">Hồ Chí Minh vừa là nhà yêu nước vĩ đại, vừa là chiến sĩ kiên cường của phong trào cộng sản và giải phóng dân tộc thế kỷ XX.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Sứ mệnh của thanh niên, sinh viên hội nhập</b><span class="sub">Đoàn kết thành một khối, trau dồi đạo đức làm chủ đất nước, góp phần xứng đáng vào sự nghiệp tiến bộ của nhân dân thế giới.</span></div></li></ul>
+</section>
+
+<section class="slide slide-grid" data-dur="8000" data-sec="Tổng kết Chương VI" data-title="Kiềng ba chân Văn hóa – Đạo đức – Con người" data-anim="pillars" data-narr="Tổng kết lại chương sáu, văn hóa, đạo đức và con người hợp thành thế kiềng ba chân vững chắc. Văn hóa là nền tảng tinh thần soi đường, đạo đức là cái gốc của người cách mạng, và con người vừa là mục tiêu tối thượng vừa là động lực quyết định.">
+<div class="kicker">Hệ thống hóa kiến thức</div>
+<h2>Kiềng ba chân Văn hóa – Đạo đức – Con người</h2>
+<div class="grid"><div class="card"><div class="card-tag">Văn hóa</div><h3>Nền tảng tinh thần</h3><p>Vừa là mục tiêu, động lực, vừa là mặt trận; giữ vững bản sắc dân tộc làm gốc để tiếp thu tinh hoa nhân loại.</p></div><div class="card"><div class="card-tag">Đạo đức</div><h3>Cái gốc người cách mạng</h3><p>Gắn liền bốn chuẩn mực và ba nguyên tắc: nói đi đôi với làm, xây đi đôi với chống, tu dưỡng suốt đời.</p></div><div class="card"><div class="card-tag">Con người</div><h3>Mục tiêu và động lực</h3><p>Con người lịch sử cụ thể là chiến lược số một; “trồng người” toàn diện vừa “hồng” vừa “chuyên”.</p></div></div>
+</section>
+
+<section class="slide slide-flow" data-dur="8400" data-sec="Tổng kết toàn giáo trình" data-title="Hệ thống toàn bộ Giáo trình Tư tưởng Hồ Chí Minh" data-anim="flow" data-narr="Nhìn lại toàn bộ sáu chương của giáo trình, ta thấy một mạch lý luận liền lạc. Từ cơ sở hình thành đến độc lập dân tộc gắn liền chủ nghĩa xã hội, xây dựng Đảng, Nhà nước, khối đại đoàn kết, và khép lại bằng chiều sâu văn hóa, đạo đức, con người.">
+<div class="kicker">Nhìn lại hành trình 6 chương</div>
+<h2>Hệ thống toàn bộ Giáo trình Tư tưởng Hồ Chí Minh</h2>
+<p>Sáu chương tạo nên một chỉnh thể lý luận thống nhất, soi đường cho cách mạng Việt Nam.</p>
+<div class="flow"><div class="f-step"><div class="f-num">Bước 1</div><h3>Chương I &amp; II</h3><p>Khái niệm, đối tượng, phương pháp và cơ sở, quá trình hình thành, phát triển tư tưởng.</p></div><div class="f-step"><div class="f-num">Bước 2</div><h3>Chương III</h3><p>Độc lập dân tộc gắn liền với chủ nghĩa xã hội — sợi chỉ đỏ xuyên suốt.</p></div><div class="f-step"><div class="f-num">Bước 3</div><h3>Chương IV &amp; V</h3><p>Đảng Cộng sản, Nhà nước của dân, do dân, vì dân và đại đoàn kết toàn dân tộc, đoàn kết quốc tế.</p></div><div class="f-step"><div class="f-num">Bước 4</div><h3>Chương VI</h3><p>Văn hóa, đạo đức, con người — chiều sâu nhân văn và sức mạnh nội sinh bền vững.</p></div></div>
+</section>
+
+<section class="slide slide-callout" data-dur="8200" data-sec="Lời kết" data-title="Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh" data-narr="Khép lại chương sáu cũng là khép lại trọn bộ giáo trình Tư tưởng Hồ Chí Minh. Chúc các bạn sinh viên luôn vững lý tưởng, bền ý chí, thi đua học tập và rèn luyện để góp phần đưa đất nước sánh vai với các cường quốc năm châu. Cảm ơn bạn đã đồng hành.">
+<div class="kicker">Hành trang sinh viên Việt Nam</div>
+<h2>Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh</h2>
+<div class="callout-box"><div class="main-point">Sinh viên Việt Nam quyết tâm thi đua học tập, rèn luyện vì ngày mai lập nghiệp, xây dựng đất nước giàu mạnh, văn minh.</div><p>Hãy biến mỗi trang lý luận thành hành động cụ thể hằng ngày: học tập sáng tạo, sống trung thực, nhân ái, có trách nhiệm với gia đình, cộng đồng và Tổ quốc.</p><div class="note-foot">Để đất nước ta ngày càng đàng hoàng hơn, to đẹp hơn, sánh vai với các cường quốc năm châu như Bác Hồ hằng mong muốn. Cảm ơn bạn đã theo dõi trọn bộ 6 chương!</div></div>
+</section>
+</div>
+<div id="ctrl">
+  <button id="prev" aria-label="Slide trước" title="Slide trước (←)">◀</button>
+  <button id="play" aria-label="Phát hoặc dừng" title="Phát / Tạm dừng (Space)">❚❚</button>
+  <button id="next" aria-label="Slide sau" title="Slide sau (→)">▶</button>
+  <div id="prog-wrap" title="Bấm để chuyển nhanh theo tiến độ">
+    <div id="prog-total"><div id="fill-total"></div></div>
+    <div id="prog"><div id="fill"></div></div>
+  </div>
+  <div id="num"></div>
+  <button id="mute" aria-label="Bật hoặc tắt giọng đọc" title="Bật / Tắt giọng đọc">🔊</button>
+  <button id="toc-btn" aria-label="Danh sách slide" title="Mục lục slide">☰</button>
+</div>
+<div id="drawer" aria-hidden="true">
+  <div id="drawer-head">
+    <span>Mục lục slide (66 slide)</span>
+    <button id="drawer-close" aria-label="Đóng mục lục">✕</button>
+  </div>
+  <div id="drawer-list"></div>
+</div>
+<div id="start">
+  <span class="hero-badge">CHƯƠNG VI • TƯ TƯỞNG HỒ CHÍ MINH • 66 SLIDE</span>
+  <h1>Chương VI: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người</h1>
+  <p>Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&amp;ĐT, 2019) — Văn hóa soi đường, đạo đức là gốc, con người là mục tiêu và động lực của sự nghiệp cách mạng.</p>
+  <button id="go">Bắt đầu xem</button>
+  <p class="cap">Video có giọng đọc tiếng Việt dùng giọng có sẵn trên trình duyệt hoặc thiết bị của bạn. Bật loa trước khi xem.</p>
+</div>
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var LANG='vi-VN';
+var PHON={"unesco": "u nét cô", "asean": "a xê an", "wto": "vê kép tê ô", "nato": "na tô", "c. mác": "các mác", "ph. ăngghen": "ăng ghen", "v.i. lênin": "lê nin", "mác - lênin": "mác lê nin", "mác-lênin": "mác lê nin"};
+var ANIMS={
+  timeline:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.t-item');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},450+i*1400)});
+  },
+  flow:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.f-step');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},450+i*1300)});
+  },
+  pillars:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.card');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},400+i*1200)});
+  }
+};
+
+var cur=0,playing=false,started=false,speechDone=true,muted=false,tok=0,t0=0,elapsed=0,timers=[],audio=null;
+var synth=window.speechSynthesis,voice=null,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pickVoice(){
+  if(!synth)return;
+  var v=synth.getVoices();
+  voice=null;
+  for(var i=0;i<v.length;i++){
+    if(v[i].lang&&v[i].lang.toLowerCase().indexOf(LANG.slice(0,2).toLowerCase())===0){voice=v[i];break}
+  }
+}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function dur(i){return +slides[i].dataset.dur||7000}
+var keys=Object.keys(PHON).sort(function(a,b){return b.length-a.length}),re=null;
+if(keys.length)re=new RegExp('(?<![\\p{L}\\p{N}])('+keys.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')(?![\\p{L}\\p{N}])','giu');
+function phonetic(t){return re?t.replace(re,function(w){return PHON[w.toLowerCase()]||w}):t}
+
+/* Build drawer index */
+var dList=document.getElementById('drawer-list');
+var dItems=[];
+slides.forEach(function(s,i){
+  var btn=document.createElement('button');
+  btn.className='d-item';
+  var title=s.dataset.title||('Slide '+(i+1));
+  btn.innerHTML='<span class="d-n">'+(i+1)+'</span><span>'+title+'</span>';
+  btn.onclick=function(){closeDrawer();show(i)};
+  dList.appendChild(btn);
+  dItems.push(btn);
+});
+function closeDrawer(){
+  var d=document.getElementById('drawer');
+  d.classList.remove('open');
+  d.setAttribute('aria-hidden','true');
+}
+
+function speak(){
+  speechDone=true;tok++;
+  if(audio){audio.pause();audio=null}
+  if(synth)synth.cancel();
+  if(!started||muted)return;
+  var s=slides[cur],mine=tok;
+  function fin(){if(tok===mine)speechDone=true}
+  if(s.dataset.audio){
+    audio=new Audio(s.dataset.audio);speechDone=false;audio.onended=fin;audio.onerror=fin;
+    if(playing)audio.play().catch(fin);
+    return;
+  }
+  if(!synth||!s.dataset.narr)return;
+  var u=new SpeechSynthesisUtterance(phonetic(s.dataset.narr));
+  u.lang=LANG;if(voice)u.voice=voice;u.rate=.98;
+  speechDone=false;u.onend=u.onerror=fin;
+  synth.speak(u);
+  if(!playing)synth.pause();
+}
+function show(n){
+  cur=(n+slides.length)%slides.length;
+  slides.forEach(function(s,i){s.classList.toggle('on',i===cur)});
+  dItems.forEach(function(b,i){b.classList.toggle('active',i===cur)});
+  timers.forEach(clearTimeout);timers=[];
+  elapsed=0;t0=performance.now();
+  document.getElementById('num').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('fill-total').style.width=((cur+1)/slides.length*100)+'%';
+  var sec=slides[cur].dataset.sec;
+  if(sec)document.getElementById('crumb').textContent=sec;
+  var a=slides[cur].dataset.anim;if(a&&ANIMS[a])ANIMS[a](later,reduce);
+  speak();
+}
+function setPlay(){document.getElementById('play').textContent=playing?'❚❚':'▶'}
+function tick(now){
+  if(playing){
+    elapsed+=now-t0;
+    if(elapsed>=dur(cur)&&speechDone){
+      if(cur<slides.length-1)show(cur+1);
+      else{playing=false;setPlay()}
+    }
+  }
+  t0=now;
+  document.getElementById('fill').style.width=Math.min(100,elapsed/dur(cur)*100)+'%';
+  requestAnimationFrame(tick);
+}
+document.getElementById('play').onclick=function(){
+  if(!started)return;
+  if(!playing&&cur===slides.length-1&&elapsed>=dur(cur)&&speechDone){playing=true;setPlay();show(0);return}
+  playing=!playing;setPlay();
+  if(audio){if(playing)audio.play();else audio.pause()}
+  else if(synth&&!muted){if(playing)synth.resume();else synth.pause()}
+};
+document.getElementById('mute').onclick=function(){
+  muted=!muted;this.textContent=muted?'🔇':'🔊';
+  if(muted){if(synth)synth.cancel();if(audio)audio.pause();speechDone=true;tok++}else speak();
+};
+document.getElementById('prev').onclick=function(){show(cur-1)};
+document.getElementById('next').onclick=function(){show(cur+1)};
+document.getElementById('go').onclick=function(){
+  started=true;playing=true;setPlay();
+  document.getElementById('start').style.display='none';show(0);
+};
+document.getElementById('toc-btn').onclick=function(){
+  var d=document.getElementById('drawer');
+  var open=!d.classList.contains('open');
+  d.classList.toggle('open',open);
+  d.setAttribute('aria-hidden',open?'false':'true');
+  if(open&&dItems[cur])dItems[cur].scrollIntoView({block:'center'});
+};
+document.getElementById('drawer-close').onclick=closeDrawer;
+document.getElementById('prog-wrap').onclick=function(e){
+  var r=this.getBoundingClientRect();
+  var idx=Math.floor((e.clientX-r.left)/r.width*slides.length);
+  idx=Math.max(0,Math.min(slides.length-1,idx));
+  show(idx);
+};
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeDrawer();
+  else if(e.key==='ArrowRight')show(cur+1);
+  else if(e.key==='ArrowLeft')show(cur-1);
+  else if(e.key===' '&&started){e.preventDefault();document.getElementById('play').click()}
+});
+show(0);setPlay();t0=performance.now();requestAnimationFrame(tick);
+document.getElementById('go').focus();
+})();
+</script>
+</body>
+</html>

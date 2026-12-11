@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chương I: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập môn Tư tưởng Hồ Chí Minh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F4EC;
+  --panel:#FFFDF8;
+  --panel-alt:#F1EADF;
+  --ink:#1C1917;
+  --muted:#57534E;
+  --accent:#A8201A;
+  --accent-soft:rgba(168,32,26,.10);
+  --gold:#B8862D;
+  --gold-soft:rgba(184,134,45,.14);
+  --line:#DFD6C5;
+  --shadow:0 8px 28px rgba(28,25,23,.06);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121110;
+    --panel:#1C1A18;
+    --panel-alt:#24211E;
+    --ink:#F3EFE6;
+    --muted:#A8A29E;
+    --accent:#E0483E;
+    --accent-soft:rgba(224,72,62,.16);
+    --gold:#E3B353;
+    --gold-soft:rgba(227,179,83,.16);
+    --line:#312D28;
+    --shadow:0 10px 32px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121110;
+  --panel:#1C1A18;
+  --panel-alt:#24211E;
+  --ink:#F3EFE6;
+  --muted:#A8A29E;
+  --accent:#E0483E;
+  --accent-soft:rgba(224,72,62,.16);
+  --gold:#E3B353;
+  --gold-soft:rgba(227,179,83,.16);
+  --line:#312D28;
+  --shadow:0 10px 32px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 5vw;
+  border-bottom:1px solid var(--line);
+  background:var(--panel);
+  font-size:13px;
+  color:var(--muted);
+  flex-shrink:0;
+}
+#topbar .ch-tag{
+  font-weight:700;
+  color:var(--accent);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+#topbar .sec-crumb{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-weight:500;
+}
+#stage{
+  flex:1;
+  position:relative;
+  min-height:0;
+  overflow:hidden;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  padding:4vh 6vw;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  gap:2.2vh;
+  max-width:1140px;
+  margin:0 auto;
+  width:100%;
+  overflow-y:auto;
+}
+.slide.on{
+  display:flex;
+  animation:fadeSlide .38s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:clamp(12px,1.3vw,14px);
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.kicker::before{
+  content:"";
+  width:22px;
+  height:2px;
+  background:var(--gold);
+  display:inline-block;
+}
+h1,h2,.serif{
+  font-family:"Playfair Display",Georgia,serif;
+  margin:0;
+  color:var(--ink);
+}
+h1{
+  font-size:clamp(30px,5.2vw,60px);
+  line-height:1.14;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+h2{
+  font-size:clamp(24px,3.6vw,42px);
+  line-height:1.18;
+  font-weight:700;
+}
+h3{
+  font-size:clamp(16px,2vw,21px);
+  line-height:1.3;
+  margin:0 0 6px;
+  font-weight:700;
+  color:var(--ink);
+}
+p,li{
+  font-size:clamp(15px,1.9vw,21px);
+  line-height:1.58;
+  margin:0;
+  color:var(--muted);
+}
+p b,li b,strong{color:var(--ink);font-weight:700}
+.lead{
+  font-size:clamp(17px,2.2vw,24px);
+  line-height:1.5;
+  color:var(--ink);
+  max-width:40em;
+}
+.divider{
+  width:72px;
+  height:4px;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),var(--gold));
+}
+/* Hero slide */
+.slide-hero{
+  align-items:flex-start;
+  gap:2.6vh;
+}
+.hero-badge{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:700;
+  font-size:clamp(12px,1.4vw,15px);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:6px;
+}
+.pill{
+  padding:6px 12px;
+  border-radius:8px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  font-size:clamp(12px,1.4vw,14px);
+  color:var(--muted);
+  font-weight:500;
+}
+/* Section divider slide */
+.slide-section{
+  position:absolute;
+  align-items:flex-start;
+}
+.sec-num{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(54px,10vw,120px);
+  font-weight:800;
+  line-height:.9;
+  color:var(--gold-soft);
+  -webkit-text-stroke:1.5px var(--gold);
+  user-select:none;
+}
+/* Bullet list */
+.blist{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:1.5vh;
+}
+.blist li{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:10px;
+  padding:1.6vh 1.8vw;
+  box-shadow:var(--shadow);
+  transition:transform .3s ease,border-color .3s ease,opacity .3s ease;
+}
+.blist li .idx{
+  flex-shrink:0;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:14px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:2px;
+}
+.blist li .txt{flex:1;color:var(--ink)}
+.blist li .sub{display:block;font-size:.88em;color:var(--muted);margin-top:3px}
+/* Grid cards */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:2vh 1.8vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.card.lit{
+  border-color:var(--accent);
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(168,32,26,.14);
+}
+.card-tag{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.card p{font-size:clamp(14px,1.6vw,18px);line-height:1.5}
+/* Compare 2-col */
+.compare{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+}
+.cmp-col{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-top:4px solid var(--accent);
+  border-radius:12px;
+  padding:2.2vh 2vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.cmp-col.alt{border-top-color:var(--gold)}
+.cmp-col ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.cmp-col li{font-size:clamp(14px,1.65vw,18px);color:var(--ink)}
+/* Quote card */
+.quote-box{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:6px solid var(--accent);
+  border-radius:14px;
+  padding:3vh 3vw;
+  box-shadow:var(--shadow);
+  position:relative;
+}
+.quote-mark{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:56px;
+  line-height:.6;
+  color:var(--gold);
+  margin-bottom:8px;
+}
+.quote-text{
+  font-family:"Playfair Display",Georgia,serif;
+  font-style:italic;
+  font-size:clamp(19px,2.7vw,30px);
+  line-height:1.45;
+  color:var(--ink);
+}
+.quote-src{
+  margin-top:14px;
+  font-size:clamp(13px,1.4vw,16px);
+  font-weight:600;
+  color:var(--accent);
+}
+.takeaway{
+  background:var(--gold-soft);
+  border:1px solid var(--gold);
+  border-radius:10px;
+  padding:1.4vh 1.8vw;
+  font-size:clamp(14px,1.7vw,18px);
+  color:var(--ink);
+}
+/* Timeline */
+.timeline{
+  display:grid;
+  gap:12px;
+}
+.t-item{
+  display:grid;
+  grid-template-columns:minmax(95px,150px) 1fr;
+  gap:14px;
+  align-items:start;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:1.4vh 1.6vw;
+  transition:border-color .35s ease,background .35s ease,transform .35s ease;
+}
+.t-item.lit{
+  border-color:var(--accent);
+  background:var(--panel-alt);
+  transform:translateX(4px);
+}
+.t-date{
+  font-weight:800;
+  font-size:clamp(14px,1.6vw,18px);
+  color:var(--accent);
+}
+.t-desc{font-size:clamp(14px,1.65vw,18px);color:var(--ink)}
+/* Flow chain */
+.flow{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  gap:10px;
+}
+.f-step{
+  flex:1 1 180px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:1.8vh 1.5vw;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  position:relative;
+  transition:border-color .35s ease,transform .35s ease,box-shadow .35s ease;
+}
+.f-step.lit{
+  border-color:var(--accent);
+  transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(168,32,26,.14);
+}
+.f-num{
+  font-size:12px;
+  font-weight:800;
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.f-step p{font-size:clamp(13px,1.5vw,17px)}
+/* Callout */
+.callout-box{
+  background:linear-gradient(135deg,var(--panel) 0%,var(--panel-alt) 100%);
+  border:1.5px solid var(--gold);
+  border-radius:14px;
+  padding:2.6vh 2.6vw;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.callout-box .main-point{
+  font-size:clamp(18px,2.3vw,26px);
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.42;
+}
+.note-foot{
+  font-size:clamp(13px,1.5vw,16px);
+  color:var(--muted);
+  border-top:1px dashed var(--line);
+  padding-top:10px;
+}
+/* Controls */
+#ctrl{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 4vw calc(10px + env(safe-area-inset-bottom,0px));
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  flex-shrink:0;
+}
+#ctrl button{
+  background:none;
+  border:1px solid var(--line);
+  color:var(--ink);
+  border-radius:8px;
+  min-width:40px;
+  height:36px;
+  font-size:15px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 8px;
+  transition:background .15s ease,border-color .15s ease;
+}
+#ctrl button:hover{background:var(--panel-alt);border-color:var(--gold)}
+#ctrl button:focus-visible,#start button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#prog-wrap{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  cursor:pointer;
+}
+#prog-total{
+  height:5px;
+  background:var(--line);
+  border-radius:3px;
+  overflow:hidden;
+}
+#fill-total{
+  height:100%;
+  width:0;
+  background:var(--accent);
+  transition:width .25s ease;
+}
+#prog{
+  height:4px;
+  background:var(--line);
+  border-radius:2px;
+  overflow:hidden;
+}
+#fill{
+  height:100%;
+  width:0;
+  background:var(--gold);
+}
+#num{
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+  min-width:56px;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+/* Start overlay */
+#start{
+  position:fixed;
+  inset:0;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2.2vh;
+  z-index:20;
+  text-align:center;
+  padding:0 7vw;
+}
+#start .hero-badge{margin-bottom:-6px}
+#start h1{max-width:18em}
+#start p{max-width:34em}
+#start button{
+  font:inherit;
+  font-weight:700;
+  font-size:19px;
+  padding:14px 32px;
+  border-radius:10px;
+  border:0;
+  background:var(--accent);
+  color:#FFFDF8;
+  cursor:pointer;
+  box-shadow:0 8px 24px rgba(168,32,26,.28);
+  transition:transform .15s ease,filter .15s ease;
+}
+#start button:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.cap{font-size:clamp(12px,1.4vw,15px);color:var(--muted)}
+/* Slide drawer */
+#drawer{
+  position:fixed;
+  top:0;
+  right:0;
+  bottom:0;
+  width:min(380px,90vw);
+  background:var(--panel);
+  border-left:1px solid var(--line);
+  box-shadow:-12px 0 36px rgba(0,0,0,.22);
+  z-index:30;
+  display:none;
+  flex-direction:column;
+}
+#drawer.open{display:flex}
+#drawer-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 18px;
+  border-bottom:1px solid var(--line);
+  font-weight:700;
+}
+#drawer-head button{
+  background:none;
+  border:1px solid var(--line);
+  color:var(--ink);
+  border-radius:6px;
+  width:32px;
+  height:32px;
+  cursor:pointer;
+}
+#drawer-list{
+  flex:1;
+  overflow-y:auto;
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.d-item{
+  text-align:left;
+  background:none;
+  border:1px solid transparent;
+  border-radius:8px;
+  padding:8px 10px;
+  color:var(--ink);
+  font:inherit;
+  font-size:13px;
+  cursor:pointer;
+  display:flex;
+  gap:8px;
+  align-items:baseline;
+}
+.d-item:hover{background:var(--panel-alt)}
+.d-item.active{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+.d-item .d-n{color:var(--accent);font-weight:700;min-width:24px;font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+  .t-item{grid-template-columns:1fr;gap:4px}
+  #topbar .sec-crumb{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <span class="ch-tag">CHƯƠNG I • TƯ TƯỞNG HỒ CHÍ MINH</span>
+  <span class="sec-crumb" id="crumb">Chương I: Khái niệm, đối tượng, phương pháp &amp; ý nghĩa</span>
+</div>
+<div id="stage">
+<section class="slide slide-hero" data-dur="7500" data-sec="Mở đầu chương" data-title="Chương I: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập" data-narr="Chào mừng bạn đến với bài giảng video Chương một môn Tư tưởng Hồ Chí Minh. Chương nhập môn này trình bày bốn nội dung nền tảng, gồm khái niệm, đối tượng nghiên cứu, phương pháp nghiên cứu và ý nghĩa học tập môn học.">
+<span class="hero-badge">GIÁO TRÌNH BỘ GD&amp;ĐT • 2019</span>
+<h1>Chương I: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập</h1>
+<div class="divider"></div>
+<p class="lead">Môn học Tư tưởng Hồ Chí Minh — Dành cho bậc đại học hệ không chuyên lý luận chính trị.</p>
+<div class="hero-meta"><span class="pill">I. Khái niệm</span><span class="pill">II. Đối tượng nghiên cứu</span><span class="pill">III. Phương pháp nghiên cứu</span><span class="pill">IV. Ý nghĩa học tập</span></div>
+</section>
+
+<section class="slide slide-grid" data-dur="8000" data-sec="Mở đầu chương" data-title="Bốn trụ cột nội dung của Chương I" data-anim="pillars" data-narr="Chương một gồm bốn trụ cột lớn. Phần một làm rõ khái niệm và quá trình nhận thức của Đảng. Phần hai xác định đối tượng nghiên cứu. Phần ba trình bày phương pháp nghiên cứu. Phần bốn phân tích ý nghĩa học tập môn học.">
+<div class="kicker">BỐ CỤC CHƯƠNG I</div>
+<h2>Bốn trụ cột nội dung của Chương I</h2>
+<p>Toàn bộ Chương I được tổ chức chặt chẽ thành bốn phần nối tiếp nhau:</p>
+<div class="grid"><div class="card"><div class="card-tag">Phần I</div><h3>Khái niệm Tư tưởng Hồ Chí Minh</h3><p>Định nghĩa Đại hội XI (2011), ba trụ cột nội hàm và quá trình nhận thức của Đảng.</p></div><div class="card"><div class="card-tag">Phần II</div><h3>Đối tượng nghiên cứu</h3><p>Hệ thống quan điểm trong di sản Hồ Chí Minh và quá trình hiện thực hóa trong thực tiễn.</p></div><div class="card"><div class="card-tag">Phần III</div><h3>Phương pháp nghiên cứu</h3><p>Năm nguyên tắc phương pháp luận và các phương pháp nghiên cứu cụ thể.</p></div><div class="card"><div class="card-tag">Phần IV</div><h3>Ý nghĩa học tập môn học</h3><p>Nâng cao tư duy lý luận, rèn đạo đức cách mạng và xây dựng phong cách công tác.</p></div></div>
+</section>
+
+<section class="slide slide-grid" data-dur="8000" data-sec="Mục tiêu chương" data-title="Ba mục tiêu cốt lõi cần đạt được" data-anim="pillars" data-narr="Học xong chương này, sinh viên cần đạt ba mục tiêu. Về kiến thức, nắm vững những vấn đề nhập môn cơ bản. Về kỹ năng, bước đầu biết phân tích lý luận và thực tiễn. Về tư tưởng, thêm tin tưởng vào Đảng và chế độ xã hội chủ nghĩa.">
+<div class="kicker">MỤC TIÊU HỌC TẬP</div>
+<h2>Ba mục tiêu cốt lõi cần đạt được</h2>
+<div class="grid"><div class="card"><div class="card-tag">Về kiến thức</div><h3>Nắm vững kiến thức nhập môn</h3><p>Trang bị cho sinh viên những kiến thức cơ bản về các vấn đề chung của môn học Tư tưởng Hồ Chí Minh.</p></div><div class="card"><div class="card-tag">Về kỹ năng</div><h3>Tư duy và kỹ năng phân tích</h3><p>Bước đầu hình thành tư duy và kỹ năng đúng đắn khi phân tích lý luận và thực tiễn đời sống.</p></div><div class="card"><div class="card-tag">Về tư tưởng</div><h3>Củng cố niềm tin và lý tưởng</h3><p>Thấy rõ vai trò của Hồ Chí Minh, thêm tin tưởng vào chế độ xã hội chủ nghĩa và sự lãnh đạo của Đảng.</p></div></div>
+</section>
+
+<section class="slide slide-callout" data-dur="7500" data-sec="Mục tiêu chương" data-title="Nền móng cho toàn bộ 6 chương giáo trình" data-narr="Chương một đóng vai trò nền móng cho toàn bộ sáu chương giáo trình. Khi nắm vững khái niệm và phương pháp luận ngay từ đầu, bạn sẽ dễ dàng tiếp cận cơ sở hình thành và các chuyên đề lý luận ở những chương tiếp theo.">
+<div class="kicker">VỊ TRÍ CỦA CHƯƠNG I</div>
+<h2>Nền móng cho toàn bộ 6 chương giáo trình</h2>
+<div class="callout-box"><div class="main-point">Hiểu đúng Chương I là chìa khóa để tiếp cận sâu sắc cơ sở hình thành (Chương II) và các nội dung cốt lõi (Chương III đến Chương VI).</div><p>Không chỉ cung cấp định nghĩa, Chương I trang bị lăng kính phương pháp luận đúng đắn để đọc hiểu di sản Hồ Chí Minh một cách khoa học, khách quan và gắn liền thực tiễn.</p><div class="note-foot">Ghi nhớ: Mục tiêu tư tưởng còn góp phần tiếp thêm sức mạnh về ý chí và hành động phấn đấu cho lý tưởng cách mạng.</div></div>
+</section>
+
+<section class="slide slide-section" data-dur="6800" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Khái niệm Tư tưởng Hồ Chí Minh" data-narr="Bây giờ chúng ta bước vào phần một lớn, Khái niệm Tư tưởng Hồ Chí Minh. Trong phần này, chúng ta sẽ tìm hiểu định nghĩa chính thức tại Đại hội mười một, phân tích nội hàm và theo dõi quá trình nhận thức của Đảng.">
+<div class="sec-num">I</div>
+<div class="kicker">PHẦN THỨ NHẤT</div>
+<h1>Khái niệm Tư tưởng Hồ Chí Minh</h1>
+<div class="divider"></div>
+<p class="lead">Phân tích định nghĩa chính thức tại Đại hội XI (2011), quá trình nhận thức của Đảng Cộng sản Việt Nam và sự tôn vinh quốc tế.</p>
+</section>
+
+<section class="slide slide-quote" data-dur="8500" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Khái niệm tại Đại hội đại biểu toàn quốc lần thứ XI (2011)" data-narr="Tại Đại hội mười một năm hai nghìn không trăm mười một, Đảng ta nêu rõ khái niệm Tư tưởng Hồ Chí Minh. Đó là hệ thống quan điểm toàn diện, sâu sắc về cách mạng Việt Nam, vận dụng sáng tạo chủ nghĩa Mác Lênin và tinh hoa dân tộc, nhân loại.">
+<div class="kicker">ĐỊNH NGHĨA CHÍNH THỨC</div>
+<h2>Khái niệm tại Đại hội đại biểu toàn quốc lần thứ XI (2011)</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Tư tưởng Hồ Chí Minh là một hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của cách mạng Việt Nam, kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác - Lênin vào điều kiện cụ thể của nước ta, kế thừa và phát triển các giá trị truyền thống tốt đẹp của dân tộc, tiếp thu tinh hoa văn hóa nhân loại; là tài sản tinh thần vô cùng to lớn và quý giá của Đảng và dân tộc ta, mãi mãi soi đường cho sự nghiệp cách mạng của nhân dân ta giành thắng lợi.</div><div class="quote-src">— Đảng Cộng sản Việt Nam: Văn kiện Đại hội đại biểu toàn quốc lần thứ XI (2011), tr. 88</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> Đây là khái niệm chuẩn mực, đầy đủ nhất và thường xuyên xuất hiện trong đề thi.</div>
+</section>
+
+<section class="slide slide-grid" data-dur="8000" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Ba phương diện cốt lõi trong khái niệm Đại hội XI" data-anim="pillars" data-narr="Khái niệm tại Đại hội mười một bao hàm ba phương diện cốt lõi. Một là bản chất khoa học, cách mạng và nội dung cơ bản. Hai là ba nguồn gốc hình thành. Ba là ý nghĩa to lớn đối với Đảng và sự nghiệp cách mạng Việt Nam.">
+<div class="kicker">CẤU TRÚC KHÁI NIỆM</div>
+<h2>Ba phương diện cốt lõi trong khái niệm Đại hội XI</h2>
+<p>Khái niệm trên chỉ rõ ba phương diện cơ bản của Tư tưởng Hồ Chí Minh:</p>
+<div class="grid"><div class="card"><div class="card-tag">Một là</div><h3>Bản chất &amp; nội dung cơ bản</h3><p>Nêu rõ bản chất khoa học, cách mạng và hệ thống quan điểm phản ánh quy luật của cách mạng Việt Nam.</p></div><div class="card"><div class="card-tag">Hai là</div><h3>Cơ sở hình thành</h3><p>Khẳng định ba nguồn gốc: chủ nghĩa Mác - Lênin, giá trị truyền thống dân tộc và tinh hoa văn hóa nhân loại.</p></div><div class="card"><div class="card-tag">Ba là</div><h3>Ý nghĩa &amp; giá trị lịch sử</h3><p>Là tài sản tinh thần vô giá, cùng chủ nghĩa Mác - Lênin làm nền tảng tư tưởng và kim chỉ nam cho hành động.</p></div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="7800" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Bản chất khoa học, cách mạng và mục tiêu cách mạng" data-narr="Phân tích phương diện thứ nhất, khái niệm làm rõ bản chất khoa học và cách mạng của Tư tưởng Hồ Chí Minh. Đó là hệ thống quan điểm phản ánh quy luật cách mạng Việt Nam, hướng tới mục tiêu đất nước hòa bình, thống nhất, độc lập, dân chủ và giàu mạnh.">
+<div class="kicker">PHÂN TÍCH NỘI HÀM (1/2)</div>
+<h2>Bản chất khoa học, cách mạng và mục tiêu cách mạng</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Hệ thống quan điểm có tính quy luật</b><span class="sub">Toàn diện và sâu sắc về những vấn đề cơ bản, phản ánh các quy luật vận động của cách mạng Việt Nam.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Mục tiêu cao cả của dân tộc</b><span class="sub">Xây dựng một nước Việt Nam hòa bình, thống nhất, độc lập, dân chủ và giàu mạnh.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Đóng góp cho cách mạng thế giới</b><span class="sub">Gắn mục tiêu phát triển của dân tộc với sự nghiệp đấu tranh tiến bộ chung của nhân loại.</span></div></li></ul>
+</section>
+
+<section class="slide slide-bullets" data-dur="8500" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Con đường, lực lượng và phương pháp cách mạng" data-narr="Để đạt mục tiêu đó, con đường duy nhất là độc lập dân tộc gắn liền với chủ nghĩa xã hội. Cách mạng do Đảng lãnh đạo, Nhà nước quản lý, lực lượng là toàn dân yêu nước, đồng thời kết hợp sức mạnh dân tộc với sức mạnh thời đại.">
+<div class="kicker">PHÂN TÍCH NỘI HÀM (2/2)</div>
+<h2>Con đường, lực lượng và phương pháp cách mạng</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Con đường phát triển tất yếu</b><span class="sub">Độc lập dân tộc gắn liền với chủ nghĩa xã hội, đúng theo lý luận Mác - Lênin.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Vai trò lãnh đạo và quản lý</b><span class="sub">Khẳng định sự lãnh đạo của Đảng Cộng sản Việt Nam và sự quản lý của Nhà nước cách mạng.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Lực lượng và con người cách mạng</b><span class="sub">Toàn thể nhân dân Việt Nam yêu nước; xây dựng con người có năng lực và phẩm chất đạo đức cách mạng.</span></div></li><li><span class="idx">4</span><div class="txt"><b>Kết hợp sức mạnh và phương pháp</b><span class="sub">Kết hợp sức mạnh dân tộc với sức mạnh thời đại trên cơ sở hòa bình, hợp tác, hữu nghị; với phương pháp cách mạng phù hợp.</span></div></li></ul>
+</section>
+
+<section class="slide slide-grid" data-dur="8000" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Ba nguồn gốc hình thành Tư tưởng Hồ Chí Minh" data-anim="pillars" data-narr="Phương diện thứ hai nêu rõ ba cơ sở hình thành Tư tưởng Hồ Chí Minh. Trong đó, chủ nghĩa Mác Lênin là giá trị cơ bản nhất. Đồng thời, Người kế thừa truyền thống tốt đẹp của dân tộc và tiếp thu có chọn lọc tinh hoa văn hóa nhân loại.">
+<div class="kicker">PHÂN TÍCH CƠ SỞ HÌNH THÀNH</div>
+<h2>Ba nguồn gốc hình thành Tư tưởng Hồ Chí Minh</h2>
+<div class="grid"><div class="card"><div class="card-tag">Giá trị cơ bản nhất</div><h3>Chủ nghĩa Mác - Lênin</h3><p>Được Hồ Chí Minh vận dụng và phát triển sáng tạo vào điều kiện cụ thể của Việt Nam — quyết định bản chất cách mạng và khoa học.</p></div><div class="card"><div class="card-tag">Cội nguồn bản sắc</div><h3>Truyền thống tốt đẹp của dân tộc</h3><p>Kế thừa và phát triển chủ nghĩa yêu nước, tinh thần đoàn kết, nhân nghĩa, kiên cường của dân tộc Việt Nam.</p></div><div class="card"><div class="card-tag">Tầm vóc thời đại</div><h3>Tinh hoa văn hóa nhân loại</h3><p>Tiếp thu có chọn lọc những giá trị tiến bộ của văn hóa phương Đông và văn hóa phương Tây.</p></div></div>
+</section>
+
+<section class="slide slide-callout" data-dur="7800" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Tài sản tinh thần vô giá và kim chỉ nam cho hành động" data-narr="Phương diện thứ ba khẳng định ý nghĩa lịch sử của Tư tưởng Hồ Chí Minh. Đó là tài sản tinh thần vô giá của Đảng và dân tộc, cùng với chủ nghĩa Mác Lênin tạo thành nền tảng tư tưởng và kim chỉ nam cho mọi hành động cách mạng.">
+<div class="kicker">PHÂN TÍCH Ý NGHĨA</div>
+<h2>Tài sản tinh thần vô giá và kim chỉ nam cho hành động</h2>
+<div class="callout-box"><div class="main-point">Cùng với chủ nghĩa Mác - Lênin, Tư tưởng Hồ Chí Minh là một bộ phận cấu thành làm nên nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng và cách mạng Việt Nam.</div><p>Tư tưởng của Người là tài sản tinh thần vô cùng to lớn, quý giá của Đảng và dân tộc, mãi mãi soi đường cho sự nghiệp cách mạng của nhân dân ta đi từ thắng lợi này đến thắng lợi khác.</p><div class="note-foot">Điểm thi hay hỏi: Không tách rời Tư tưởng Hồ Chí Minh khỏi chủ nghĩa Mác - Lênin khi nói về nền tảng tư tưởng của Đảng.</div></div>
+</section>
+
+<section class="slide slide-callout" data-dur="7500" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Khái niệm là kết quả của một quá trình nhận thức lâu dài" data-narr="Khái niệm chuẩn mực tại Đại hội mười một là kết quả của cả một quá trình nhận thức lâu dài. Hãy cùng theo dõi hành trình nhận thức của Đảng Cộng sản Việt Nam qua từng giai đoạn lịch sử quan trọng.">
+<div class="kicker">QUÁ TRÌNH NHẬN THỨC CỦA ĐẢNG</div>
+<h2>Khái niệm là kết quả của một quá trình nhận thức lâu dài</h2>
+<div class="callout-box"><div class="main-point">Việc nhận thức đầy đủ về Tư tưởng Hồ Chí Minh không diễn ra trong một sớm một chiều, mà đi từ thực tiễn cách mạng qua nhiều kỳ Đại hội Đảng.</div><p>Từ Cương lĩnh đầu tiên năm 1930, trải qua những thử thách lịch sử, đến các mốc son Đại hội II, IV, V, VI, VII, IX, X, XI và XII, nhận thức của Đảng ngày càng sâu sắc và hoàn thiện.</p></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="7500" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Ngay từ khi ra đời, Đảng đã thấm nhuần tư tưởng Hồ Chí Minh" data-narr="Ngay từ khi thành lập đầu năm một nghìn chín trăm ba mươi, Đảng Cộng sản Việt Nam đã thông qua Cương lĩnh chính trị đầu tiên. Văn kiện lịch sử này thể hiện rõ những nội dung cốt lõi đầu tiên của Tư tưởng Hồ Chí Minh.">
+<div class="kicker">MỐC 1930 • ĐẢNG RA ĐỜI</div>
+<h2>Ngay từ khi ra đời, Đảng đã thấm nhuần tư tưởng Hồ Chí Minh</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Thông qua Cương lĩnh chính trị đầu tiên (đầu năm 1930)</b><span class="sub">Hội nghị thành lập Đảng đã thông qua các văn kiện hợp thành Cương lĩnh chính trị đầu tiên do Nguyễn Ái Quốc soạn thảo.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Đặt nền móng tư tưởng cách mạng</b><span class="sub">Cương lĩnh đã thể hiện những nội dung rất cơ bản của tư tưởng Hồ Chí Minh về mục tiêu, lực lượng và phương pháp cách mạng Việt Nam.</span></div></li></ul>
+</section>
+
+<section class="slide slide-compare" data-dur="8500" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Vượt qua khuynh hướng tả khuynh để khẳng định chân lý" data-narr="Sau năm một nghìn chín trăm ba mươi, tư tưởng Hồ Chí Minh từng trải qua thử thách do ảnh hưởng tả khuynh từ Đại hội sáu Quốc tế Cộng sản. Tuy nhiên, thực tiễn cách mạng đã chứng minh đường lối của Người hoàn toàn đúng đắn và khẳng định lại.">
+<div class="kicker">GIAI ĐOẠN THỬ THÁCH &amp; KHẲNG ĐỊNH LẠI</div>
+<h2>Vượt qua khuynh hướng tả khuynh để khẳng định chân lý</h2>
+<div class="compare"><div class="cmp-col"><h3>Thử thách sau khi thành lập Đảng</h3><ul><li>Việc nhận thức về tư tưởng và vai trò của Hồ Chí Minh là quá trình không đơn giản.</li><li>Có sự hiểu chưa đúng từ Quốc tế Cộng sản và một số người trong Đảng Cộng sản Đông Dương.</li><li>Nguyên nhân: Chịu ảnh hưởng lớn của đường lối, quan điểm tả khuynh tại Đại hội VI Quốc tế Cộng sản (1928) về tập hợp lực lượng ở thuộc địa.</li></ul></div><div class="cmp-col alt"><h3>Thực tiễn chứng minh và khẳng định lại</h3><ul><li>Thực tiễn cách mạng Việt Nam chứng minh sự đúng đắn của quan điểm Hồ Chí Minh và Hội nghị thành lập Đảng.</li><li>Tư tưởng đại đoàn kết dân tộc, đặt giải phóng dân tộc lên hàng đầu được khẳng định vững chắc.</li><li>Đưa đến thắng lợi vĩ đại của Cách mạng Tháng Tám năm 1945.</li></ul></div></div>
+</section>
+
+<section class="slide slide-quote" data-dur="8200" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Kêu gọi toàn Đảng học tập đường lối, tác phong và đạo đức Hồ Chủ tịch" data-narr="Tại Đại hội đại biểu toàn quốc lần thứ hai vào tháng hai năm một nghìn chín trăm năm mươi mốt, Đảng khẳng định đường lối, tác phong và đạo đức của Đảng là của Hồ Chủ tịch. Toàn Đảng phải ra sức học tập để cách mạng mau thắng lợi.">
+<div class="kicker">MỐC ĐẠI HỘI II (2-1951)</div>
+<h2>Kêu gọi toàn Đảng học tập đường lối, tác phong và đạo đức Hồ Chủ tịch</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Đường lối chính trị, nền nếp làm việc và đạo đức cách mạng của Đảng ta hiện nay là đường lối, tác phong và đạo đức Hồ Chủ tịch... Toàn Đảng hãy ra sức học tập đường lối chính trị, tác phong và đạo đức cách mạng của Hồ Chủ tịch; sự học tập ấy, là điều kiện tiên quyết làm cho Đảng mạnh và làm cho cách mạng đi mau đến thắng lợi hoàn toàn.</div><div class="quote-src">— Văn kiện Đại hội đại biểu toàn quốc lần thứ II (tháng 2-1951)</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> Đại hội II khẳng định việc học tập Hồ Chí Minh là điều kiện tiên quyết để Đảng mạnh và cách mạng thắng lợi.</div>
+</section>
+
+<section class="slide slide-quote" data-dur="7800" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Điếu văn của Ban Chấp hành Trung ương tôn vinh “Anh hùng dân tộc vĩ đại”" data-narr="Khi Chủ tịch Hồ Chí Minh qua đời ngày hai tháng chín năm một nghìn chín trăm sáu mươi chín, Điếu văn của Ban Chấp hành Trung ương Đảng đã trân trọng tôn vinh Người là Anh hùng dân tộc vĩ đại, người làm rạng rỡ non sông đất nước ta.">
+<div class="kicker">MỐC THÁNG 9-1969</div>
+<h2>Điếu văn của Ban Chấp hành Trung ương tôn vinh “Anh hùng dân tộc vĩ đại”</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Dân tộc ta, nhân dân ta, non sông đất nước ta đã sinh ra Hồ Chủ tịch, người anh hùng dân tộc vĩ đại, và chính Người đã làm rạng rỡ dân tộc ta, nhân dân ta và non sông đất nước ta.</div><div class="quote-src">— Điếu văn của Ban Chấp hành Trung ương Đảng (khi Chủ tịch Hồ Chí Minh qua đời ngày 2-9-1969)</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> Khẳng định vị thế bất tử của Hồ Chí Minh trong lịch sử dân tộc Việt Nam.</div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8200" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Ghi nhận công lao lịch sử và tổ chức học tập có hệ thống" data-narr="Tiếp nối đánh giá ấy, Đại hội bốn năm một nghìn chín trăm bảy mươi sáu khẳng định mọi thắng lợi cách mạng đều gắn liền với tên tuổi Hồ Chí Minh. Đến Đại hội năm năm một nghìn chín trăm tám mươi hai, Đảng yêu cầu tổ chức học tập có hệ thống tư tưởng, đạo đức, tác phong của Người.">
+<div class="kicker">ĐẠI HỘI IV (1976) &amp; ĐẠI HỘI V (1982)</div>
+<h2>Ghi nhận công lao lịch sử và tổ chức học tập có hệ thống</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Đại hội IV (tháng 12-1976)</b><span class="sub">Đánh giá thắng lợi chống Mỹ, cứu nước và ngót nửa thế kỷ cách mạng mãi mãi gắn liền với tên tuổi Chủ tịch Hồ Chí Minh — vị lãnh tụ thiên tài, anh hùng dân tộc vĩ đại, chiến sĩ lỗi lạc của phong trào cộng sản quốc tế.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Đại hội V (tháng 3-1982)</b><span class="sub">Nhấn mạnh: Đảng phải đặc biệt coi trọng việc tổ chức học tập một cách có hệ thống tư tưởng, đạo đức, tác phong của Chủ tịch Hồ Chí Minh trong toàn Đảng.</span></div></li></ul>
+</section>
+
+<section class="slide slide-callout" data-dur="7600" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Đường lối đổi mới và kế thừa di sản lý luận Hồ Chí Minh" data-narr="Tại Đại hội sáu tháng mười hai năm một nghìn chín trăm tám mươi sáu, khi đề ra đường lối đổi mới toàn diện, Đảng nhấn mạnh phải nắm vững chủ nghĩa Mác Lênin và kế thừa di sản quý báu về tư tưởng, lý luận cách mạng của Chủ tịch Hồ Chí Minh.">
+<div class="kicker">MỐC ĐẠI HỘI VI (12-1986)</div>
+<h2>Đường lối đổi mới và kế thừa di sản lý luận Hồ Chí Minh</h2>
+<div class="callout-box"><div class="main-point">“Đảng ta phải nắm vững bản chất cách mạng và khoa học của chủ nghĩa Mác - Lênin, kế thừa di sản quý báu về tư tưởng và lý luận cách mạng của Chủ tịch Hồ Chí Minh.”</div><p>Đề ra đường lối đổi mới toàn diện đất nước, Đại hội VI đặt nền móng trực tiếp cho bước nhảy vọt về nhận thức tư tưởng Hồ Chí Minh ở Đại hội VII.</p><div class="note-foot">Trích Văn kiện Đảng Toàn tập, tập 47, tr. 807.</div></div>
+</section>
+
+<section class="slide slide-callout" data-dur="8500" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Lần đầu khẳng định Tư tưởng Hồ Chí Minh là nền tảng tư tưởng của Đảng" data-narr="Đại hội bảy năm một nghìn chín trăm chín mươi mốt là một mốc son lớn. Sau năm năm đổi mới, lần đầu tiên Đảng chính thức khẳng định lấy chủ nghĩa Mác Lênin và Tư tưởng Hồ Chí Minh làm nền tảng tư tưởng, kim chỉ nam cho hành động.">
+<div class="kicker">MỐC LỚN ĐẠI HỘI VII (1991)</div>
+<h2>Lần đầu khẳng định Tư tưởng Hồ Chí Minh là nền tảng tư tưởng của Đảng</h2>
+<div class="callout-box"><div class="main-point">“Đảng lấy chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng, kim chỉ nam cho hành động.”</div><p>Diễn ra sau 22 năm Bác qua đời và 5 năm đổi mới, Đại hội VII nêu rõ: Tư tưởng Hồ Chí Minh là kết quả sự vận dụng sáng tạo chủ nghĩa Mác - Lênin trong điều kiện cụ thể của nước ta, trở thành tài sản tinh thần quý báu của Đảng và dân tộc.</p><div class="note-foot">Cực kỳ quan trọng: Đại hội VII (1991) là mốc son lịch sử nêu cao Tư tưởng Hồ Chí Minh.</div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="7800" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Khẳng định pháp lý và chính trị cao nhất của Đảng và Nhà nước" data-narr="Khẳng định lịch sử của Đại hội bảy không chỉ dừng ở văn kiện đại hội mà còn được ghi nhận trang trọng trong Cương lĩnh năm một nghìn chín trăm chín mươi mốt, bổ sung năm hai nghìn không trăm mười một, cùng Hiến pháp năm một nghìn chín trăm chín mươi hai và hai nghìn không trăm mười ba.">
+<div class="kicker">HIẾN ĐỊNH VÀ CƯƠNG LĨNH</div>
+<h2>Khẳng định pháp lý và chính trị cao nhất của Đảng và Nhà nước</h2>
+<p class="lead">Quan điểm lấy chủ nghĩa Mác - Lênin và Tư tưởng Hồ Chí Minh làm nền tảng tư tưởng được ghi nhận trang trọng trong:</p>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH</b><span class="sub">Được Đại hội VII (1991) thông qua và được bổ sung, phát triển tại Đại hội XI (2011).</span></div></li><li><span class="idx">2</span><div class="txt"><b>Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam</b><span class="sub">Được hiến định rõ ràng trong Hiến pháp năm 1992 và tiếp tục khẳng định trong Hiến pháp năm 2013.</span></div></li></ul>
+</section>
+
+<section class="slide slide-compare" data-dur="8500" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="So sánh bước tiến nhận thức giữa Đại hội VII và Đại hội IX" data-narr="So với Đại hội bảy, đến Đại hội chín tháng tư năm hai nghìn không trăm linh một, Đảng nhận thức đầy đủ hơn nhiều. Khái niệm lần đầu xác định đây là hệ thống quan điểm toàn diện, sâu sắc và nêu đủ cả ba nguồn gốc hình thành.">
+<div class="kicker">PHÁT TRIỂN NHẬN THỨC TỪ ĐẠI HỘI VII ĐẾN ĐẠI HỘI IX</div>
+<h2>So sánh bước tiến nhận thức giữa Đại hội VII và Đại hội IX</h2>
+<div class="compare"><div class="cmp-col"><h3>Đại hội VII (1991)</h3><ul><li>Mốc lớn lần đầu nêu cao Tư tưởng Hồ Chí Minh làm nền tảng tư tưởng.</li><li>Xác định là kết quả sự vận dụng sáng tạo chủ nghĩa Mác - Lênin vào điều kiện cụ thể của nước ta.</li><li>Khẳng định là tài sản tinh thần quý báu của Đảng và dân tộc.</li></ul></div><div class="cmp-col alt"><h3>Đại hội IX (tháng 4-2001)</h3><ul><li>Nhận thức đầy đủ hơn: xác định là “hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của cách mạng Việt Nam”.</li><li>Bổ sung rõ vế “vận dụng và phát triển sáng tạo” chủ nghĩa Mác - Lênin.</li><li>Chỉ rõ thêm hai nguồn gốc: kế thừa truyền thống dân tộc và tiếp thu tinh hoa văn hóa nhân loại.</li></ul></div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8500" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Hoàn thiện khái niệm và kiên định vận dụng sáng tạo" data-narr="Tiếp đó, Đại hội mười khẳng định Tư tưởng Hồ Chí Minh là ngọn cờ thắng lợi và sức mạnh đoàn kết. Đại hội mười một hoàn thiện định nghĩa chuẩn mực. Đại hội mười hai nhấn mạnh kiên định, vận dụng sáng tạo và phát triển phù hợp thực tiễn Việt Nam.">
+<div class="kicker">ĐẠI HỘI X (2006), XI (2011) &amp; XII (2016)</div>
+<h2>Hoàn thiện khái niệm và kiên định vận dụng sáng tạo</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Đại hội X (tháng 4-2006)</b><span class="sub">Khẳng định 76 năm cách mạng chứng minh Tư tưởng Hồ Chí Minh cùng chủ nghĩa Mác - Lênin mãi mãi là nền tảng tư tưởng, ngọn cờ thắng lợi, sức mạnh đoàn kết toàn dân tộc.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Đại hội XI (năm 2011)</b><span class="sub">Hoàn thiện định nghĩa chuẩn mực hiện hành, nêu đầy đủ nội hàm, ba nguồn gốc và ý nghĩa soi đường mãi mãi.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Đại hội XII (năm 2016)</b><span class="sub">Nhấn mạnh phải “kiên định chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh, vận dụng sáng tạo và phát triển phù hợp với thực tiễn Việt Nam”.</span></div></li></ul>
+</section>
+
+<section class="slide slide-timeline" data-dur="8500" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Sáu cột mốc tiêu biểu trong nhận thức của Đảng" data-anim="timeline" data-narr="Nhìn lại dòng thời gian, nhận thức của Đảng phát triển liên tục từ Cương lĩnh năm một nghìn chín trăm ba mươi, qua Đại hội hai, thời kỳ đổi mới, đến bước ngoặt Đại hội bảy, hoàn thiện ở Đại hội chín, mười một và kiên định ở Đại hội mười hai.">
+<div class="kicker">TỔNG HỢP TIẾN TRÌNH NHẬN THỨC</div>
+<h2>Sáu cột mốc tiêu biểu trong nhận thức của Đảng</h2>
+<div class="timeline"><div class="t-item"><div class="t-date">1930</div><div class="t-desc">Cương lĩnh chính trị đầu tiên thể hiện những nội dung rất cơ bản của tư tưởng Hồ Chí Minh.</div></div><div class="t-item"><div class="t-date">2-1951 (ĐH II)</div><div class="t-desc">Khẳng định đường lối, tác phong, đạo đức Đảng là của Hồ Chủ tịch; kêu gọi toàn Đảng ra sức học tập.</div></div><div class="t-item"><div class="t-date">1969 – 1986</div><div class="t-desc">Điếu văn 1969 tôn vinh Anh hùng dân tộc vĩ đại; ĐH IV, V tổ chức học tập có hệ thống; ĐH VI kế thừa di sản trong đổi mới.</div></div><div class="t-item"><div class="t-date">1991 (ĐH VII)</div><div class="t-desc">Mốc son lịch sử: Lần đầu khẳng định chủ nghĩa Mác - Lênin và Tư tưởng Hồ Chí Minh là nền tảng tư tưởng, kim chỉ nam.</div></div><div class="t-item"><div class="t-date">2001 &amp; 2011</div><div class="t-desc">ĐH IX nhận thức đầy đủ hơn; ĐH XI hoàn thiện khái niệm chuẩn mực về nội hàm, nguồn gốc và ý nghĩa.</div></div><div class="t-item"><div class="t-date">2016 (ĐH XII)</div><div class="t-desc">Nhấn mạnh kiên định, vận dụng sáng tạo và phát triển phù hợp thực tiễn Việt Nam.</div></div></div>
+</section>
+
+<section class="slide slide-quote" data-dur="8200" data-sec="I. Khái niệm Tư tưởng Hồ Chí Minh" data-title="Nghị quyết số 24C/18.6.5 của Đại hội đồng UNESCO (1987)" data-narr="Ở bình diện quốc tế, tại khóa họp lần thứ hai mươi bốn ở Pa ri năm một nghìn chín trăm tám mươi bảy, Đại hội đồng UNESCO đã ra nghị quyết ghi nhận năm một nghìn chín trăm chín mươi kỷ niệm một trăm năm ngày sinh Chủ tịch Hồ Chí Minh, anh hùng giải phóng dân tộc và nhà văn hóa kiệt xuất của Việt Nam.">
+<div class="kicker">TÔN VINH Ở BÌNH DIỆN QUỐC TẾ</div>
+<h2>Nghị quyết số 24C/18.6.5 của Đại hội đồng UNESCO (1987)</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Ghi nhận năm 1990 sẽ đánh dấu 100 năm Kỷ niệm Ngày sinh của Chủ tịch Hồ Chí Minh, anh hùng giải phóng dân tộc và nhà văn hóa kiệt xuất của Việt Nam.</div><div class="quote-src">— Khóa họp Đại hội đồng UNESCO lần thứ 24 tại Pari (từ 20-10-1987 đến 20-11-1987)</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> UNESCO ghi nhận tầm vóc nhân loại của Hồ Chí Minh trên cả hai phương diện: Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất.</div>
+</section>
+
+<section class="slide slide-section" data-dur="6800" data-sec="II. Đối tượng nghiên cứu" data-title="Đối tượng nghiên cứu môn học Tư tưởng Hồ Chí Minh" data-narr="Chuyển sang phần hai lớn, Đối tượng nghiên cứu môn học Tư tưởng Hồ Chí Minh. Phần này giúp bạn xác định chính xác môn học nghiên cứu cái gì và vị trí của nó trong hệ thống khoa học.">
+<div class="sec-num">II</div>
+<div class="kicker">PHẦN THỨ HAI</div>
+<h1>Đối tượng nghiên cứu môn học Tư tưởng Hồ Chí Minh</h1>
+<div class="divider"></div>
+<p class="lead">Xác định vị trí khoa học của môn học và hai phương diện thống nhất cấu thành đối tượng nghiên cứu.</p>
+</section>
+
+<section class="slide slide-callout" data-dur="7200" data-sec="II. Đối tượng nghiên cứu" data-title="Thuộc chuyên ngành Hồ Chí Minh học (ngành Khoa học chính trị)" data-narr="Trước hết, cần xác định rõ vị trí khoa học của môn học. Môn Tư tưởng Hồ Chí Minh là một nội dung thuộc chuyên ngành Hồ Chí Minh học, nằm trong ngành Khoa học chính trị.">
+<div class="kicker">VỊ TRÍ KHOA HỌC</div>
+<h2>Thuộc chuyên ngành Hồ Chí Minh học (ngành Khoa học chính trị)</h2>
+<div class="callout-box"><div class="main-point">Môn học Tư tưởng Hồ Chí Minh là một nội dung của chuyên ngành Hồ Chí Minh học, nằm trong ngành Khoa học chính trị.</div><p>Do đó, việc nghiên cứu môn học mang tính khoa học chính trị sâu sắc, gắn chặt giữa tri thức lý luận với thực tiễn lịch sử và đời sống chính trị - xã hội của đất nước.</p></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8200" data-sec="II. Đối tượng nghiên cứu" data-title="Toàn bộ hệ thống quan điểm thể hiện trong di sản Hồ Chí Minh" data-narr="Đối tượng nghiên cứu thứ nhất là toàn bộ những quan điểm toàn diện, sâu sắc của Hồ Chí Minh thể hiện trong di sản của Người. Di sản ấy gồm các bài nói, bài viết, hoạt động cách mạng và cả cuộc sống hằng ngày.">
+<div class="kicker">ĐỐI TƯỢNG NGHIÊN CỨU THỨ NHẤT</div>
+<h2>Toàn bộ hệ thống quan điểm thể hiện trong di sản Hồ Chí Minh</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Hệ thống quan điểm toàn diện và sâu sắc</b><span class="sub">Bao quát những vấn đề cơ bản của cách mạng Việt Nam, được rút ra từ lý luận và thực tiễn.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Nguồn thể hiện phong phú</b><span class="sub">Phản ánh trong các bài nói, bài viết, trong hoạt động cách mạng và cả trong cuộc sống hằng ngày của Người.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Rút ra từ cuộc đời hoạt động trong nước và quốc tế</b><span class="sub">Kết tinh từ quá trình đấu tranh bền bỉ vì sự nghiệp giải phóng ở cả tầm dân tộc Việt Nam và tầm thế giới.</span></div></li></ul>
+</section>
+
+<section class="slide slide-flow" data-dur="8500" data-sec="II. Đối tượng nghiên cứu" data-title="Bốn cấp độ giải phóng trong Tư tưởng Hồ Chí Minh" data-anim="flow" data-narr="Hệ thống quan điểm của Hồ Chí Minh hướng tới bốn cấp độ giải phóng gắn kết chặt chẽ. Bắt đầu từ giải phóng dân tộc, tiến tới giải phóng xã hội, giải phóng giai cấp và đích đến cao cả nhất là giải phóng con người.">
+<div class="kicker">TẦM VÓC SỰ NGHIỆP GIẢI PHÓNG</div>
+<h2>Bốn cấp độ giải phóng trong Tư tưởng Hồ Chí Minh</h2>
+<p>Cuộc đời hoạt động phong phú của Người hướng tới sự nghiệp giải phóng toàn diện ở cả tầm dân tộc và thế giới:</p>
+<div class="flow"><div class="f-step"><div class="f-num">Bước 1</div><h3>Giải phóng dân tộc</h3><p>Đánh đổ ách thống trị thực dân, đế quốc, giành độc lập, tự do cho Tổ quốc.</p></div><div class="f-step"><div class="f-num">Bước 2</div><h3>Giải phóng xã hội</h3><p>Xóa bỏ chế độ áp bức, bất công, xây dựng xã hội dân chủ, công bằng, văn minh.</p></div><div class="f-step"><div class="f-num">Bước 3</div><h3>Giải phóng giai cấp</h3><p>Giải phóng giai cấp công nhân, nông dân và nhân dân lao động khỏi bóc lột.</p></div><div class="f-step"><div class="f-num">Bước 4</div><h3>Giải phóng con người</h3><p>Mục tiêu cuối cùng và cao cả nhất để con người làm chủ và sống trong tự do thật sự.</p></div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8200" data-sec="II. Đối tượng nghiên cứu" data-title="Quá trình “hiện thực hóa” hệ thống quan điểm trong thực tiễn" data-narr="Đối tượng nghiên cứu thứ hai là quá trình hệ thống quan điểm của Hồ Chí Minh vận động trong thực tiễn. Hay nói cách khác, đó là quá trình hiện thực hóa, vận dụng sáng tạo và phát triển tư tưởng của Người trong những điều kiện mới.">
+<div class="kicker">ĐỐI TƯỢNG NGHIÊN CỨU THỨ HAI</div>
+<h2>Quá trình “hiện thực hóa” hệ thống quan điểm trong thực tiễn</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Sự vận động trong thực tiễn</b><span class="sub">Nghiên cứu quá trình hệ thống quan điểm của Hồ Chí Minh đi vào đời sống và phát triển của dân tộc Việt Nam.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Tương đồng với sức sống của chủ nghĩa Mác - Lênin</b><span class="sub">Chủ nghĩa Mác - Lênin luôn được bổ sung, làm phong phú thêm từ cuộc sống khi các đảng cộng sản vận dụng.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Vận dụng sáng tạo và phát triển trong điều kiện mới</b><span class="sub">Cách mạng Việt Nam không sao chép máy móc mà luôn sáng tạo, bổ sung và phát triển Tư tưởng Hồ Chí Minh.</span></div></li></ul>
+</section>
+
+<section class="slide slide-compare" data-dur="8000" data-sec="II. Đối tượng nghiên cứu" data-title="Hai phương diện thống nhất của đối tượng nghiên cứu" data-narr="Tóm lại, đối tượng nghiên cứu môn học gồm hai phương diện thống nhất. Một là hệ thống quan điểm trong di sản Hồ Chí Minh. Hai là quá trình hiện thực hóa và phát triển sáng tạo hệ thống quan điểm ấy trong thực tiễn cách mạng.">
+<div class="kicker">TỔNG KẾT PHẦN II</div>
+<h2>Hai phương diện thống nhất của đối tượng nghiên cứu</h2>
+<div class="compare"><div class="cmp-col"><h3>Phương diện tĩnh (Di sản quan điểm)</h3><ul><li>Toàn bộ quan điểm toàn diện, sâu sắc về cách mạng Việt Nam.</li><li>Thể hiện qua bài nói, bài viết, hoạt động cách mạng và lối sống.</li><li>Hướng tới giải phóng dân tộc, xã hội, giai cấp và con người.</li></ul></div><div class="cmp-col alt"><h3>Phương diện động (Hiện thực hóa)</h3><ul><li>Quá trình quan điểm Hồ Chí Minh vận động trong thực tiễn cách mạng.</li><li>Sự vận dụng sáng tạo vào từng giai đoạn phát triển đất nước.</li><li>Liên tục được bổ sung, làm phong phú từ hơi thở cuộc sống.</li></ul></div></div>
+</section>
+
+<section class="slide slide-section" data-dur="7000" data-sec="III. Phương pháp nghiên cứu" data-title="Phương pháp nghiên cứu Tư tưởng Hồ Chí Minh" data-narr="Tiếp theo, chúng ta bước vào phần ba lớn, Phương pháp nghiên cứu Tư tưởng Hồ Chí Minh. Phần này gồm năm nguyên tắc phương pháp luận nền tảng và các phương pháp nghiên cứu cụ thể rất hay gặp trong bài thi.">
+<div class="sec-num">III</div>
+<div class="kicker">PHẦN THỨ BA</div>
+<h1>Phương pháp nghiên cứu Tư tưởng Hồ Chí Minh</h1>
+<div class="divider"></div>
+<p class="lead">Gồm hai nội dung lớn: 1. Phương pháp luận nghiên cứu (5 nguyên tắc cơ bản) và 2. Một số phương pháp nghiên cứu cụ thể.</p>
+</section>
+
+<section class="slide slide-callout" data-dur="7800" data-sec="III. Phương pháp nghiên cứu" data-title="Cơ sở thế giới quan và phương pháp luận chung" data-narr="Về phương pháp luận, nghiên cứu Tư tưởng Hồ Chí Minh lấy chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử Mác Lênin làm cơ sở. Đây là kim chỉ nam định hướng cách tư duy và hành động cách mạng trong từng hoàn cảnh cụ thể.">
+<div class="kicker">1. PHƯƠNG PHÁP LUẬN NGHIÊN CỨU</div>
+<h2>Cơ sở thế giới quan và phương pháp luận chung</h2>
+<div class="callout-box"><div class="main-point">Phương pháp luận Hồ Chí Minh lấy chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử Mác - Lênin làm cơ sở.</div><p>Phương pháp luận ấy được hình thành và phát triển qua chính quá trình hoạt động cách mạng của Người, chỉ đạo cách suy nghĩ và hành động trong hoàn cảnh cụ thể nhằm giải phóng dân tộc, xã hội, giai cấp và con người.</p></div>
+</section>
+
+<section class="slide slide-grid" data-dur="8500" data-sec="III. Phương pháp nghiên cứu" data-title="Bức tranh tổng thể 5 nguyên tắc cốt lõi" data-anim="pillars" data-narr="Có năm nguyên tắc phương pháp luận cần ghi nhớ. Một là thống nhất tính đảng và tính khoa học. Hai là thống nhất lý luận và thực tiễn. Ba là quan điểm lịch sử cụ thể. Bốn là quan điểm toàn diện và hệ thống. Năm là quan điểm kế thừa và phát triển.">
+<div class="kicker">NĂM NGUYÊN TẮC PHƯƠNG PHÁP LUẬN</div>
+<h2>Bức tranh tổng thể 5 nguyên tắc cốt lõi</h2>
+<div class="grid"><div class="card"><div class="card-tag">Nguyên tắc a</div><h3>Thống nhất tính đảng &amp; tính khoa học</h3><p>Đứng vững lập trường giai cấp công nhân đồng thời bảo đảm khách quan, khoa học.</p></div><div class="card"><div class="card-tag">Nguyên tắc b</div><h3>Thống nhất lý luận &amp; thực tiễn</h3><p>Lý luận gắn với hành động; chống cả bệnh khinh lý luận lẫn bệnh lý luận suông.</p></div><div class="card"><div class="card-tag">Nguyên tắc c</div><h3>Quan điểm lịch sử - cụ thể</h3><p>Đặt tư tưởng vào hoàn cảnh lịch sử phát sinh, phát triển và vận động hiện nay.</p></div><div class="card"><div class="card-tag">Nguyên tắc d</div><h3>Quan điểm toàn diện &amp; hệ thống</h3><p>Xem xét các yếu tố trong liên kết tổng thể quanh hạt nhân cốt lõi.</p></div><div class="card"><div class="card-tag">Nguyên tắc e</div><h3>Quan điểm kế thừa &amp; phát triển</h3><p>Không chỉ kế thừa, vận dụng mà còn phát triển sáng tạo trong bối cảnh mới.</p></div></div>
+</section>
+
+<section class="slide slide-compare" data-dur="8200" data-sec="III. Phương pháp nghiên cứu" data-title="Thống nhất tính đảng và tính khoa học" data-narr="Nguyên tắc thứ nhất là thống nhất tính đảng và tính khoa học. Tính đảng đòi hỏi đứng trên lập trường giai cấp công nhân, chủ nghĩa Mác Lênin và đường lối của Đảng. Tính khoa học yêu cầu bảo đảm sự khách quan, chân thực của mọi luận đề.">
+<div class="kicker">NGUYÊN TẮC A</div>
+<h2>Thống nhất tính đảng và tính khoa học</h2>
+<div class="compare"><div class="cmp-col"><h3>Tính đảng</h3><ul><li>Đứng trên lập trường giai cấp công nhân.</li><li>Đứng trên quan điểm của chủ nghĩa Mác - Lênin.</li><li>Quán triệt cương lĩnh, đường lối, quan điểm của Đảng Cộng sản Việt Nam khi nhận thức và phân tích.</li></ul></div><div class="cmp-col alt"><h3>Tính khoa học</h3><ul><li>Bảo đảm tính khách quan, chân thực, khoa học của các luận đề nêu ra.</li><li>Tránh áp đặt chủ quan, phiến diện hay xuyên tạc lịch sử.</li><li>Chỉ khi thống nhất chặt chẽ hai mặt này mới hiểu sâu sắc Tư tưởng Hồ Chí Minh.</li></ul></div></div>
+</section>
+
+<section class="slide slide-callout" data-dur="8400" data-sec="III. Phương pháp nghiên cứu" data-title="Thước đo duy nhất: Quyền lợi chính đáng của nhân dân" data-narr="Điểm sâu sắc trong phương pháp luận Hồ Chí Minh là chủ nghĩa nhân văn mácxít. Mọi suy nghĩ và hành động đều hướng tới giải phóng con người. Thước đo duy nhất cho hiệu quả hoạt động cách mạng là có mang lại quyền lợi chính đáng cho nhân dân hay không.">
+<div class="kicker">CHIỀU SÂU NHÂN VĂN CỦA NGUYÊN TẮC A</div>
+<h2>Thước đo duy nhất: Quyền lợi chính đáng của nhân dân</h2>
+<div class="callout-box"><div class="main-point">Mọi suy nghĩ và hành động của người cách mạng, mọi lúc mọi nơi đều phải hướng tới mục tiêu cuối cùng là giải phóng con người.</div><p>Coi sức mạnh nhân dân là động lực phát triển theo chủ nghĩa nhân văn mácxít. Thước đo duy nhất đánh giá hiệu quả tư duy và hành động của người cách mạng, tổ chức cách mạng là có mang lại quyền lợi chính đáng cho nhân dân hay không.</p><div class="note-foot">Trong Cương lĩnh đầu tiên (1930), Hồ Chí Minh đã ghi mục tiêu tiến tới “xã hội cộng sản” nơi con người sống trong tự do thật sự.</div></div>
+</section>
+
+<section class="slide slide-quote" data-dur="8500" data-sec="III. Phương pháp nghiên cứu" data-title="Thống nhất lý luận và thực tiễn: Lý luận như cái kim chỉ nam" data-narr="Nguyên tắc thứ hai là thống nhất lý luận và thực tiễn. Hồ Chí Minh ví lý luận chân chính như cái kim chỉ nam soi đường cho công việc thực tế. Người nhấn mạnh rằng nếu không có lý luận thì sẽ lúng túng như nhắm mắt mà đi.">
+<div class="kicker">NGUYÊN TẮC B • VAI TRÒ CỦA LÝ LUẬN</div>
+<h2>Thống nhất lý luận và thực tiễn: Lý luận như cái kim chỉ nam</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Lý luận là đem thực tế trong lịch sử, trong kinh nghiệm, trong các cuộc tranh đấu, xem xét, so sánh thật kỹ lưỡng rõ ràng, làm thành kết luận. Rồi lại đem nó chứng minh với thực tế. Đó là lý luận chân chính. Lý luận như cái kim chỉ nam, nó chỉ phương hướng cho chúng ta trong công việc thực tế. Không có lý luận thì lúng túng như nhắm mắt mà đi.</div><div class="quote-src">— Hồ Chí Minh: Toàn tập, tập 5, tr. 273–274</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> Lý luận chân chính bắt nguồn từ thực tiễn, được kiểm nghiệm bởi thực tiễn và soi đường cho thực tiễn.</div>
+</section>
+
+<section class="slide slide-compare" data-dur="8500" data-sec="III. Phương pháp nghiên cứu" data-title="Hồ Chí Minh phê phán bệnh “khinh lý luận” và bệnh “lý luận suông”" data-narr="Hồ Chí Minh thẳng thắn phê phán hai căn bệnh đối lập. Thứ nhất là bệnh khinh lý luận, có kinh nghiệm mà thiếu lý luận như một mắt sáng một mắt mờ. Thứ hai là bệnh lý luận suông, đọc nhiều mà không thực hành thì chỉ như cái hòm đựng sách.">
+<div class="kicker">NGUYÊN TẮC B • PHÊ PHÁN HAI CĂN BỆNH</div>
+<h2>Hồ Chí Minh phê phán bệnh “khinh lý luận” và bệnh “lý luận suông”</h2>
+<div class="compare"><div class="cmp-col"><h3>Bệnh “khinh lý luận”</h3><ul><li>Chủ quan, kém lý luận, chỉ dựa vào kinh nghiệm rời rạc.</li><li>Có kinh nghiệm mà không có lý luận cũng như “một mắt sáng, một mắt mờ”.</li><li>Gặp việc không biết xem xét rõ, không nhận rõ hoàn cảnh khách quan, kết quả thường thất bại.</li></ul></div><div class="cmp-col alt"><h3>Bệnh “lý luận suông”</h3><ul><li>Xem hàng vạn quyển sách nhưng không đem ra thực hành thì khác nào “cái hòm đựng sách”.</li><li>Xem sách chỉ để lòe, làm ra ta đây thì không phải là biết lý luận.</li><li>“Lý luận cũng như cái tên. Thực hành cũng như cái đích để bắn. Có tên mà không bắn, hoặc bắn lung tung cũng như không có tên.”</li></ul></div></div>
+</section>
+
+<section class="slide slide-callout" data-dur="7500" data-sec="III. Phương pháp nghiên cứu" data-title="Trong lý luận đã có thực tiễn, trong thực tiễn đã có lý luận" data-narr="Ở Hồ Chí Minh, không bao giờ có sự tuyệt đối hóa riêng lý luận hay riêng thực tiễn. Trong lý luận của Người đã chứa đựng thực tiễn, và trong thực tiễn đã có lý luận. Bản chất của nguyên tắc này là sự thống nhất biện chứng chặt chẽ.">
+<div class="kicker">BẢN CHẤT BIỆN CHỨNG CỦA NGUYÊN TẮC B</div>
+<h2>Trong lý luận đã có thực tiễn, trong thực tiễn đã có lý luận</h2>
+<div class="callout-box"><div class="main-point">Ở Hồ Chí Minh không có sự tuyệt đối hóa mặt nào giữa lý luận và thực tiễn.</div><p>Nhìn xuyên suốt tư tưởng của Người, lý luận và thực tiễn hòa quyện làm một. Việc tách riêng từng yếu tố chỉ là thao tác tạm thời khi muốn nghiên cứu thật sâu, còn bản chất luôn là sự thống nhất biện chứng.</p></div>
+</section>
+
+<section class="slide slide-flow" data-dur="8200" data-sec="III. Phương pháp nghiên cứu" data-title="Vận dụng quan điểm biện chứng lịch sử của V.I. Lênin" data-anim="flow" data-narr="Nguyên tắc thứ ba là quan điểm lịch sử cụ thể, vận dụng phương pháp của Lênin. Khi nghiên cứu, ta phải xem quan điểm ấy xuất hiện trong lịch sử thế nào, trải qua những giai đoạn phát triển nào và hiện nay đã trở thành như thế nào.">
+<div class="kicker">NGUYÊN TẮC C • QUAN ĐIỂM LỊCH SỬ - CỤ THỂ</div>
+<h2>Vận dụng quan điểm biện chứng lịch sử của V.I. Lênin</h2>
+<p>Xem xét sự vật, hiện tượng và tư tưởng trong mối liên hệ lịch sử căn bản qua ba bước:</p>
+<div class="flow"><div class="f-step"><div class="f-num">Bước 1</div><h3>Xuất hiện thế nào?</h3><p>Tìm hiểu bối cảnh, điều kiện lịch sử cụ thể đã làm nảy sinh sự vật, quan điểm đó.</p></div><div class="f-step"><div class="f-num">Bước 2</div><h3>Phát triển ra sao?</h3><p>Theo dõi những giai đoạn phát triển chủ yếu và bước ngoặt mà nó đã trải qua.</p></div><div class="f-step"><div class="f-num">Bước 3</div><h3>Hiện nay thế nào?</h3><p>Đứng trên quan điểm phát triển ấy để đánh giá giá trị và diện mạo của nó hiện nay.</p></div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8200" data-sec="III. Phương pháp nghiên cứu" data-title="Nhìn nhận trong mối liên hệ nội tại quanh hạt nhân cốt lõi" data-narr="Nguyên tắc thứ tư là quan điểm toàn diện và hệ thống. Khi nghiên cứu tổng thể hay từng bộ phận, phải luôn đặt chúng trong sự gắn kết quanh hạt nhân cốt lõi là độc lập, tự do, dân chủ và chủ nghĩa xã hội. Tách rời khỏi hệ thống sẽ dễ hiểu sai.">
+<div class="kicker">NGUYÊN TẮC D • QUAN ĐIỂM TOÀN DIỆN VÀ HỆ THỐNG (1/2)</div>
+<h2>Nhìn nhận trong mối liên hệ nội tại quanh hạt nhân cốt lõi</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Tính chỉnh thể biện chứng</b><span class="sub">Tư tưởng Hồ Chí Minh là một hệ thống quan điểm toàn diện, sâu sắc, có quan hệ thống nhất biện chứng nội tại.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Hạt nhân cốt lõi của hệ thống</b><span class="sub">Mọi bộ phận, yếu tố đều gắn kết tất yếu xung quanh hạt nhân cốt lõi là tư tưởng độc lập, tự do, dân chủ và chủ nghĩa xã hội.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Tránh cắt xén, phiến diện</b><span class="sub">Nếu tách rời bất kỳ một yếu tố nào ra khỏi tổng thể hệ thống thì sẽ dẫn đến hiểu sai Tư tưởng Hồ Chí Minh.</span></div></li></ul>
+</section>
+
+<section class="slide slide-bullets" data-dur="8400" data-sec="III. Phương pháp nghiên cứu" data-title="Bao quát tổng thể gắn với xác định đúng trọng điểm" data-narr="Quan điểm toàn diện giúp ta thấy cách Hồ Chí Minh đặt cách mạng Việt Nam trong xu thế thế giới, vừa bao quát vừa chọn đúng trọng điểm. Nhờ đó, Người giải quyết hài hòa quan hệ dân tộc và giai cấp, nhân lên điểm tương đồng để tạo sức mạnh tổng hợp.">
+<div class="kicker">NGUYÊN TẮC D • QUAN ĐIỂM TOÀN DIỆN VÀ HỆ THỐNG (2/2)</div>
+<h2>Bao quát tổng thể gắn với xác định đúng trọng điểm</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Đặt cách mạng Việt Nam trong cách mạng thế giới</b><span class="sub">Hồ Chí Minh nhìn sự vật trong tổng thể vận động, có cái chung và cái riêng, gắn với xu thế chung thời đại.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Bao quát nhưng có điểm nhấn trọng điểm</b><span class="sub">Xác định đúng khâu trọng điểm của cả quá trình dài lẫn từng giai đoạn cụ thể để tập trung ưu tiên hành động.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Giải quyết hài hòa quan hệ dân tộc – giai cấp</b><span class="sub">Tìm và nhân lên các điểm tương đồng, hạn chế khác biệt giữa các giai cấp, tầng lớp để tạo lực lượng cách mạng tổng hợp.</span></div></li></ul>
+</section>
+
+<section class="slide slide-bullets" data-dur="8300" data-sec="III. Phương pháp nghiên cứu" data-title="Kế thừa đi đôi với đổi mới, phát triển sáng tạo" data-narr="Nguyên tắc thứ năm là quan điểm kế thừa và phát triển. Học tập Tư tưởng Hồ Chí Minh đòi hỏi vừa kế thừa vừa phát triển sáng tạo trong bối cảnh mới. Con người muốn thích nghi thì phải luôn tự đổi mới, giải phóng mọi ràng buộc lạc hậu.">
+<div class="kicker">NGUYÊN TẮC E • QUAN ĐIỂM KẾ THỪA VÀ PHÁT TRIỂN</div>
+<h2>Kế thừa đi đôi với đổi mới, phát triển sáng tạo</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Vận dụng và sáng tạo trong bối cảnh mới</b><span class="sub">Nghiên cứu, học tập không chỉ dừng ở kế thừa, vận dụng mà phải phát triển sáng tạo trong điều kiện đất nước và quốc tế mới.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Giải phóng mọi trở lực để phát triển bền vững</b><span class="sub">Hồ Chí Minh nhìn sự vật trong vận động không ngừng: giải phóng trở lực bên ngoài, bên trong và ngay trong mỗi con người.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Luôn tự đổi mới để thích nghi</b><span class="sub">Phát triển là khẳng định cái mới, phủ định cái cũ, giải phóng mọi ràng buộc lạc hậu để bắt kịp cái tiến bộ.</span></div></li></ul>
+</section>
+
+<section class="slide slide-callout" data-dur="8000" data-sec="III. Phương pháp nghiên cứu" data-title="Khái niệm “phương pháp” trong nghiên cứu khoa học" data-narr="Chuyển sang mục hai nhỏ là các phương pháp nghiên cứu cụ thể. Giáo trình trích dẫn định nghĩa của giáo sư Đặng Xuân Kỳ, xem phương pháp là hệ thống cách thức xuất phát từ quy luật của đối tượng để định hướng nhận thức và thực tiễn.">
+<div class="kicker">2. MỘT SỐ PHƯƠNG PHÁP CỤ THỂ</div>
+<h2>Khái niệm “phương pháp” trong nghiên cứu khoa học</h2>
+<div class="callout-box"><div class="main-point">“Phương pháp là toàn bộ những cách thức với tính chất là một hệ thống các nguyên tắc xuất phát từ các quy luật tồn tại và vận động của đối tượng, khách thể đã được nhận thức, để định hướng và điều chỉnh hoạt động nhận thức cũng như hoạt động thực tiễn của con người, nhằm tác động vào đối tượng, khách thể để thực hiện mục đích đã định.”</div><p>Định nghĩa chuẩn mực được giáo trình trích dẫn để làm cơ sở triển khai các phương pháp nghiên cứu cụ thể môn học.</p><div class="note-foot">Nguồn: GS. Đặng Xuân Kỳ (Chủ biên), Phương pháp và phong cách Hồ Chí Minh, Nxb Chính trị quốc gia, 1997, tr. 24–25.</div></div>
+</section>
+
+<section class="slide slide-compare" data-dur="8400" data-sec="III. Phương pháp nghiên cứu" data-title="Phương pháp lôgíc, phương pháp lịch sử và sự kết hợp chặt chẽ" data-narr="Phương pháp cụ thể đầu tiên là kết hợp chặt chẽ phương pháp lôgíc và phương pháp lịch sử. Phương pháp lôgíc giúp tìm ra bản chất và khái quát lý luận, còn phương pháp lịch sử theo dõi diễn biến theo đúng trình tự thời gian từ phát sinh đến hệ quả.">
+<div class="kicker">PHƯƠNG PHÁP CỤ THỂ 1</div>
+<h2>Phương pháp lôgíc, phương pháp lịch sử và sự kết hợp chặt chẽ</h2>
+<div class="compare"><div class="cmp-col"><h3>Phương pháp lôgíc</h3><ul><li>Nghiên cứu một cách tổng quát nhằm tìm ra bản chất vốn có của sự vật, hiện tượng.</li><li>Khái quát thành các quy luật, phạm trù lý luận.</li><li>Nhận diện mối dây liên hệ bản chất và tính lôgíc tất yếu giữa muôn vàn sự kiện.</li></ul></div><div class="cmp-col alt"><h3>Phương pháp lịch sử</h3><ul><li>Nghiên cứu sự vật, hiện tượng theo đúng trình tự thời gian.</li><li>Làm rõ quá trình diễn biến từ khi phát sinh, phát triển đến hệ quả của nó.</li><li>Cần kết hợp chặt chẽ cả hai phương pháp khi nghiên cứu lịch sử tư tưởng Hồ Chí Minh.</li></ul></div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8500" data-sec="III. Phương pháp nghiên cứu" data-title="Phân tích văn bản kết hợp nghiên cứu hoạt động thực tiễn" data-narr="Phương pháp thứ hai là phân tích văn bản kết hợp nghiên cứu hoạt động thực tiễn. Bên cạnh việc đọc bộ Hồ Chí Minh toàn tập gồm mười lăm tập, cần nghiên cứu thực tiễn chỉ đạo cách mạng, đời sống hằng ngày và hoạt động của các đồng chí, học trò của Người.">
+<div class="kicker">PHƯƠNG PHÁP CỤ THỂ 2</div>
+<h2>Phân tích văn bản kết hợp nghiên cứu hoạt động thực tiễn</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Nghiên cứu văn bản, tác phẩm gốc</b><span class="sub">Trước hết dựa vào các bài nói, bài viết của Người được tập hợp trong bộ Hồ Chí Minh toàn tập (15 tập, 2011) và các tư liệu lưu trữ trong, ngoài nước.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Nghiên cứu hoạt động thực tiễn của Hồ Chí Minh</b><span class="sub">Di sản của Người còn nằm ở toàn bộ cuộc đời hoạt động, sự chỉ đạo thực tiễn cách mạng và cuộc sống hằng ngày.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Mở rộng qua đồng chí và học trò</b><span class="sub">Nhiều nội dung tư tưởng không nằm trong văn bản mà thể hiện sinh động qua hoạt động của các đồng chí, học trò của Người.</span></div></li></ul>
+</section>
+
+<section class="slide slide-callout" data-dur="7800" data-sec="III. Phương pháp nghiên cứu" data-title="Đồng hành cùng dân tộc từ thế kỷ XX sang thế kỷ XXI và tương lai" data-narr="Khi gắn văn bản với thực tiễn, ta thấy rõ sức sống trường tồn của Tư tưởng Hồ Chí Minh. Di sản ấy không chỉ là hành trang của dân tộc Việt Nam thế kỷ hai mươi, mà còn tiếp tục đồng hành ở thế kỷ hai mươi mốt và các thế kỷ tiếp theo.">
+<div class="kicker">GIÁ TRỊ VƯỢT THỜI ĐẠI</div>
+<h2>Đồng hành cùng dân tộc từ thế kỷ XX sang thế kỷ XXI và tương lai</h2>
+<div class="callout-box"><div class="main-point">Tư tưởng Hồ Chí Minh không chỉ có vai trò khi Người còn sống mà tiếp tục là nền tảng tư tưởng và kim chỉ nam cho toàn Đảng, toàn dân hôm nay và mai sau.</div><p>Di sản tinh thần của Người không những là hành trang không thể thiếu của dân tộc Việt Nam thế kỷ XX, mà còn tiếp tục soi đường ở thế kỷ XXI và các thế kỷ tiếp theo, đóng góp vào tiến bộ văn minh nhân loại.</p></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="7600" data-sec="III. Phương pháp nghiên cứu" data-title="Phương pháp chuyên ngành và liên ngành" data-narr="Phương pháp thứ ba là kết hợp chuyên ngành và liên ngành. Bởi Tư tưởng Hồ Chí Minh bao trùm nhiều lĩnh vực từ chính trị, triết học, kinh tế đến quân sự, văn hóa, nên cần phối hợp nhiều góc tiếp cận để hiểu sâu từng tác phẩm và cả hệ thống.">
+<div class="kicker">PHƯƠNG PHÁP CỤ THỂ 3</div>
+<h2>Phương pháp chuyên ngành và liên ngành</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Độ bao phủ liên lĩnh vực rộng lớn</b><span class="sub">Hồ Chí Minh thể hiện tư tưởng của mình trên nhiều lĩnh vực: chính trị, triết học, kinh tế, quân sự, văn hóa, đạo đức...</span></div></li><li><span class="idx">2</span><div class="txt"><b>Kết hợp chuyên ngành và liên ngành</b><span class="sub">Cần dùng cả góc nhìn chuyên sâu từng ngành lẫn tiếp cận liên ngành để hiểu trọn vẹn hệ thống tư tưởng và từng tác phẩm riêng biệt.</span></div></li></ul>
+</section>
+
+<section class="slide slide-grid" data-dur="8000" data-sec="III. Phương pháp nghiên cứu" data-title="Đa dạng hóa và hiện đại hóa phương pháp nghiên cứu" data-anim="pillars" data-narr="Ngoài ba phương pháp chính, giáo trình nhấn mạnh cần sử dụng thêm phân tích, tổng hợp, so sánh và điều tra xã hội học. Mọi phương pháp đều cần đổi mới, hiện đại hóa và xuất phát từ yêu cầu cụ thể của nội dung nghiên cứu.">
+<div class="kicker">PHƯƠNG PHÁP BỔ TRỢ &amp; HIỆN ĐẠI HÓA</div>
+<h2>Đa dạng hóa và hiện đại hóa phương pháp nghiên cứu</h2>
+<p>Để nâng cao trình độ khoa học, cần đổi mới, hiện đại hóa và linh hoạt vận dụng thêm các phương pháp:</p>
+<div class="grid"><div class="card"><div class="card-tag">Bổ trợ 1</div><h3>Phân tích và tổng hợp</h3><p>Tách rõ từng luận điểm cốt lõi rồi khái quát thành bức tranh hệ thống hoàn chỉnh.</p></div><div class="card"><div class="card-tag">Bổ trợ 2</div><h3>Phương pháp so sánh</h3><p>Đối chiếu theo giai đoạn lịch sử, bối cảnh trong nước và quốc tế để thấy nét sáng tạo.</p></div><div class="card"><div class="card-tag">Bổ trợ 3</div><h3>Điều tra xã hội học</h3><p>Khảo sát thực tế đời sống, đánh giá hiệu quả vận dụng Tư tưởng Hồ Chí Minh trong hiện thực.</p></div></div>
+</section>
+
+<section class="slide slide-section" data-dur="6800" data-sec="IV. Ý nghĩa học tập môn học" data-title="Ý nghĩa của việc học tập môn học Tư tưởng Hồ Chí Minh" data-narr="Bây giờ chúng ta đến với phần bốn lớn, phần cuối cùng của Chương một, đó là Ý nghĩa của việc học tập môn học Tư tưởng Hồ Chí Minh đối với sinh viên và thế hệ trẻ.">
+<div class="sec-num">IV</div>
+<div class="kicker">PHẦN THỨ TƯ</div>
+<h1>Ý nghĩa của việc học tập môn học Tư tưởng Hồ Chí Minh</h1>
+<div class="divider"></div>
+<p class="lead">Ba giá trị thiết thực đối với sinh viên về tư duy lý luận, đạo đức cách mạng và phương pháp, phong cách công tác.</p>
+</section>
+
+<section class="slide slide-grid" data-dur="8200" data-sec="IV. Ý nghĩa học tập môn học" data-title="Học môn Tư tưởng Hồ Chí Minh mang lại gì cho sinh viên?" data-anim="pillars" data-narr="Việc học tập môn học mang lại ba ý nghĩa thiết thực. Thứ nhất là góp phần nâng cao năng lực tư duy lý luận. Thứ hai là giáo dục đạo đức cách mạng, củng cố niềm tin và lòng yêu nước. Thứ ba là xây dựng, rèn luyện phương pháp và phong cách công tác.">
+<div class="kicker">BA Ý NGHĨA LỚN</div>
+<h2>Học môn Tư tưởng Hồ Chí Minh mang lại gì cho sinh viên?</h2>
+<div class="grid"><div class="card"><div class="card-tag">Ý nghĩa 1</div><h3>Nâng cao năng lực tư duy lý luận</h3><p>Trang bị tri thức khoa học, củng cố lập trường cách mạng và đấu tranh bảo vệ nền tảng tư tưởng.</p></div><div class="card"><div class="card-tag">Ý nghĩa 2</div><h3>Giáo dục đạo đức, niềm tin &amp; lòng yêu nước</h3><p>Thực hành đạo đức cách mạng, chống chủ nghĩa cá nhân, trau dồi tình cảm cách mạng và trách nhiệm công dân.</p></div><div class="card"><div class="card-tag">Ý nghĩa 3</div><h3>Xây dựng phương pháp &amp; phong cách công tác</h3><p>Rèn phương pháp học tập, tu dưỡng và phong cách tư duy, diễn đạt, làm việc, ứng xử, sinh hoạt.</p></div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8500" data-sec="IV. Ý nghĩa học tập môn học" data-title="Góp phần nâng cao năng lực tư duy lý luận" data-narr="Ý nghĩa thứ nhất là nâng cao năng lực tư duy lý luận. Môn học giúp sinh viên củng cố lập trường, kiên định độc lập dân tộc gắn liền với chủ nghĩa xã hội, chủ động phê phán quan điểm sai trái và biết vận dụng lý luận vào cuộc sống.">
+<div class="kicker">Ý NGHĨA 1</div>
+<h2>Góp phần nâng cao năng lực tư duy lý luận</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Trang bị tri thức khoa học và phương pháp làm việc</b><span class="sub">Giúp sinh viên nắm hệ thống quan điểm toàn diện, sâu sắc về cách mạng Việt Nam ngay từ giai đoạn đại học.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Củng cố lập trường, kiên định mục tiêu</b><span class="sub">Kiên định mục tiêu độc lập dân tộc gắn liền với chủ nghĩa xã hội trên nền tảng Mác - Lênin và Tư tưởng Hồ Chí Minh.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Chủ động đấu tranh phê phán quan điểm sai trái</b><span class="sub">Bảo vệ sự trong sáng của chủ nghĩa Mác - Lênin, Tư tưởng Hồ Chí Minh, đường lối của Đảng và chính sách Nhà nước.</span></div></li><li><span class="idx">4</span><div class="txt"><b>Vận dụng giải quyết vấn đề cuộc sống</b><span class="sub">Bồi đắp năng lực lý luận để chỉ dẫn hành động, giải quyết hiệu quả các yêu cầu thực tiễn đặt ra.</span></div></li></ul>
+</section>
+
+<section class="slide slide-quote" data-dur="8000" data-sec="IV. Ý nghĩa học tập môn học" data-title="Trở thành công dân có ích, thực hiện Di chúc của Bác" data-narr="Năng lực tư duy lý luận được hình thành ở tuổi trẻ đại học giúp mỗi sinh viên trở thành công dân có ích, góp phần xây dựng xã hội dân giàu, nước mạnh, dân chủ, công bằng, văn minh, thực hiện lời mong muốn cuối cùng trong Di chúc của Bác.">
+<div class="kicker">HƯỚNG TỚI MỤC TIÊU CAO CẢ</div>
+<h2>Trở thành công dân có ích, thực hiện Di chúc của Bác</h2>
+<div class="quote-box"><div class="quote-mark">“</div><div class="quote-text">Toàn Đảng, toàn dân ta đoàn kết phấn đấu, xây dựng một nước Việt Nam hòa bình, thống nhất, độc lập, dân chủ và giàu mạnh, và góp phần xứng đáng vào sự nghiệp cách mạng thế giới.</div><div class="quote-src">— Hồ Chí Minh: Toàn tập, tập 15, tr. 614 (Di chúc)</div></div>
+<div class="takeaway"><b>Trọng tâm:</b> Bồi đắp năng lực lý luận để góp phần xây dựng xã hội dân giàu, nước mạnh, dân chủ, công bằng, văn minh.</div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8400" data-sec="IV. Ý nghĩa học tập môn học" data-title="Giáo dục và thực hành đạo đức cách mạng" data-narr="Ý nghĩa thứ hai là giáo dục và thực hành đạo đức cách mạng. Qua tấm gương suốt đời phục vụ Tổ quốc và nhân dân của Bác, sinh viên biết chống chủ nghĩa cá nhân, chống giặc nội xâm, yêu làm điều thiện và sống có ích cho xã hội.">
+<div class="kicker">Ý NGHĨA 2 (PHẦN 1)</div>
+<h2>Giáo dục và thực hành đạo đức cách mạng</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Học tập tấm gương suốt đời phục vụ Tổ quốc, nhân dân</b><span class="sub">Hiểu sâu sắc cuộc đời, sự nghiệp của Hồ Chí Minh — lãnh tụ của Đảng, người con vĩ đại của dân tộc và chiến sĩ kiên cường vì hòa bình, tiến bộ.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Chống chủ nghĩa cá nhân, chống “giặc nội xâm”</b><span class="sub">Tạo điều kiện tốt để sinh viên thực hành đạo đức cách mạng, lập thân, lập nghiệp và sống có ích cho xã hội.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Yêu điều thiện, tránh cái xấu, cái ác</b><span class="sub">Rèn luyện lối sống trung thực, nhân ái, có trách nhiệm với bản thân, gia đình và cộng đồng.</span></div></li></ul>
+</section>
+
+<section class="slide slide-bullets" data-dur="8200" data-sec="IV. Ý nghĩa học tập môn học" data-title="Củng cố niềm tin khoa học, tình cảm cách mạng và lòng yêu nước" data-narr="Đồng thời, việc học tập còn củng cố niềm tin khoa học, trau dồi tình cảm cách mạng và lòng yêu nước. Sinh viên được nâng cao bản lĩnh chính trị, ý thức trách nhiệm công dân và hoàn thành tốt nhiệm vụ học tập, rèn luyện của mình.">
+<div class="kicker">Ý NGHĨA 2 (PHẦN 2)</div>
+<h2>Củng cố niềm tin khoa học, tình cảm cách mạng và lòng yêu nước</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Nâng cao lòng tự hào dân tộc</b><span class="sub">Tự hào về đất nước Việt Nam, về chế độ chính trị xã hội chủ nghĩa, về Hồ Chí Minh và Đảng Cộng sản Việt Nam.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Nâng cao bản lĩnh chính trị và trách nhiệm công dân</b><span class="sub">Kiên định ý thức công dân nước Cộng hòa xã hội chủ nghĩa Việt Nam, thường xuyên tu dưỡng, rèn luyện bản thân.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Đóng góp thiết thực cho sự nghiệp đất nước</b><span class="sub">Hoàn thành tốt nhiệm vụ của mình, vững bước trên con đường cách mạng mà Hồ Chí Minh và nhân dân đã lựa chọn.</span></div></li></ul>
+</section>
+
+<section class="slide slide-callout" data-dur="7400" data-sec="IV. Ý nghĩa học tập môn học" data-title="Sống, chiến đấu, lao động, học tập theo gương Bác Hồ vĩ đại" data-narr="Từ niềm tin khoa học và lòng tự hào ấy, mỗi sinh viên sẽ nuôi dưỡng khát vọng sống, chiến đấu, lao động, học tập theo gương Bác Hồ vĩ đại, biến tình cảm cách mạng thành những việc làm thiết thực mỗi ngày.">
+<div class="kicker">LÝ TƯỞNG HÀNH ĐỘNG CỦA SINH VIÊN</div>
+<h2>Sống, chiến đấu, lao động, học tập theo gương Bác Hồ vĩ đại</h2>
+<div class="callout-box"><div class="main-point">Tu dưỡng đạo đức gắn liền với niềm tin khoa học giúp thế hệ trẻ biến lòng tự hào thành hành động cụ thể hằng ngày.</div><p>Học tập tư tưởng, đạo đức, phong cách Hồ Chí Minh không phải khẩu hiệu hình thức, mà là quá trình tự soi, tự sửa và cống hiến thiết thực cho xã hội.</p></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8000" data-sec="IV. Ý nghĩa học tập môn học" data-title="Xây dựng, rèn luyện phương pháp và phong cách công tác" data-narr="Ý nghĩa thứ ba là xây dựng, rèn luyện phương pháp và phong cách công tác. Người học có thể vận dụng để hình thành phương pháp tự học phù hợp, cùng năm phương diện phong cách là tư duy, diễn đạt, làm việc, ứng xử và sinh hoạt.">
+<div class="kicker">Ý NGHĨA 3</div>
+<h2>Xây dựng, rèn luyện phương pháp và phong cách công tác</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Xây dựng phương pháp học tập và tu dưỡng riêng</b><span class="sub">Vận dụng kiến thức, kỹ năng đã học vào xây dựng phương pháp học tập, rèn luyện phù hợp điều kiện từng người, từng địa bàn.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Rèn luyện năm phương diện phong cách Hồ Chí Minh</b><span class="sub">Vận dụng xây dựng phong cách tư duy, phong cách diễn đạt, phong cách làm việc, phong cách ứng xử và phong cách sinh hoạt.</span></div></li></ul>
+</section>
+
+<section class="slide slide-callout" data-dur="7500" data-sec="IV. Ý nghĩa học tập môn học" data-title="“Dĩ bất biến ứng vạn biến”" data-narr="Trong rèn luyện phương pháp và phong cách, giáo trình nhấn mạnh phương châm nổi tiếng của Hồ Chí Minh là Dĩ bất biến ứng vạn biến. Nghĩa là giữ vững nguyên tắc cốt lõi, đồng thời ứng xử linh hoạt phù hợp với từng lúc, từng nơi.">
+<div class="kicker">PHƯƠNG CHÂM RÈN LUYỆN</div>
+<h2>“Dĩ bất biến ứng vạn biến”</h2>
+<div class="callout-box"><div class="main-point">Giữ vững những nguyên tắc, mục tiêu cốt lõi bất biến; đồng thời linh hoạt, sáng tạo trong phương pháp và ứng xử theo từng lúc, từng nơi.</div><p>Đây là phương châm nổi tiếng của Hồ Chí Minh được giáo trình nhấn mạnh khi rèn luyện phong cách công tác và ứng xử thực tiễn của sinh viên.</p></div>
+</section>
+
+<section class="slide slide-callout" data-dur="7600" data-sec="IV. Ý nghĩa học tập môn học" data-title="Hoàn thiện nhân cách, xây dựng đất nước đàng hoàng hơn, to đẹp hơn" data-narr="Sau cùng, Tư tưởng Hồ Chí Minh giúp thế hệ trẻ hoàn thiện nhân cách, trở thành lực lượng tiên phong xây dựng và bảo vệ Tổ quốc, góp phần đưa đất nước ngày càng đàng hoàng hơn, to đẹp hơn như khát vọng của Bác.">
+<div class="kicker">KHÁT VỌNG THẾ HỆ TRẺ</div>
+<h2>Hoàn thiện nhân cách, xây dựng đất nước đàng hoàng hơn, to đẹp hơn</h2>
+<div class="callout-box"><div class="main-point">Tư tưởng Hồ Chí Minh góp phần tích cực giáo dục thế hệ trẻ hoàn thiện nhân cách, trở thành những chiến sĩ tiên phong trong xây dựng và bảo vệ Tổ quốc.</div><p>Qua đó góp phần hiện thực hóa khát vọng của Chủ tịch Hồ Chí Minh và mỗi người Việt Nam yêu nước: làm cho đất nước ta ngày càng đàng hoàng hơn, to đẹp hơn.</p></div>
+</section>
+
+<section class="slide slide-section" data-dur="6800" data-sec="Tổng kết &amp; ôn thi" data-title="Tổng kết trọng tâm ôn thi Chương I" data-narr="Chúng ta đã đi qua toàn bộ nội dung chính của Chương một. Hãy dành ít phút tổng kết nhanh các trọng tâm ôn thi, câu hỏi thảo luận và những điểm dễ nhầm lẫn cần lưu ý.">
+<div class="sec-num">TK</div>
+<div class="kicker">HỆ THỐNG HÓA CHƯƠNG I</div>
+<h1>Tổng kết trọng tâm ôn thi Chương I</h1>
+<div class="divider"></div>
+<p class="lead">Ghi nhớ nhanh toàn bộ kiến thức cốt lõi, câu hỏi thảo luận giáo trình và mẹo tránh nhầm lẫn khi làm bài.</p>
+</section>
+
+<section class="slide slide-grid" data-dur="8500" data-sec="Tổng kết &amp; ôn thi" data-title="Bốn khối kiến thức cốt lõi cần thuộc lòng" data-anim="pillars" data-narr="Bản đồ ôn tập Chương một gói gọn trong bốn khối. Phần một nhớ khái niệm Đại hội mười một, mốc Đại hội bảy và nghị quyết UNESCO. Phần hai nhớ hai mặt đối tượng. Phần ba nhớ năm nguyên tắc, ba phương pháp. Phần bốn nhớ ba ý nghĩa học tập.">
+<div class="kicker">BẢN ĐỒ GHI NHỚ NHANH</div>
+<h2>Bốn khối kiến thức cốt lõi cần thuộc lòng</h2>
+<div class="grid"><div class="card"><div class="card-tag">Phần I</div><h3>Khái niệm ĐH XI (2011)</h3><p>Gồm 3 mặt: nội hàm (hệ thống quan điểm), 3 nguồn gốc (Mác - Lênin cơ bản nhất) và ý nghĩa soi đường. Nhớ mốc ĐH VII (1991) &amp; UNESCO (1987).</p></div><div class="card"><div class="card-tag">Phần II</div><h3>2 mặt đối tượng nghiên cứu</h3><p>1. Hệ thống quan điểm trong di sản Hồ Chí Minh; 2. Quá trình hiện thực hóa trong thực tiễn. Thuộc Hồ Chí Minh học (Khoa học chính trị).</p></div><div class="card"><div class="card-tag">Phần III</div><h3>5 nguyên tắc &amp; 3 nhóm phương pháp</h3><p>Đảng - khoa học; Lý luận - thực tiễn; Lịch sử - cụ thể; Toàn diện - hệ thống; Kế thừa - phát triển. Kết hợp lôgíc - lịch sử, văn bản - thực tiễn, chuyên - liên ngành.</p></div><div class="card"><div class="card-tag">Phần IV</div><h3>3 ý nghĩa học tập</h3><p>1. Nâng cao tư duy lý luận; 2. Rèn đạo đức, niềm tin, lòng yêu nước; 3. Xây dựng phương pháp &amp; phong cách (Dĩ bất biến ứng vạn biến).</p></div></div>
+</section>
+
+<section class="slide slide-bullets" data-dur="8000" data-sec="Tổng kết &amp; ôn thi" data-title="Ba câu hỏi thảo luận cuối Chương I" data-narr="Giáo trình đưa ra ba câu hỏi thảo luận cuối chương. Thứ nhất là nhận xét quá trình nhận thức của Đảng qua nội hàm khái niệm. Thứ hai là phân tích tầm quan trọng của các phương pháp nghiên cứu. Thứ ba là phân tích giá trị, ý nghĩa của Tư tưởng Hồ Chí Minh.">
+<div class="kicker">CÂU HỎI THẢO LUẬN TRONG GIÁO TRÌNH</div>
+<h2>Ba câu hỏi thảo luận cuối Chương I</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Câu hỏi 1</b><span class="sub">Qua nhận thức nội hàm khái niệm Tư tưởng Hồ Chí Minh, hãy đưa ra nhận xét về quá trình nhận thức của Đảng Cộng sản Việt Nam về tư tưởng Hồ Chí Minh.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Câu hỏi 2</b><span class="sub">Phân tích tầm quan trọng của việc sử dụng các phương pháp nghiên cứu môn học Tư tưởng Hồ Chí Minh.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Câu hỏi 3</b><span class="sub">Phân tích giá trị, ý nghĩa Tư tưởng Hồ Chí Minh.</span></div></li></ul>
+</section>
+
+<section class="slide slide-bullets" data-dur="8500" data-sec="Tổng kết &amp; ôn thi" data-title="Mẹo tránh nhầm lẫn phổ biến ở Chương I" data-narr="Khi làm bài thi, cần tránh ba lỗi hay gặp. Phân biệt rõ Đại hội bảy lần đầu khẳng định nền tảng tư tưởng với Đại hội chín và mười một. Nhớ UNESCO ra nghị quyết năm một nghìn chín trăm tám mươi bảy cho lễ kỷ niệm năm một nghìn chín trăm chín mươi. Và phân biệt rõ bệnh khinh lý luận với bệnh lý luận suông.">
+<div class="kicker">LƯU Ý LÀM BÀI THI</div>
+<h2>Mẹo tránh nhầm lẫn phổ biến ở Chương I</h2>
+<ul class="blist"><li><span class="idx">1</span><div class="txt"><b>Phân biệt mốc Đại hội VII (1991), IX (2001) và XI (2011)</b><span class="sub">ĐH VII lần đầu khẳng định nền tảng tư tưởng; ĐH IX nêu đầy đủ 3 nguồn gốc; ĐH XI hoàn thiện khái niệm chuẩn mực hiện nay.</span></div></li><li><span class="idx">2</span><div class="txt"><b>Phân biệt mốc UNESCO 1987 và năm 1990</b><span class="sub">Nghị quyết 24C/18.6.5 được thông qua năm 1987 (khóa 24) để ghi nhận kỷ niệm 100 năm ngày sinh Bác vào năm 1990.</span></div></li><li><span class="idx">3</span><div class="txt"><b>Phân biệt hai căn bệnh về lý luận – thực tiễn</b><span class="sub">“Một mắt sáng, một mắt mờ” là bệnh khinh lý luận; “hòm đựng sách” và “có tên mà không bắn” là bệnh lý luận suông.</span></div></li></ul>
+</section>
+
+<section class="slide slide-callout" data-dur="7800" data-sec="Tổng kết &amp; ôn thi" data-title="Chuẩn bị khám phá Cơ sở, quá trình hình thành và phát triển" data-narr="Hoàn thành Chương một là bạn đã có nền tảng vững chắc để bước sang Chương hai. Ở chương tới, chúng ta sẽ tìm hiểu chi tiết các cơ sở thực tiễn, cơ sở lý luận, nhân tố chủ quan và năm thời kỳ hình thành, phát triển Tư tưởng Hồ Chí Minh.">
+<div class="kicker">CHUYỂN TIẾP SANG CHƯƠNG II</div>
+<h2>Chuẩn bị khám phá Cơ sở, quá trình hình thành và phát triển</h2>
+<div class="callout-box"><div class="main-point">Sau khi nắm vững khái niệm và phương pháp tiếp cận ở Chương I, Chương II sẽ giải đáp: Tư tưởng Hồ Chí Minh ra đời từ đâu và phát triển qua những thời kỳ nào?</div><p>Chương II sẽ đi sâu phân tích cơ sở thực tiễn Việt Nam và thế giới, cơ sở lý luận, nhân tố chủ quan của Hồ Chí Minh và 5 thời kỳ hình thành, phát triển tư tưởng của Người.</p></div>
+</section>
+
+<section class="slide slide-hero" data-dur="7000" data-sec="Kết thúc Chương I" data-title="Cảm ơn bạn đã theo dõi Chương I!" data-narr="Cảm ơn bạn đã theo dõi trọn vẹn video bài giảng Chương một môn Tư tưởng Hồ Chí Minh. Bạn có thể bấm nút mục lục để ôn lại bất kỳ phần nào. Chúc bạn học tập thật tốt và hẹn gặp lại ở Chương hai.">
+<span class="hero-badge">HOÀN THÀNH CHƯƠNG I</span>
+<h1>Cảm ơn bạn đã theo dõi Chương I!</h1>
+<div class="divider"></div>
+<p class="lead">Bạn có thể mở Mục lục (☰) để xem lại bất kỳ slide nào hoặc chuyển sang video Chương II để tiếp tục ôn tập.</p>
+<div class="hero-meta"><span class="pill">64 slide trọng tâm</span><span class="pill">Đủ 4 phần giáo trình</span><span class="pill">Sẵn sàng cho Chương II</span></div>
+</section>
+</div>
+<div id="ctrl">
+  <button id="prev" aria-label="Slide trước" title="Slide trước (←)">◀</button>
+  <button id="play" aria-label="Phát hoặc dừng" title="Phát / Tạm dừng (Space)">❚❚</button>
+  <button id="next" aria-label="Slide sau" title="Slide sau (→)">▶</button>
+  <div id="prog-wrap" title="Bấm để chuyển nhanh theo tiến độ">
+    <div id="prog-total"><div id="fill-total"></div></div>
+    <div id="prog"><div id="fill"></div></div>
+  </div>
+  <div id="num"></div>
+  <button id="mute" aria-label="Bật hoặc tắt giọng đọc" title="Bật / Tắt giọng đọc">🔊</button>
+  <button id="toc-btn" aria-label="Danh sách slide" title="Mục lục slide">☰</button>
+</div>
+<div id="drawer" aria-hidden="true">
+  <div id="drawer-head">
+    <span>Mục lục slide (64 slide)</span>
+    <button id="drawer-close" aria-label="Đóng mục lục">✕</button>
+  </div>
+  <div id="drawer-list"></div>
+</div>
+<div id="start">
+  <span class="hero-badge">CHƯƠNG I • TƯ TƯỞNG HỒ CHÍ MINH • 64 SLIDE</span>
+  <h1>Chương I: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập môn Tư tưởng Hồ Chí Minh</h1>
+  <p>Hệ thống hóa đầy đủ, sát trọng tâm Giáo trình Tư tưởng Hồ Chí Minh (Bộ GD&amp;ĐT, 2019) — Nền tảng nhập môn cho toàn bộ môn học.</p>
+  <button id="go">Bắt đầu xem</button>
+  <p class="cap">Video có giọng đọc tiếng Việt dùng giọng có sẵn trên trình duyệt hoặc thiết bị của bạn. Bật loa trước khi xem.</p>
+</div>
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var LANG='vi-VN';
+var PHON={"unesco": "u nét cô", "asean": "a xê an", "wto": "vê kép tê ô", "nato": "na tô", "c. mác": "các mác", "ph. ăngghen": "ăng ghen", "v.i. lênin": "lê nin", "lênin": "lê nin", "mác - lênin": "mác lê nin", "mác-lênin": "mác lê nin", "mácxít": "mác xít", "lôgíc": "lô gích"};
+var ANIMS={
+  timeline:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.t-item');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},450+i*1400)});
+  },
+  flow:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.f-step');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},450+i*1300)});
+  },
+  pillars:function(later,reduce){
+    var items=slides[cur].querySelectorAll('.card');
+    items.forEach(function(el){el.classList.remove('lit')});
+    if(reduce){items.forEach(function(el){el.classList.add('lit')});return}
+    items.forEach(function(el,i){later(function(){el.classList.add('lit')},400+i*1200)});
+  }
+};
+
+var cur=0,playing=false,started=false,speechDone=true,muted=false,tok=0,t0=0,elapsed=0,timers=[],audio=null;
+var synth=window.speechSynthesis,voice=null,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pickVoice(){
+  if(!synth)return;
+  var v=synth.getVoices();
+  voice=null;
+  for(var i=0;i<v.length;i++){
+    if(v[i].lang&&v[i].lang.toLowerCase().indexOf(LANG.slice(0,2).toLowerCase())===0){voice=v[i];break}
+  }
+}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function dur(i){return +slides[i].dataset.dur||7000}
+var keys=Object.keys(PHON).sort(function(a,b){return b.length-a.length}),re=null;
+if(keys.length)re=new RegExp('(?<![\\p{L}\\p{N}])('+keys.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')(?![\\p{L}\\p{N}])','giu');
+function phonetic(t){return re?t.replace(re,function(w){return PHON[w.toLowerCase()]||w}):t}
+
+/* Build drawer index */
+var dList=document.getElementById('drawer-list');
+var dItems=[];
+slides.forEach(function(s,i){
+  var btn=document.createElement('button');
+  btn.className='d-item';
+  var title=s.dataset.title||('Slide '+(i+1));
+  btn.innerHTML='<span class="d-n">'+(i+1)+'</span><span>'+title+'</span>';
+  btn.onclick=function(){closeDrawer();show(i)};
+  dList.appendChild(btn);
+  dItems.push(btn);
+});
+function closeDrawer(){
+  var d=document.getElementById('drawer');
+  d.classList.remove('open');
+  d.setAttribute('aria-hidden','true');
+}
+
+function speak(){
+  speechDone=true;tok++;
+  if(audio){audio.pause();audio=null}
+  if(synth)synth.cancel();
+  if(!started||muted)return;
+  var s=slides[cur],mine=tok;
+  function fin(){if(tok===mine)speechDone=true}
+  if(s.dataset.audio){
+    audio=new Audio(s.dataset.audio);speechDone=false;audio.onended=fin;audio.onerror=fin;
+    if(playing)audio.play().catch(fin);
+    return;
+  }
+  if(!synth||!s.dataset.narr)return;
+  var u=new SpeechSynthesisUtterance(phonetic(s.dataset.narr));
+  u.lang=LANG;if(voice)u.voice=voice;u.rate=.98;
+  speechDone=false;u.onend=u.onerror=fin;
+  synth.speak(u);
+  if(!playing)synth.pause();
+}
+function show(n){
+  cur=(n+slides.length)%slides.length;
+  slides.forEach(function(s,i){s.classList.toggle('on',i===cur)});
+  dItems.forEach(function(b,i){b.classList.toggle('active',i===cur)});
+  timers.forEach(clearTimeout);timers=[];
+  elapsed=0;t0=performance.now();
+  document.getElementById('num').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('fill-total').style.width=((cur+1)/slides.length*100)+'%';
+  var sec=slides[cur].dataset.sec;
+  if(sec)document.getElementById('crumb').textContent=sec;
+  var a=slides[cur].dataset.anim;if(a&&ANIMS[a])ANIMS[a](later,reduce);
+  speak();
+}
+function setPlay(){document.getElementById('play').textContent=playing?'❚❚':'▶'}
+function tick(now){
+  if(playing){
+    elapsed+=now-t0;
+    if(elapsed>=dur(cur)&&speechDone){
+      if(cur<slides.length-1)show(cur+1);
+      else{playing=false;setPlay()}
+    }
+  }
+  t0=now;
+  document.getElementById('fill').style.width=Math.min(100,elapsed/dur(cur)*100)+'%';
+  requestAnimationFrame(tick);
+}
+document.getElementById('play').onclick=function(){
+  if(!started)return;
+  if(!playing&&cur===slides.length-1&&elapsed>=dur(cur)&&speechDone){playing=true;setPlay();show(0);return}
+  playing=!playing;setPlay();
+  if(audio){if(playing)audio.play();else audio.pause()}
+  else if(synth&&!muted){if(playing)synth.resume();else synth.pause()}
+};
+document.getElementById('mute').onclick=function(){
+  muted=!muted;this.textContent=muted?'🔇':'🔊';
+  if(muted){if(synth)synth.cancel();if(audio)audio.pause();speechDone=true;tok++}else speak();
+};
+document.getElementById('prev').onclick=function(){show(cur-1)};
+document.getElementById('next').onclick=function(){show(cur+1)};
+document.getElementById('go').onclick=function(){
+  started=true;playing=true;setPlay();
+  document.getElementById('start').style.display='none';show(0);
+};
+document.getElementById('toc-btn').onclick=function(){
+  var d=document.getElementById('drawer');
+  var open=!d.classList.contains('open');
+  d.classList.toggle('open',open);
+  d.setAttribute('aria-hidden',open?'false':'true');
+  if(open&&dItems[cur])dItems[cur].scrollIntoView({block:'center'});
+};
+document.getElementById('drawer-close').onclick=closeDrawer;
+document.getElementById('prog-wrap').onclick=function(e){
+  var r=this.getBoundingClientRect();
+  var idx=Math.floor((e.clientX-r.left)/r.width*slides.length);
+  idx=Math.max(0,Math.min(slides.length-1,idx));
+  show(idx);
+};
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeDrawer();
+  else if(e.key==='ArrowRight')show(cur+1);
+  else if(e.key==='ArrowLeft')show(cur-1);
+  else if(e.key===' '&&started){e.preventDefault();document.getElementById('play').click()}
+});
+show(0);setPlay();t0=performance.now();requestAnimationFrame(tick);
+document.getElementById('go').focus();
+})();
+</script>
+</body>
+</html>

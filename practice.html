@@ -35,11 +35,42 @@
       <div class="result-actions">
         <button id="restartBtn">Làm lại toàn bộ</button>
         <button id="retryWrongBtn">Làm lại câu sai</button>
+        <button id="viewWrongVideoBtn" type="button">Xem lỗi sai</button>
         <a class="secondary-btn" href="index/web.html">Đổi bài</a>
       </div>
       <div id="reviewBox">
         <h3>Xem lại bài làm</h3>
         <div id="reviewList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="stickmanModal" class="stickman-modal" aria-hidden="true">
+    <div class="stickman-modal-card" role="dialog" aria-modal="true" aria-labelledby="stickmanModalTitle">
+      <div class="stickman-modal-head">
+        <h3 id="stickmanModalTitle">Video Stickman chữa lỗi sai</h3>
+        <button id="closeStickmanModal" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div id="stickmanErrorBox" class="stickman-error-box"></div>
+      <div id="stickmanVideoWrap" class="stickman-video-wrap">
+        <div class="playlist-bar">
+          <span id="stickmanBadge" class="playlist-badge">CÂU SAI</span>
+          <div class="playlist-nav">
+            <button id="stickmanPrevBtn" type="button" class="playlist-nav-btn">◀ Câu trước</button>
+            <button id="stickmanNextBtn" type="button" class="playlist-nav-btn">Câu sau ▶</button>
+          </div>
+        </div>
+        <video id="stickmanVideoPlayer" controls playsinline></video>
+        <p id="stickmanStatusText" class="playlist-question"></p>
+        <div id="stickmanDetailBox" class="playlist-detail">
+          <div class="playlist-ans wrong"><strong>✕ Bạn chọn:</strong> <span id="stickmanSelectedText"></span></div>
+          <div class="playlist-ans right"><strong>✓ Đáp án đúng:</strong> <span id="stickmanCorrectText"></span></div>
+        </div>
+        <div id="stickmanChips" class="playlist-chips"></div>
+        <div class="stickman-video-meta">
+          <span>Tự động phát lần lượt các video chữa câu sai.</span>
+          <a id="stickmanDownloadLink" class="secondary-btn" download>Tải clip hiện tại</a>
+        </div>
       </div>
     </div>
   </div>
@@ -68,7 +99,14 @@
   <script src="question/vlud/chapter7.js"></script>
   <script src="question/vlud/chapter8.js"></script>
   <script src="question/vlud/chapter9.js"></script>
+  <script src="question/tthcm/chapter1.js"></script>
+  <script src="question/tthcm/chapter2.js"></script>
+  <script src="question/tthcm/chapter3.js"></script>
+  <script src="question/tthcm/chapter4.js"></script>
+  <script src="question/tthcm/chapter5.js"></script>
+  <script src="question/tthcm/chapter6.js"></script>
   <script src="questions.js"></script>
+  <script src="video/check/playlist.js"></script>
   <script src="script.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function() {
